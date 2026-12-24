@@ -65,6 +65,7 @@ static func check_in(p: Dictionary, day: int) -> void:
 static func on_hand(p: Dictionary, entry: Dictionary) -> void:
 	if not entry.has("settled_day") or entry.config.mode not in ["free","practice"]: return
 	var day: int = entry.settled_day
+	if not entry.get("reward_eligible", day >= p.day): return
 	# All supported blinds divide 100 exactly. Never round partial BB up.
 	var profit := int(maxi(0, entry.net_change) * 100 / int(entry.config.big_blind))
 	var peak := int((entry.hand_start_stack + entry.net_change) * 100 / entry.config.initial_stack)
@@ -80,6 +81,7 @@ static func on_hand(p: Dictionary, entry: Dictionary) -> void:
 
 static func review(p: Dictionary, entry: Dictionary, day: int) -> void:
 	if not entry.has("settled_day") or entry.config.mode not in ["free","practice"] or entry.get("reviewed", false): return
+	if not entry.get("reward_eligible", true): return
 	if day < p.day or week(day) != week(entry.settled_day): return
 	entry.reviewed = true
 	for weekly in [false, true]:

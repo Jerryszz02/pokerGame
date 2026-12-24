@@ -15,6 +15,7 @@ var persistent := not OS.has_feature("web") or OS.is_userfs_persistent()
 var recovered_entry := false
 var _records: Dictionary = {}
 var _disk_hand_count := 0
+var _first_attempts := {}
 
 func _init(path: String = "user://poker_practice") -> void:
 	base_path = path
@@ -109,14 +110,13 @@ func saved(id: String) -> bool:
 func _index_hand(next: Dictionary, record: Dictionary) -> void:
 	var entry := _ledger_entry(record)
 	next.ledger[record.id] = entry
+	if persistent and entry.has("settled_day"): Progression.check_in(next.progress, entry.settled_day)
 	if MatchConfig.is_night(entry.config.mode):
 		if entry.config.mode == "night" and record.get("match_over", false):
 			Progression.close(next.progress, entry.match_id, PokerRound.night_result(record.frames.back().players))
 		return
 	_unlock_hand(next, entry)
-	if persistent and entry.has("settled_day"):
-		Progression.check_in(next.progress, entry.settled_day)
-		Progression.on_hand(next.progress, entry)
+	if persistent: Progression.on_hand(next.progress, entry)
 
 func commit_hand(record: Dictionary) -> bool:
 	if not _can_write():
@@ -132,12 +132,20 @@ func commit_hand(record: Dictionary) -> bool:
 		var recovered := state.duplicate(true)
 		_index_hand(recovered, _records[id])
 		return _commit_state(recovered)
+	# Freeze eligibility on first submission, before capacity or IO can fail.
+	# A later retry may legitimately predate the highest signed-in day.
+	if record.has("settled_day"):
+		if not _first_attempts.has(id):
+			_first_attempts[id] = record.settled_day >= state.progress.day
+		record = record.duplicate()
+		record.reward_eligible = _first_attempts[id]
 	if _disk_hand_count >= CAPACITY:
 		notice = "牌谱已满 1000 手，请手动删除旧牌谱后重试；累计统计与成就保留。"
 		return false
 	if not _atomic_write(base_path.path_join("hand_%s.json" % id), record):
 		return false
 	_records[id] = record.duplicate(true)
+	_first_attempts.erase(id)
 	_disk_hand_count += 1
 	var next := state.duplicate(true)
 	_index_hand(next, record)
@@ -308,7 +316,9 @@ func _ledger_entry(record: Dictionary) -> Dictionary:
 		"showdown_win": record.showdown_win, "uncontested_win": record.uncontested_win,
 		"rank_value": record.rank_value, "rank_name": record.rank_name, "peak_stack": record.peak_stack,
 		"hand_start_stack": int(record.starting_stacks[0])}
-	if record.has("settled_day"): entry.settled_day = record.settled_day
+	if record.has("settled_day"):
+		entry.settled_day = record.settled_day
+		entry.reward_eligible = record.get("reward_eligible", record.settled_day >= state.progress.day)
 	if record.has("style") and PlayerStyle.validate(record.style): entry.style = record.style.duplicate(true)
 	return entry
 
@@ -456,6 +466,7 @@ func _valid_ledger(value: Variant) -> bool:
 	for key in ["net_change", "rank_value", "peak_stack"]:
 		if not value.get(key) is int:
 			return false
+	if value.has("reward_eligible") and not value.reward_eligible is bool: return false
 	if value.has("settled_day") and (not value.settled_day is int or value.settled_day <= 0): return false
 	if value.has("hand_start_stack") and not value.hand_start_stack is int:
 		return false

@@ -192,7 +192,7 @@ func _fit_window() -> void:
 	# Keep the current modal and input values intact through rotation. Change
 	# presentation families at a menu boundary, never during a pending action.
 	var small := vertical or window.size.x < 900
-	if not is_node_ready() or has_node("CompactHome") or find_child("MenuNoticeBoard",true,false) != null:
+	if not is_node_ready() or find_child("CompactHome",true,false) != null or find_child("MenuNoticeBoard",true,false) != null:
 		if small != compact:
 			compact = small
 			if is_node_ready(): _show_menu.call_deferred(false)
@@ -2417,7 +2417,9 @@ func _show_text_popup(title_text: String, body: String, node_name: String) -> Po
 	var title := Label.new()
 	title.text = tr(title_text)
 	title.add_theme_font_size_override("font_size", 18 if compact else FONT_DISPLAY)
-	if compact: title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if compact:
+		title.custom_minimum_size.x = 275
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.add_theme_color_override("font_color", COLOR_BRASS)
 	box.add_child(title)
 	var content := Label.new()
@@ -2427,8 +2429,8 @@ func _show_text_popup(title_text: String, body: String, node_name: String) -> Po
 	content.add_theme_font_size_override("font_size", FONT_BODY)
 	content.add_theme_color_override("font_color", _white_color())
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(284,150) if compact else Vector2(540, 250)
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size = Vector2(284,170) if compact else Vector2(540, 250)
+	scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if compact else Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
 	scroll.add_child(content)

@@ -37,6 +37,24 @@ func _init() -> void:
 		entry.rank_value += 1
 		Progression.on_hand(test, entry)
 		check(row.paid.has(key+"2") and row.paid.has(key+"1") and row.paid.has(key+"0"), "all tiers: " + key)
+	var delayed := PracticeStore.new(path+"-retry")
+	var old := PokerRound.new()
+	old.start_new_match(1,"simple")
+	old.apply_action("fold")
+	var record := old.completed_hand_record()
+	record.settled_day = monday
+	delayed.check_in(monday)
+	delayed._disk_hand_count = PracticeStore.CAPACITY
+	check(not delayed.commit_hand(record), "capacity holds submission")
+	delayed.check_in(monday+8)
+	delayed._disk_hand_count = 0
+	check(delayed.commit_hand(record), "save old hand after midnight")
+	for i in range(3):
+		var rollback := record.duplicate(true)
+		rollback.id = "rollback%d" % i
+		check(delayed.commit_hand(rollback), "clock rollback still saves replay")
+	delayed = PracticeStore.new(delayed.base_path)
+	check(Progression.period(delayed.state.progress,monday,false).hands == 1 and delayed.state.progress.balance == 10,"only original retry counts after rollback")
 	var store := PracticeStore.new(path)
 	store.state.progress = p
 	check(store.shop("buy","lantern") and not store.shop("buy","lantern"), "double purchase")
