@@ -4,9 +4,11 @@
 
 # Your seat at the table is always open.
 
-A free, single-player Texas Hold’em game for browsers, Windows and macOS. Desktop downloads work offline. Sit down with up to five AI opponents, read the table, and decide when to fold, call, or put your whole stack on the line.
+**Learn poker. Make mistakes. Replay every decision.**
 
-**[Play or download on itch.io](https://jerryszz02.itch.io/poker-game)** · **[Download on GitHub](https://github.com/Jerryszz02/pokerGame/releases/latest)**
+Learn Texas Hold’em in three hands, then play for free against 1–5 AI opponents. Was that a bluff? Replay the hand from your seat before revealing everyone’s cards. Play in your computer’s browser or offline on Windows and macOS. No account, in-game purchases or real money.
+
+**[Play or download on itch.io](https://jerryszz02.itch.io/poker-game)** · [Watch the 60-second trailer](https://www.youtube.com/watch?v=enfJ4t1vgJE) · **[Download on GitHub](https://github.com/Jerryszz02/pokerGame/releases/latest)**
 
 **Single player · 1–5 AI opponents · Four difficulty levels · English / Simplified Chinese**
 

@@ -4,11 +4,13 @@
 
 # 来一手？
 
-不想等人凑桌，就和电脑打几手。**深夜德州扑克（PokerGame）**是一款免费的单机德州扑克游戏，支持浏览器直接游玩，以及 Windows 和 macOS 下载解压游玩。
+**三手入门，慢慢打。哪一步拿不准，打完就回头看看。**
 
-桌上最多坐五名 AI 对手。你可以稳一点，等好牌再出手；也可以加注施压，看看谁愿意跟到底。至于全下之后会发生什么，得等牌翻开才知道。
+**深夜德州扑克（PokerGame）**是一款免费的单人德州扑克游戏。用电脑浏览器就能玩，Windows 和 macOS 版下载后可以离线玩。无需注册，没有充值，也不涉及真钱。
 
-**[去 itch.io 游玩或下载](https://jerryszz02.itch.io/poker-game)** · **[GitHub 下载](https://github.com/Jerryszz02/pokerGame/releases/latest)**
+和 1 至 5 名 AI 对手打几手。刚才那次全下是在诈唬吗？从自己的座位回看那一刻，再切到全知视角看看对手到底拿了什么。
+
+**[去 itch.io 游玩或下载](https://jerryszz02.itch.io/poker-game)** · [看 B 站实机演示](https://www.bilibili.com/video/BV19NSxzBEm3/) · **[GitHub 下载](https://github.com/Jerryszz02/pokerGame/releases/latest)**
 
 **单人离线 · 1 至 5 名 AI 对手 · 四档难度 · 中英文界面**
 

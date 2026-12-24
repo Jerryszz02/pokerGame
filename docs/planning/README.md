@@ -2,9 +2,19 @@
 
 项目为 Godot 4 + GDScript 单人德州扑克练习游戏。桌面可离线运行，规则、对手 AI、本地教练和规则文字复盘均在本地完成；联网时，回放会自动请求 Cloudflare 服务补充文字解读。
 
-## 当前状态（2026-10-18 同步）
+## 当前状态（2026-12-24）
 
-本次请求：每周同步活跃项目文档。工作模式：状态同步；规范项目目录为 `/Users/jerryszz/Desktop/Projects/pokerGame`。本次从独立副本核对远端默认分支、PR #34/#35 合并记录、项目配置及宣传片交付清单；没有重新运行游戏、渲染视频或验证公开渠道。10 月 12 日的版本与用户验收记录继续作为带日期的历史证据。
+本次同步对外介绍与宣传片发布结果，规划下次更新。规范项目目录为 `/Users/jerryszz/Desktop/Projects/pokerGame`，从远端主干 `394471b` 核对。游戏仍为 **v1.4.0**。
+
+| 项目 | 状态与证据 |
+| --- | --- |
+| 商店和仓库 | 已更新并核实 [itch.io](https://jerryszz02.itch.io/poker-game) 的三手教程、四张实机图、宣传片与安装说明，以及 [GitHub](https://github.com/Jerryszz02/pokerGame) 的简介、网站和主题。见[商店记录](../storefront/README.md)。游戏包和 Devlog 保持原样。 |
+| 四条宣传片 | 已发布。YouTube 横版和 Shorts 已公开，小红书和 B 站均已在已发布列表核对。见[平台链接及核验结果](../promo-review/README.md)。观看和游玩效果有待观察。 |
+| 下次更新 | [任务与奖励、牌局分享、手机适配](next-update.md)处于计划中。积分赛先试本地玩法，联网榜单需另行评估。未增加游戏功能或网络调用。 |
+
+本次新增一份综合提案，更新本索引、双语介绍、商店和宣传片记录。保留原型需求、技术设计和首发验收历史，尚未进入实现，不拆分为三套研发文档。最小检查为 `python3 /Users/jerryszz/.agents/skills/plan-project-docs/scripts/audit_planning_docs.py --root <项目根目录>`，另核对商店预览、图片路径和宣传片版本。游戏包、用户验收和旧 CI 仍按下方日期引用。
+
+## 历史版本核对（2026-10-18）
 
 | 层次 | 已确认事实 | 证据与边界 |
 | --- | --- | --- |
@@ -18,19 +28,15 @@
 
 AI 已有 169 类翻前范围、当手公开行动推断、加权 Monte Carlo 胜率和有限行动收益评估。它是本地启发式模型，不是 CFR/GTO 求解器，也没有跨场次学习；测试通过不证明职业级强度。见 [AI 设计](../architecture.md#ai-layer)与[回归边界](test-plan.md#算法与教练回归)。
 
-未完成对局续玩、联网对战和跨设备存档未纳入已确认范围。四条宣传片已于 2026-10-15 完成本地交付；[PR #34](https://github.com/Jerryszz02/pokerGame/pull/34) 的工程与 [PR #35](https://github.com/Jerryszz02/pokerGame/pull/35) 的横版大字/开场修订均已合入主干。当前采用 Store / Xiaohongshu 的 R3、Bilibili 的 R2、Shorts 的 R0，文件身份与独立审核见[宣传片交付入口](../promo-review/README.md)。成片交付和代码合并不代表视频已上传发布；主观试听仍未验证。原分镜继续见[宣传计划](../promo-video-scripts.md)。
-
-已完成的一次性更新计划与实施过程已移出当前文档树，历史可通过 Git 查看。现行机制集中在[架构](../architecture.md)，操作与维护在[玩家指南](../player-guide.md)和 [Runbook](../runbook.md)，验证入口保留在下列长期项目文档中。
-
-本次仅同步本索引中的源码基线和宣传片完成状态，无新增或退役 planning 文件。最小检查为 `python3 /Users/jerryszz/.agents/skills/plan-project-docs/scripts/audit_planning_docs.py --root <项目根目录>`，仅核对索引和本地链接。未重复游戏全量验收；自动验证和人工反馈各自沿用带日期的证据。
-
-待确认：用户实测的具体 OS、架构、浏览器与逐项结果没有记录。GitHub Release 同步的读回核对属于 2026-10-12 历史记录，本轮未重复渠道验收；本次文档 PR 的检查须按该 PR 实际运行记录确认。
+未完成对局续玩、联网对战和跨设备存档未纳入当时范围。四条宣传片于 2026-10-15 完成本地交付。[PR #34](https://github.com/Jerryszz02/pokerGame/pull/34) 的工程与 [PR #35](https://github.com/Jerryszz02/pokerGame/pull/35) 的横版大字和开场修订均已合入主干。最终轮次、文件校验、主观试听边界和后续发布结果见[宣传片交付入口](../promo-review/README.md)。原分镜见[宣传计划](../promo-video-scripts.md)。
 
 ## 文档索引
 
 | 文档 | 职责 |
 | --- | --- |
-| [../promo-review/README.md](../promo-review/README.md) | 四条宣传片交付、最终轮次、审核与未发布/试听边界。 |
+| [next-update.md](next-update.md) | 三项更新的范围、可试数值、分阶段验收和未定事项。 |
+| [../storefront/README.md](../storefront/README.md) | 已采用的商店文案、实机图来源、仓库简介和本地预览。 |
+| [../promo-review/README.md](../promo-review/README.md) | 公开链接、最终轮次、制作审核与试听边界。 |
 | [../architecture.md](../architecture.md) | 当前规则、AI、持久化、教练和六维画像机制。 |
 | [../runbook.md](../runbook.md) | 本地检查、语言音频、Cloudflare 运维、构建与网络边界。 |
 | [../releases/1.4.0.md](../releases/1.4.0.md) | 当前版本的构建来源、公开渠道、Devlog 和验证限制。 |
