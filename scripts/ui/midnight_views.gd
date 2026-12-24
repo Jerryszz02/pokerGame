@@ -121,7 +121,12 @@ func collection(item: String = "lantern") -> void:
 	body.add_child(art)
 	var title := label(NAMES[item])
 	if item not in p.owned:
-		title += t(" · 正式场 %d 胜"," · %d ranked wins") % Progression.TROPHIES[item] if item in Progression.TROPHIES else t(" · %d 分"," · %d points") % Progression.PRICES[item]
+		if item == "watch":
+			title += t(" · 正式场首胜"," · First ranked win")
+		elif item in Progression.TROPHIES:
+			title += t(" · 正式场 %d 胜"," · %d ranked wins") % Progression.TROPHIES[item]
+		else:
+			title += t(" · %d 分"," · %d points") % Progression.PRICES[item]
 	body.add_child(views._label(title,20,host.COLOR_BRASS))
 	var actions := HFlowContainer.new()
 	body.add_child(actions)

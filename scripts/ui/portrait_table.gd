@@ -156,7 +156,10 @@ func _opponent(parent: Control, index: int) -> void:
 		row.add_child(view)
 	var action: String = host._action_label(player.last_action)
 	if player.status == "out": action = tr("已出局")
-	if player.current_bet and not action.contains(str(player.current_bet)): action += " %d" % player.current_bet
+	# Blind and raise actions already include the original amount. A refund
+	# can reduce current_bet after that action without changing its label.
+	if game.stage != "hand_over" and player.current_bet > 0 and player.last_action in ["Call","All-in"]:
+		action += " %d" % player.current_bet
 	column.add_child(_label("AI%d %s · %d" % [index,_role(index),player.stack],13,host.COLOR_BRASS if active else host.COLOR_CARD))
 	column.add_child(_label(action if action != "" else "—",13,host._muted_color()))
 	if player.status in ["folded","out"]: panel.modulate.a = 0.62

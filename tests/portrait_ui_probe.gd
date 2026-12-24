@@ -70,6 +70,9 @@ func _run() -> void:
 			await _press("Action_fold")
 			host._on_action("call",0,old_revision)
 			check(host.game.stage == "hand_over","stale action ignored")
+			var seat := host.find_child("Seat1Info",true,false) as PanelContainer
+			var action := seat.get_child(0).get_child(-1) as Label
+			check(action.text == host._action_label(host.game.players[1].last_action), "refund must not change displayed blind")
 			await _press("ShareHand")
 			var share := host.get_node("SharePanel") as SharePanel
 			check(not share.reveal and not share.current_text.contains(SharePanel.LINK),"default private question")
