@@ -28,12 +28,17 @@ func _run() -> void:
 func _playthrough(viewport_size: Vector2i) -> void:
 	DisplayServer.window_set_size(viewport_size)
 	root.size = viewport_size
-	await process_frame
-	# The OS window needs focus for popups to stay open; wait for it.
+	# The first frame can report focus before macOS delivers its startup
+	# focus-out/focus-in pair. Opening a popup then dismisses it mid-probe.
+	var focused_frames := 0
 	for i in range(600):
-		if root.get_window().has_focus():
-			break
 		await process_frame
+		focused_frames = focused_frames + 1 if root.has_focus() else 0
+		if focused_frames >= 3:
+			break
+	if focused_frames < 3:
+		_assert(false, "window did not regain focus at %s" % viewport_size)
+		return
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	scene.deepseek_review.service_url = ""
 	scene.profile_path = "user://poker_ui_playthrough_probe.cfg"
@@ -50,12 +55,15 @@ func _playthrough(viewport_size: Vector2i) -> void:
 	var tag := "%dx%d" % [viewport_size.x, viewport_size.y]
 
 	await _state(scene, tag + "_01_menu")
-	scene._show_help()
+	var help_button := scene.find_child("MenuHelpButton", true, false) as Button
+	_assert(help_button != null, "%s menu should expose a help button" % tag)
+	if help_button != null:
+		help_button.pressed.emit()
 	await process_frame
 	await process_frame
 	await _state(scene, tag + "_01b_help")
 	var help_popup: PopupPanel = scene.find_child("HelpPopup", true, false)
-	_assert(help_popup != null, "menu exposes rules and exit semantics")
+	_assert(help_popup != null and help_popup.visible, "%s menu exposes rules and exit semantics" % tag)
 	if help_popup != null:
 		help_popup.hide()
 	await process_frame
@@ -70,7 +78,10 @@ func _playthrough(viewport_size: Vector2i) -> void:
 			if popup != null:
 				break
 		_assert(popup != null, "%s settings popup should open from menu" % tag)
-		await process_frame
+		if popup == null:
+			scene.queue_free()
+			await process_frame
+			return
 		# Exercise the visible settings through their actual signals and save path.
 		scene.sound_toggle.button_pressed = false
 		scene.sound_player.stop()
@@ -465,7 +476,9 @@ func _wait_for_popup(scene: Node, max_frames: int = 12) -> PopupPanel:
 		await process_frame
 		var popup := _find_visible_popup(scene)
 		if popup != null:
-			return popup
+			await process_frame
+			if is_instance_valid(popup) and popup.visible and not popup.is_queued_for_deletion():
+				return popup
 	return null
 
 func _texture_filter_nearest(node: Node, context: String) -> void:
