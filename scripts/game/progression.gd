@@ -3,26 +3,36 @@ extends RefCounted
 ## Operations mutate a candidate profile only. PracticeStore commits it together
 ## with the hand index, so a failed write cannot spend or grant points.
 
-const PRICES := {"lantern":40, "moon":80, "rose":120, "crane":160, "fox":200, "raven":240, "ivy":180, "tide":240}
-const TROPHIES := {"watch":1, "fan":3}
-const TABLES := ["ivy", "tide", "fan"]
+const Catalog := preload("res://scripts/game/wardrobe_catalog.gd")
 const DAILY := [[2], [500], [1500], [120]]
 const WEEKLY := [[2,3,4], [500,1500,3000], [3000,6000,10000], [120,150,200]]
 
 static func fresh() -> Dictionary:
 	return {"version":1, "day":0, "balance":0, "wins":0, "target":"lantern",
-		"owned":[], "backs":"", "tables":"", "periods":{}, "events":{}, "active":""}
+		"owned":[], "backs":"", "tables":"", "skins":"", "periods":{}, "events":{}, "active":""}
+
+static func restore_rewards(p: Dictionary) -> bool:
+	var changed := false
+	if not p.has("skins"):
+		p.skins = ""
+		changed = true
+	for id in Catalog.TROPHIES:
+		if p.wins >= Catalog.TROPHIES[id] and id not in p.owned:
+			p.owned.append(id)
+			changed = true
+	return changed
 
 static func valid(p: Variant) -> bool:
 	if not p is Dictionary or p.get("version") != 1: return false
 	for key in ["balance", "wins", "day"]:
 		if not p.get(key) is int or p[key] < 0: return false
 	if not p.get("periods") is Dictionary or not p.get("events") is Dictionary or not p.get("owned") is Array: return false
-	if not p.get("active") is String or not PRICES.has(p.get("target")): return false
+	if not p.get("active") is String or not Catalog.for_sale(p.get("target")): return false
 	for item in p.owned:
-		if not PRICES.has(item) and not TROPHIES.has(item): return false
-	for kind in ["backs", "tables"]:
-		if p.get(kind) != "" and (not p.owned.has(p.get(kind)) or category(p[kind]) != kind): return false
+		if not Catalog.names.has(item): return false
+	for kind in Catalog.SLOTS:
+		if kind == "skins" and not p.has(kind): continue # First edition save.
+		if p.get(kind) != "" and not Catalog.can_equip(p, p.get(kind), kind): return false
 	for key in p.periods:
 		var row: Variant = p.periods[key]
 		if not row is Dictionary or not row.get("paid") is Dictionary: return false
@@ -111,23 +121,22 @@ static func _award(p: Dictionary, day: int, weekly: bool) -> void:
 				row.paid[token] = rule[1][i]
 				p.balance += rule[1][i]
 
-static func category(item: String) -> String:
-	return "tables" if item in TABLES else "backs"
-
 static func shop(p: Dictionary, action: String, item: String) -> bool:
 	match action:
 		"buy":
-			if not PRICES.has(item) or p.owned.has(item) or p.balance < PRICES[item]: return false
-			p.balance -= PRICES[item]
+			var cost := Catalog.price(p, item)
+			if cost < 0 or item in p.owned or p.balance < cost: return false
+			p.balance -= cost
 			p.owned.append(item)
 		"target":
-			if not PRICES.has(item) or p.owned.has(item): return false
+			if not Catalog.for_sale(item) or item in p.owned: return false
 			p.target = item
 		"equip":
-			if not p.owned.has(item): return false
-			p[category(item)] = item
+			var slot: String = Catalog.slots.get(item, "backs")
+			if not Catalog.can_equip(p, item, slot): return false
+			p[slot] = item
 		"reset":
-			if item not in ["backs","tables"]: return false
+			if item not in Catalog.SLOTS: return false
 			p[item] = ""
 		_: return false
 	return true
@@ -157,8 +166,7 @@ static func close(p: Dictionary, id: String, outcome: String) -> bool:
 			row.score += 3
 			p.balance += 25
 			p.wins += 1
-			for item in TROPHIES:
-				if p.wins == TROPHIES[item] and not p.owned.has(item): p.owned.append(item)
+			restore_rewards(p)
 		"tie":
 			row.score += 1
 			p.balance += 10

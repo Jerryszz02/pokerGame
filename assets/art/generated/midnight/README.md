@@ -4,6 +4,11 @@
 
 - `backs/` 为 256 × 384 的独立卡背。按透明轮廓裁切，统一色板、黄铜细边和切角，在 128 × 192 网格上整理后用最近邻放大两倍。等比居中显示，自定义卡背无需叠加默认的「◆」。
 - `tables/` 为 1619 × 971 的完整牌桌。沿用[原桌面](../table/poker-table.png)的木框、透明通道、座位框和公共牌框，在 Godot 中对毡面分色，将新生成的边饰左右镜像排入四角。沿用原有灯光层与桌面缩放方式。
+- [黑金守夜人](skins/watchman.png) 参照[原主角](../characters/player.png)和黑金斗篷设计，用内置 image_gen 生成透明角色，再在 Godot 中按原角色的基线排入 1672 × 941 图集。四格依次为坐姿、思考、推注、弃牌。
+
+## 黑金守夜人生成提示词
+
+> Use case: identity-preserve. Edit image 1, the original PokerGame four-pose horizontal player sprite sheet, dressing the identical player in the black and antique gold embroidered Night Watch outfit designed at bottom RIGHT of image 2. Return only ONE horizontal WIDE landscape transparent game sprite atlas with FOUR equally sized separate waist-up figures facing the camera, on a single line. Image 1 is the layout and human face reference, image 2 is the exact costume reference. Same short black hair swept aside, attentive dark eyes and gently oval face, adult, slim. Match image 2's black pointed hood with ornate gold embroidery, burgundy silk inside, warm ivory scarf, small brass pocket watch chain and clasp, and black cloak with gold embroidery. This is all ONE skin. Same seated figure in four distinct actions. From left to right: 1) sitting calm, neutral looking forward, hands out of sight. 2) contemplative with hand touching chin. 3) reaching forward pushing ONE single gold poker chip onto the table, natural anatomy. 4) lowered hood, head bowed, eyes looking down and shadowed, folded. In front of each, three short stacks of green, golden and burgundy chips resting on a very thin horizontal forest-green felt edge with brass trim, just like image 1. Keep centered at the 1/8, 3/8, 5/8 and 7/8 x positions, every character at the same scale and baseline. Separate each character from adjacent character by a narrow CLEARLY transparent gap, including separate felt segments, all fully visible with margin, no cropped heads / arms. Crisp retro 16 bit game pixel art with obvious LARGE pixel clusters, flat limited colors, confident stepped edges and black outlines just as the first sprite sheet. NO background other than true alpha. NO words, letters, cards, art board, price, ui, numerals, captions, contact shadow, scenery, rimlight, glow, soft shading or gradients. Exactly four poses featuring the identical outfit and face.
 
 ## 卡背生成提示词
 

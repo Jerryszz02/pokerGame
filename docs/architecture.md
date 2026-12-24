@@ -71,7 +71,11 @@ The visible wait before an AI action belongs to the UI layer and does not change
 
 ## UI And Art Layer
 
-`scripts/ui/portrait_table.gd` uses the same match, tutorial controller and revision checks for narrow layouts. `scripts/ui/midnight_views.gd` renders task tiers, cosmetic previews and local event records. Dynamic textures are listed in all export presets and checked by the packaged self-test.
+`scripts/ui/portrait_table.gd` uses the same match, tutorial controller and revision checks for narrow layouts. `scripts/ui/midnight_views.gd` renders tasks and local event records and opens the fitting room in `scripts/ui/collection_view.gd`.
+
+`scripts/game/wardrobe_catalog.gd` indexes the original inventory and the eight bilingual collection catalogs. It determines prices, slot eligibility and set completion. `Progression` validates purchases against the current balance and ownership. `PracticeStore` commits changes atomically and backfills the outfit slot and earned Night Cup rewards when loading older profiles. Only base items are owned. A combined or gilded back stores its component IDs or the `+gold` suffix in the equipped slot, and its eligibility is checked again on load.
+
+Both table layouts use the selected four-pose sheet for seat zero. `scripts/ui/collection_back.gd` draws the same design on every concealed card using only the selected cosmetic ID. Catalog scripts and dynamic textures are listed in all export presets and checked by the packaged self-test.
 
 `scripts/ui/main.gd` coordinates live play, configuration, and the guided tutorial on the real table. `scripts/ui/practice_views.gd` renders records, filtered statistics and immutable replay frames without assigning replay state to the live game. The UI builds the interface programmatically with Godot `Control` nodes and theme overrides. It composes generated PNG textures from `assets/art/generated/` for the menu, title, table, characters, cards, action tags, neutral nameplates, and modular chips. Dynamic localized text, card ranks, suits, values, and event content remain runtime-rendered so game information stays exact. Buttons, fields, panels, sliders, blind-role badges, the pot amount plaque, and HUD chrome use hard-edged `StyleBoxFlat` or runtime-drawn controls instead of enlarged UI atlases.
 

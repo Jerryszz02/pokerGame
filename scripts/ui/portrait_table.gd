@@ -130,11 +130,12 @@ func _role(index: int) -> String:
 	return "/".join(roles)
 
 func _avatar(index: int, height: int) -> Control:
-	var sheet: Texture2D = host.CHARACTER_TEXTURES[index]
+	var sheet: Texture2D = host._character_texture(index)
 	var width := sheet.get_width()/4.0
 	var region := Rect2(width*host._avatar_state(index),0,width,sheet.get_height())
 	var avatar: TextureRect = host._texture_rect(host._atlas_texture(sheet,region),TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	avatar.custom_minimum_size = Vector2(height*0.82,height)
+	host._celebrate_lunar_win(index,avatar)
 	return avatar
 
 func _opponent(parent: Control, index: int) -> void:
