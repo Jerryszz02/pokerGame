@@ -33,6 +33,8 @@ def main():
         ('portrait_ui_probe.gd', 'Portrait UI probes passed.'),
         ('hand_share_test.gd', 'Share privacy tests passed.'),
         ('progression_test.gd', 'Progression tests passed.'),
+        ('wardrobe_test.gd', 'Wardrobe tests passed.'),
+        ('wardrobe_ui_probe.gd', 'Wardrobe UI probes passed.'),
         ('localization_test.gd', 'Localization tests passed.'),
         ('localization_ui_probe.gd', 'Localization UI probes passed.'),
         ('audio_test.gd', 'Audio tests passed.'),

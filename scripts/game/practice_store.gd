@@ -47,7 +47,7 @@ func load() -> Dictionary:
 	if dir == null:
 		return state.duplicate(true)
 	var repaired := state.duplicate(true)
-	var dirty := false
+	var dirty := Progression.restore_rewards(repaired.progress)
 	for filename in dir.get_files():
 		if not filename.begins_with("hand_") or not filename.ends_with(".json"):
 			continue

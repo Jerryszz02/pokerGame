@@ -16,8 +16,9 @@ func run(scene: Node) -> int:
 	_check(TranslationServer.translate("设置") == "设置", "export contains Chinese translations")
 	TranslationServer.set_locale(previous_locale)
 	_check(GameAudio.MUSIC.get_length() > 300.0, "export contains complete background music")
-	for item in MidnightViews.NAMES:
-		_check(MidnightViews.texture(item,null) != null, "export contains Midnight texture " + item)
+	_check(WardrobeCatalog.sets.size() == 9 and WardrobeCatalog.names.size() == 79, "export contains every collection")
+	for item in WardrobeCatalog.names:
+		_check(MidnightViews.texture(item,null) != null, "export contains collection texture " + item)
 	for effect in GameAudio.EFFECTS.values():
 		_check(effect.get_length() > 0.0, "export contains decodable card/chip sounds")
 	scene.profile.settings.sound_enabled = false

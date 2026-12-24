@@ -78,7 +78,7 @@ const SEAT_ORDERS_BY_PLAYER_COUNT := {
 	6: [0, 5, 3, 2, 1, 4]
 }
 const SEAT_LAYOUTS := {
-	0: {"portrait": Vector2(0.500, 0.910), "portrait_h": 0.245, "info": Vector2(0.500, 0.735), "plate": Vector2(0.500, 0.835)},
+	0: {"portrait": Vector2(0.500, 0.966), "portrait_h": 0.245, "info": Vector2(0.500, 0.735), "plate": Vector2(0.500, 0.835)},
 	1: {"portrait": Vector2(0.280, 0.090), "portrait_h": 0.225, "info": Vector2(0.280, 0.285), "plate": Vector2(0.280, 0.175)},
 	2: {"portrait": Vector2(0.500, 0.080), "portrait_h": 0.225, "info": Vector2(0.500, 0.280), "plate": Vector2(0.500, 0.165)},
 	3: {"portrait": Vector2(0.720, 0.090), "portrait_h": 0.225, "info": Vector2(0.720, 0.285), "plate": Vector2(0.720, 0.175)},
@@ -118,6 +118,7 @@ var log_open := false
 var paused := false
 var raise_expanded := false
 var last_seen_event_fingerprint := ""
+var _celebrated_hand := ""
 var last_rendered_pot := -1
 var current_mode := "free"
 var pending_match_config: Dictionary = MatchConfig.DEFAULTS.duplicate(true)
@@ -1287,8 +1288,13 @@ func _stage_place_centered(node: Control, center: Vector2) -> Control:
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return node
 
+func _character_texture(player_index: int) -> Texture2D:
+	if player_index == 0:
+		return MidnightViews.texture(practice_store.state.progress.get("skins", ""), CHARACTER_TEXTURES[0])
+	return CHARACTER_TEXTURES[clampi(player_index, 0, CHARACTER_TEXTURES.size() - 1)]
+
 func _character_cell_aspect(player_index: int) -> float:
-	var texture: Texture2D = CHARACTER_TEXTURES[clampi(player_index, 0, CHARACTER_TEXTURES.size() - 1)]
+	var texture := _character_texture(player_index)
 	return float(texture.get_width()) / 4.0 / float(texture.get_height())
 
 func _seat_portrait(player_index: int, layout: Dictionary) -> Control:
@@ -1298,14 +1304,14 @@ func _seat_portrait(player_index: int, layout: Dictionary) -> Control:
 	var frame := Control.new()
 	frame.name = "Seat%dPortrait" % player_index
 	_stage_place(frame, layout.portrait, Vector2(width_frac, height_frac))
-	var texture_index := clampi(player_index, 0, CHARACTER_TEXTURES.size() - 1)
-	var texture: Texture2D = CHARACTER_TEXTURES[texture_index]
+	var texture := _character_texture(player_index)
 	var cell_width := float(texture.get_width()) / 4.0
 	var region := Rect2(cell_width * clampi(_avatar_state(player_index), 0, 3), 0, cell_width, texture.get_height())
 	var sprite := _texture_rect(_atlas_texture(texture, region), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	sprite.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(sprite)
+	_celebrate_lunar_win(player_index, frame)
 	var outline_state := _portrait_outline_state(player_index)
 	if not outline_state.is_empty():
 		var material := ShaderMaterial.new()
@@ -1325,13 +1331,41 @@ func _seat_portrait(player_index: int, layout: Dictionary) -> Control:
 			sprite.modulate = Color(0.30, 0.32, 0.30)
 	return frame
 
+func _celebrate_lunar_win(player_index: int, frame: Control) -> void:
+	if player_index != 0 or game.stage != TableState.STAGE_HAND_OVER: return
+	if practice_store.state.progress.get("skins") != "lunar_astronaut": return
+	if not game.winners.any(func(win): return win.player_index == 0): return
+	var hand: String = game.completed_hand_record().get("id", "")
+	if hand.is_empty() or hand == _celebrated_hand: return
+	_celebrated_hand = hand
+	for i in 3:
+		var chip := _texture_rect(_atlas_texture(CHIP_MODULES_TEXTURE, Rect2(4 + (i + 1) * 32, 4, 24, 12)), TextureRect.STRETCH_SCALE)
+		chip.name = "OrbitChip%d" % i
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		chip.anchor_left = 0.1 if i == 1 else 0.74
+		chip.anchor_right = chip.anchor_left
+		chip.anchor_top = 0.72
+		chip.anchor_bottom = 0.72
+		chip.offset_right = 10 if compact else 14
+		chip.offset_bottom = 5 if compact else 7
+		chip.modulate.a = 0
+		frame.add_child(chip)
+		var rise := create_tween().bind_node(chip)
+		rise.tween_interval(i * 0.12)
+		rise.tween_property(chip, "modulate:a", 1.0, 0.12)
+		rise.parallel().tween_property(chip, "anchor_top", 0.18, 0.8).set_trans(Tween.TRANS_SINE)
+		rise.parallel().tween_property(chip, "anchor_bottom", 0.18, 0.8).set_trans(Tween.TRANS_SINE)
+		rise.parallel().tween_property(chip, "modulate:a", 0.0, 0.35).set_delay(0.45)
+		rise.tween_callback(chip.queue_free)
+
 func _seat_current_marker(player_index: int, layout: Dictionary) -> Control:
 	if player_index != game.current_player_index or game.stage == TableState.STAGE_HAND_OVER:
 		return null
 	var holder := CenterContainer.new()
 	holder.name = "Seat%dCurrentMarker" % player_index
 	var portrait_position: Vector2 = layout.portrait
-	var vertical_offset := 0.09 if portrait_position.y > 0.75 else 0.11
+	var vertical_offset := 0.102 if portrait_position.y > 0.75 else 0.11
 	_stage_place_centered(holder, Vector2(portrait_position.x, portrait_position.y - vertical_offset))
 	holder.z_as_relative = false
 	holder.z_index = 5
@@ -1841,13 +1875,13 @@ func _card_view(card: Dictionary, face_up: bool, compact: bool = false) -> Contr
 	if face_up: panel.set_meta("card_key", CardUtil.card_key(card))
 	panel.custom_minimum_size = CARD_SIZE_COMPACT if compact else CARD_SIZE
 	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	if not face_up and not practice_store.state.progress.backs.is_empty():
+		panel.add_child(CollectionBack.new(practice_store.state.progress.backs))
+		return panel
 	var card_region := Rect2(50, 45, 320, 440) if face_up else Rect2(735, 40, 330, 455)
 	var card_art := _texture_rect(_atlas_texture(CARD_COMPONENTS_TEXTURE, card_region), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
-	if not face_up:
-		card_art.texture = MidnightViews.texture(practice_store.state.progress.backs,card_art.texture)
 	card_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(card_art)
-	if not face_up and not card_art.texture is AtlasTexture: return panel
 	var label := Label.new()
 	label.text = CardUtil.card_label(card) if face_up else "◆"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2313,7 +2347,10 @@ func _status_message() -> String:
 		if current_mode == "night_practice": return MidnightViews.t("免费练习 · ","Free practice · ") + result
 		if not practice_store.saved(game.completed_hand_record().get("id","")): return result + MidnightViews.t(" · 待保存"," · Save pending")
 		var wins: int = practice_store.state.progress.wins
-		if outcome == "win" and wins in [1,3]: result += MidnightViews.t(" · 解锁 "," · Unlocked ") + MidnightViews.label(MidnightViews.NAMES["watch" if wins == 1 else "fan"])
+		if outcome == "win":
+			var prize: Variant = WardrobeCatalog.TROPHIES.find_key(wins)
+			if prize != null:
+				result += MidnightViews.t(" · 解锁 ", " · Unlocked ") + MidnightViews.label(WardrobeCatalog.names[prize])
 		return result + MidnightViews.t(" · 到账 %d · 榜分 +%d"," · Paid %d · Score +%d") % [{"win":25,"tie":10,"loss":0}[outcome],{"win":3,"tie":1,"loss":0}[outcome]]
 	if game.stage == TableState.STAGE_HAND_OVER:
 		return _localized_game_message(game.last_message)
