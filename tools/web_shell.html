@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=contain">
 		<meta name="color-scheme" content="dark">
 		<title>$GODOT_PROJECT_NAME</title>
 		<style>
@@ -11,6 +11,7 @@ html, body {
 	padding: 0;
 	border: 0;
 	height: 100%;
+	height: 100dvh;
 }
 
 body {
@@ -188,7 +189,7 @@ body {
 			stall: 'The files are ready, but the game is taking longer than expected to start. You can keep waiting, or retry.',
 			retry: 'Retry',
 			details: 'Technical details',
-			missing: 'Your browser is missing features PokerGame needs to run in a browser.',
+			missing: 'Your browser is missing features PokerGame needs. Open the game link in Safari or Chrome outside the in-app browser.',
 			connection: 'The game files could not be downloaded because the connection was interrupted or blocked. Check your connection and try again.',
 			script: 'The game startup script could not be loaded. Check your connection and try again.',
 			generic: 'Something went wrong while starting PokerGame. Please try again.'
@@ -204,7 +205,7 @@ body {
 			stall: '\u8d44\u6e90\u5df2\u5c31\u7eea\uff0c\u4f46\u6e38\u620f\u542f\u52a8\u65f6\u95f4\u6bd4\u9884\u671f\u66f4\u957f\u3002\u60a8\u53ef\u4ee5\u7ee7\u7eed\u7b49\u5f85\uff0c\u6216\u91cd\u8bd5\u3002',
 			retry: '\u91cd\u8bd5',
 			details: '\u6280\u672f\u7ec6\u8282',
-			missing: '\u60a8\u7684\u6d4f\u89c8\u5668\u7f3a\u5c11\u8fd0\u884c PokerGame \u6240\u9700\u7684\u7279\u6027\u3002',
+			missing: '浏览器缺少运行所需功能。请复制游戏链接，用系统浏览器 Safari 或 Chrome 打开。',
 			connection: '\u6e38\u620f\u6587\u4ef6\u4e0b\u8f7d\u5931\u8d25\uff0c\u8fde\u63a5\u53ef\u80fd\u5df2\u4e2d\u65ad\u6216\u88ab\u62e6\u622a\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u540e\u91cd\u8bd5\u3002',
 			script: '\u6e38\u620f\u542f\u52a8\u811a\u672c\u52a0\u8f7d\u5931\u8d25\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u540e\u91cd\u8bd5\u3002',
 			generic: '\u542f\u52a8 PokerGame \u65f6\u51fa\u73b0\u95ee\u9898\uff0c\u8bf7\u91cd\u8bd5\u3002'

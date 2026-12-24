@@ -33,6 +33,8 @@ The main scene is `res://scenes/main.tscn`, backed by `scripts/ui/main.gd`.
 - `match_config.gd` validates the supported integer stack/blind presets and normalizes old preferences.
 - `local_profile.gd` stores versioned preferences and legacy aggregate statistics at `user://poker_profile.cfg`, guarding newer-format files against overwrite.
 - `practice_store.gd` owns atomic completed-hand files, a compact cumulative ledger, match outcomes, separate three-hand guided progress, legacy seven-lesson progress, achievements, and the one-time legacy summary import.
+- `progression.gd` updates a candidate practice profile. Local day and Monday-based week keys track paid tiers. Each hand retains its settlement date and eligibility on retry. Night Cup registration reserves points and a weekly entry in one write. Recovery indexes any durable final hand before refunding a remaining open entry.
+- `hand_share.gd` builds an allowlisted public summary. Only a validated human before-action snapshot can supply a question. `share_panel.gd` renders those same lines in a private 960×1200 viewport and exports PNG or text without capturing the table or replay.
 - `tutorial_controller.gd` prepares three independent deterministic teaching hands. Short dialogue and focused table controls guide the first two hands; the third permits free legal actions. All actions use `PokerRound.apply_action()` and normal showdown evaluation. Guided hands do not enter ordinary records or statistics.
 - `poker_reference.gd` supplies localized rules and nine hand-rank examples verified with `HandEvaluator`.
 - `localization.gd` selects the system/Chinese/English locale and renders translated templates from structured game data without changing poker state or saved records.
@@ -68,6 +70,8 @@ The `ActionEV` model used by medium/hard does not search future betting streets 
 The visible wait before an AI action belongs to the UI layer and does not change decision strength. Normal pace uses randomized 3-5 second delays for simple/medium/hell and personality-specific ranges for hard. Fast pace uses 0.25-0.55 seconds. Computation overlaps the delay; pausing freezes the remaining delay and defers completed results.
 
 ## UI And Art Layer
+
+`scripts/ui/portrait_table.gd` uses the same match, tutorial controller and revision checks for narrow layouts. `scripts/ui/midnight_views.gd` renders task tiers, cosmetic previews and local event records. Dynamic textures are listed in all export presets and checked by the packaged self-test.
 
 `scripts/ui/main.gd` coordinates live play, configuration, and the guided tutorial on the real table. `scripts/ui/practice_views.gd` renders records, filtered statistics and immutable replay frames without assigning replay state to the live game. The UI builds the interface programmatically with Godot `Control` nodes and theme overrides. It composes generated PNG textures from `assets/art/generated/` for the menu, title, table, characters, cards, action tags, neutral nameplates, and modular chips. Dynamic localized text, card ranks, suits, values, and event content remain runtime-rendered so game information stays exact. Buttons, fields, panels, sliders, blind-role badges, the pot amount plaque, and HUD chrome use hard-edged `StyleBoxFlat` or runtime-drawn controls instead of enlarged UI atlases.
 

@@ -61,7 +61,7 @@ var record_public_history := true
 func _init() -> void:
 	shuffle_rng.randomize()
 
-func start_new_match(ai_count: int, selected_difficulty: String, options: Dictionary = {}) -> void:
+func start_new_match(ai_count: int, selected_difficulty: String, options: Dictionary = {}, entry_id: String = "") -> void:
 	var raw := options.duplicate(true)
 	raw.ai_count = ai_count
 	raw.difficulty = selected_difficulty
@@ -70,7 +70,7 @@ func start_new_match(ai_count: int, selected_difficulty: String, options: Dictio
 	initial_stack = match_config.initial_stack
 	small_blind = match_config.small_blind
 	big_blind = match_config.big_blind
-	match_id = _new_id("match")
+	match_id = entry_id if not entry_id.is_empty() else _new_id("match")
 	players = []
 	players.append(_make_player(0, "你", true, "human", {}))
 	for i in range(int(match_config.ai_count)):
@@ -701,7 +701,7 @@ func _finish_hand() -> void:
 	if last_hand_human_delta > max_single_hand_win:
 		max_single_hand_win = last_hand_human_delta
 	_hand_peak_stack = maxi(_hand_peak_stack, int(players[0].stack))
-	if players[0].stack <= 0 or _players_with_chips().size() < 2:
+	if players[0].stack <= 0 or _players_with_chips().size() < 2 or (MatchConfig.is_night(match_config.mode) and hands_completed >= 10):
 		_finish_match()
 	if not _hand_id.is_empty() and _hand_starting_stacks.size() == players.size():
 		_append_frame("settlement", last_message, {})
@@ -729,7 +729,7 @@ func _build_completed_record() -> Dictionary:
 	var rank_value := int(players[0].hand_result.get("rank_value", -1))
 	return {
 		"schema_version": 1, "id": _hand_id, "match_id": match_id,
-		"hand_number": hand_number, "created_at": _hand_created_at,
+		"hand_number": hand_number, "created_at": _hand_created_at, "settled_day": Progression.today(),
 		"config": match_config.duplicate(true), "assistance_viewed": _assistance_viewed,
 		"frames": _hand_frames.duplicate(true), "starting_stacks": _hand_starting_stacks.duplicate(),
 		"net_changes": net, "refunds": _refunds.duplicate(true), "pots": side_pots.duplicate(true),
@@ -765,6 +765,13 @@ func _append_frame(frame_type: String, label: String, action: Dictionary) -> voi
 
 func _new_id(prefix: String) -> String:
 	return "%s-%s" % [prefix, Crypto.new().generate_random_bytes(16).hex_encode()]
+
+static func night_result(seats: Array) -> String:
+	var tied := false
+	for i in range(1, seats.size()):
+		if seats[i].stack > seats[0].stack: return "loss"
+		if seats[i].stack == seats[0].stack: tied = true
+	return "tie" if tied else "win"
 
 func _finish_match() -> void:
 	match_over = true

@@ -62,7 +62,8 @@ func open_live(owner: Control, context: Dictionary) -> void:
 	box.add_child(toggle)
 	service.completed.connect(_on_result)
 	if get_parent() == null: owner.add_child(self)
-	popup_centered(Vector2i(600, 440))
+	if owner.compact: status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	popup_centered(Vector2i(340,480) if owner.compact else Vector2i(600, 440))
 	_request(context)
 
 func _request(context: Dictionary) -> void:

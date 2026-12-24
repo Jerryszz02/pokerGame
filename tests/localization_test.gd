@@ -67,7 +67,10 @@ func _test_catalog() -> void:
 		for i in range(mini(source.size(),translated.size())):
 			_assert(source[i].get_string() == translated[i].get_string(),"placeholder order/type: "+row[0])
 	Localization.apply_choice("en")
-	_assert(Localization.message("你 用同花顺赢得 40。") == "You with Straight flush wins 40.","legacy result localizes without rewriting saved text")
+	_assert(Localization.message("你 用同花顺赢得 40。") == "You won  ·  Straight flush  ·  40 chips","legacy result localizes without rewriting saved text")
+	_assert(Localization.message("你 无人跟注，赢得 170。") == "You won 170 uncontested.","human won without showdown")
+	_assert(Localization.message("AI 1 无人跟注，赢得 20。") == "AI 1 won 20 uncontested.","opponent won without showdown")
+	_assert(Localization.message("你 收回未被跟注的 930。") == "You got 930 uncalled chips back.","human refund")
 	_assert(Localization.message("a player's own note") == "a player's own note","unknown legacy text must remain unchanged")
 	Localization.apply_choice("zh_CN")
 	_assert(Localization.message("你 用同花顺赢得 40。") == "你 用同花顺赢得 40。","Chinese stored result remains exact")
