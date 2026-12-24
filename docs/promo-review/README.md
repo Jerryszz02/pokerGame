@@ -1,6 +1,19 @@
 # PokerGame v1.4.0 宣传片交付
 
-制作日期：2026-10-15。当前游戏源码 `42e62f83f9b2c439eb636ac86195312e49604af0`。补录了九组当前版本实机素材，用 Remotion 完成四个平台版本；录制、剪辑、技术检测与独立审核分别留存证据。没有上传或发布视频。
+## 2026-12-24 发布记录
+
+| 成片 | 公开链接 | 当日核对结果 |
+| --- | --- | --- |
+| Store | [YouTube 横版](https://www.youtube.com/watch?v=enfJ4t1vgJE) | 已公开。[itch.io 商店](https://jerryszz02.itch.io/poker-game)的视频栏和正文均指向这条成片。 |
+| Shorts | [YouTube Shorts](https://www.youtube.com/shorts/3uvTnO36w8E) | 已公开。频道高级功能尚未验证，未附加关联视频。 |
+| Xiaohongshu | [我做了一间免费的像素德州牌室](https://www.xiaohongshu.com/explore/6b2c898f000000000b00416b) | 已进入创作中心的已发布列表，在账号主页也能找到。 |
+| Bilibili | [我做了一个免费的单机德州扑克练习室，三手入门，打完还能复盘](https://www.bilibili.com/video/BV19NSxzBEm3/) | 已完成 1080P 转码并进入已发布列表。 |
+
+以上记录以各平台的发布状态为准。10 月交付清单中的 `published: false` 记录制作当天的状态。发布时沿用最终成片，简介保留素材署名。宣传效果需另看各平台的访问、游玩和下载数据。
+
+## 2026-10-15 制作记录
+
+制作时游戏源码为 `42e62f83f9b2c439eb636ac86195312e49604af0`。补录九组实机素材，用 Remotion 完成四个平台版本。录制、剪辑、技术检测与独立审核分别留存证据。
 
 当前大字版本与配套资料位于 `export/promo/v1.4.0/production-2026-10-15/delivery-bold-titles/`，打开其中的 `index.html` 可以播放、比较和下载四个版本。大型媒体保存在 canonical 工作区的忽略目录，不进入 Git。原 `delivery/` 及旧 ZIP 保留；相邻的 `raw/`、`revisions/R0/` 至 `revisions/R3/` 保留原片、历轮成片、时间线快照和检测证据。
 
@@ -29,7 +42,7 @@
 
 ## 使用与复现
 
-- 发布时附上 [四平台文案与必要署名](publishing-copy.md)，保留音乐作者、来源、许可和修改说明。
+- [原始文案草稿与必要署名](publishing-copy.md)保留音乐作者、来源、许可和修改说明。各平台最终标题和正文以公开链接为准。
 - [剪辑工程说明](../../tools/promo-edit/README.md)包含依赖、素材校验、Studio、渲染及检测命令。
 - [来源清单](capture-manifest.json)与 [录制说明](capture-notes.md)记录九条素材、18 个 AVI / MP4 哈希、当前版本和独立存档边界。
 - [工具比较](tool-choice.md)说明 Remotion、Adobe Quick Cut 和 Descript 的取舍；本次使用本地 Remotion，没有把原片上传给后两者。

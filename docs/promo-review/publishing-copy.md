@@ -1,6 +1,6 @@
 # 宣传片发布文案草稿
 
-以下为可复制文案，**尚未上传或发布，不表示成片已通过审核**。四条本地成片位于 `/Users/jerryszz/Desktop/Projects/pokerGame/export/promo/v1.4.0/production-2026-10-15/revisions/<轮次>/`；采用独立审核确认的文件与 SHA-256 后再由用户发布。
+这里保留制作时的文案草稿和素材署名。四条成片已于 2026-12-24 发布。最终标题、平台链接和核对结果见[发布记录](README.md)，成片版本与校验值见[交付清单](delivery-manifest.json)。
 
 ## itch.io / YouTube 横版 · `Store.mp4`
 

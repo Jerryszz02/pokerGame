@@ -1,16 +1,12 @@
 # Player-facing storefront
 
-English copy and original PokerGame media for GitHub and itch.io. The current game supports English and Simplified Chinese, browser play, and offline Windows/macOS play. These files describe v1.4.0; editing them does not update itch.io or any release binary. Current release and runtime verification boundaries are in the [v1.4.0 release record](../releases/1.4.0.md).
+The [public itch.io page](https://jerryszz02.itch.io/poker-game) and [GitHub About section](https://github.com/Jerryszz02/pokerGame) were updated and checked on 2026-12-24. This directory mirrors the store copy for v1.4.0. Editing a file here does not publish a page or change a game build. See the [release record](../releases/1.4.0.md) for the packages and their checks.
 
 ## Design direction
 
-The audience is a player looking for a small single-player poker game. The page’s job is to show what playing looks like and lead to browser play or the correct desktop download.
+Keep “Your seat at the table is always open.” Lead into “Learn poker. Make mistakes. Replay every decision.” Show what a new player can do for free, then show the actual three-hand tutorial, live coaching, replay and style chart. Distinguish browser loading from offline desktop play. Only advertise features available in the current build.
 
-- Palette: room `#07120F`, felt `#10251F`, brass `#D3AC59`, ivory `#F2E7CD`, muted text `#C4CDBF`.
-- Type: Georgia headings, Arial body; the title artwork supplies the pixel lettering. Body text stays readable instead of using a pixel font throughout.
-- Layout: title banner → short hook and download link → language disclosure → actual gameplay → opponent/pacing features → practical download details and feedback.
-- Signature: the game’s lamp-lit room continues into the page background, while the gameplay table stays the main evidence.
-- GitHub has its own layout and does not support a custom README page background; the banner and screenshots carry the same identity there.
+The lamp-lit banner and room artwork frame one column of readable text. The preview uses Georgia for headings and Arial for body text. The palette combines room `#07120F`, felt `#10251F`, brass `#D3AC59`, ivory `#F2E7CD` and muted text `#C4CDBF`. Keep the cover, banner, background and AI artwork disclosure when updating copy.
 
 ## Reference research — 2026-09-08
 
@@ -27,6 +23,19 @@ Reference descriptions and public engagement were inspected through web retrieva
 The implementation also follows itch.io’s [page design guidance](https://itch.io/docs/creators/design): match the game’s theme, use a banner/background, keep gameplay images visible, and explain controls and requirements.
 
 ## Assets
+
+The current description shows four game captures in this order.
+
+| Screenshot | Feature and source |
+| --- | --- |
+| [Best five](../media/v1.4.0/best-five.png) | [Three-hand tutorial](../media/v1.4.0/README.md) hosted on the itch.io image CDN. |
+| [Live coach](../media/v1.3.0/live-coach.png) | Practice hints from the [v1.3.0 captures](../media/v1.3.0/README.md). |
+| [Replay](../media/v1.3.0/replay-analysis.png) | Review of a completed hand. |
+| [Player radar](../media/v1.3.0/player-radar.png) | Six-axis player profile. |
+
+The three v1.3.0 URLs reuse the immutable GitHub commit used in that release’s devlog. Keep the absolute URLs in the store editor and local paths in the preview.
+
+### Original artwork and earlier screenshots
 
 Shared artwork is in `../media/`; the v1.0.0 gameplay screenshots are in `../media/v1.0.0/`. See the [media index](../media/README.md) for version-specific devlog covers. Screenshots were captured on 2026-09-08 from commit `c452b68e2ee0b90ff7062de099d082f5aeea43dd`, the refreshed `origin/main` checkout used for this change. They show actual game rendering at 1280 × 720, without retouching or translated UI.
 
@@ -50,28 +59,25 @@ GODOT_BIN="$(python3 tools/bootstrap_godot.py)"
 
 The probe writes to `/tmp/poker_audit/`; inspect timestamps before choosing captures because old files may remain. Do not use forced win/bust fixture images as ordinary gameplay marketing screenshots. The media directory has `.gdignore`, and release presets already exclude `docs/*`.
 
-## itch.io publishing fields
+## Published fields and checks
 
-- Project: https://jerryszz02.itch.io/poker-game
-- Edit: https://itch.io/game/edit/4983610
-- Title: `PokerGame`
-- Suggested tagline: `Texas Hold’em in a late-night pixel poker room. Face 1–5 AI opponents. Play in your browser or offline on desktop.`
-- Description: `description.html`.
-- Download instructions: `install.html`.
-- Genre: Card Game.
-- Suggested relevant tags: `poker`, `singleplayer`, `pixel-art`, `strategy`, `2d`.
-- Language metadata: English and Chinese (Simplified), both available in the game.
-- Preserve current price, release files, visibility, and AI-art disclosure.
+| Field | Value |
+| --- | --- |
+| [itch.io editor](https://itch.io/game/edit/4983610) | PokerGame |
+| Short description | Free Texas Hold’em. Learn in three hands, face 1–5 AI opponents and review your play. Browser or offline. |
+| Description and download instructions | [Description](description.html) and [instructions](install.html) |
+| Gameplay video | [60-second trailer](https://www.youtube.com/watch?v=enfJ4t1vgJE) in both the video field and opening copy |
+| GitHub website | [Play or download on itch.io](https://jerryszz02.itch.io/poker-game) |
+| GitHub description | Free single-player Texas Hold’em in a pixel-art poker room. Learn in three hands, play against 1–5 AI opponents and review every decision. Play in your browser or offline on Windows and macOS. English / 简体中文. |
+| GitHub topics | `card-game`, `gdscript`, `godot`, `godot4`, `hand-history`, `offline-game`, `pixel-art`, `poker`, `singleplayer`, `texas-holdem` |
 
-Upload the four screenshots, cover and banner to itch.io itself. `description.html` now contains the uploaded itch.io CDN URLs and can be pasted directly into the HTML editor. When replacing screenshots, update these absolute URLs after uploading. After saving, verify the public HTML retains all image `src` attributes and each image URL returns an image response. Do not publish relative local image paths. Keep a single content column with embedded gameplay screenshots if supported; otherwise keep the screenshots sidebar visible.
+Use Card Game as the genre and list English and Simplified Chinese. Suggested relevant tags include `poker`, `singleplayer`, `pixel-art`, `strategy` and `2d`.
 
-Theme editor values: background `#07120F`, content background `#10251F`, text `#F2E7CD`, links/buttons `#D3AC59`. Background image: centered, cover, no repeat. Use readable, opaque content backing. Banner: `pokergame-banner.png`. Check desktop and narrow viewport rendering before saving.
-
-The public page was rechecked on 2026-10-12: the desktop downloads are labeled Version 1.4.0 and its development log lists the three-hand tutorial update. Its main description still uses the older v1.3.0 heading and seven-tutorial wording. This sync updates the local HTML source and GitHub documentation only; applying the new storefront copy to itch.io remains a separate publication step. Package provenance and owner acceptance are in the [release record](../releases/1.4.0.md).
+The public page showed the three-hand tutorial, all four inline images and the trailer link. The single-column theme can hide the video sidebar, so keep the visible link. The local preview supports the `#download` jump. The store filters that fragment, so use itch.io’s own download controls on the live page. The existing price, game files, visibility and devlog were left in place. The [publication log](../promo-review/README.md) lists all four videos.
 
 ## Local preview
 
-`preview.html` is a standalone approximation for reviewing the copy, images, palette, and narrow layouts. Its main copy mirrors `description.html`, substituting local files for the three hosted screenshots. Keep those two bodies in sync when changing copy; `install.html` supplies the separate platform download instructions. The preview does not replicate itch.io’s generated download/metadata controls and is not a separate deployed website.
+[preview.html](preview.html) reproduces the description with local media and a sample download section. The real game frame, download controls and metadata come from itch.io. Keep the description and the preview body in sync when changing the copy.
 
 Open `preview.html` directly, or serve the repository:
 
