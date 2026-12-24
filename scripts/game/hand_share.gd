@@ -10,7 +10,7 @@ static func _t(zh: String, en: String) -> String:
 
 static func choices(record: Dictionary) -> Array:
 	var result := []
-	for i in range(record.frames.size()):
+	for i in range(1,record.frames.size()):
 		var frame: Dictionary = record.frames[i]
 		if not _hero_action(frame): continue
 		var ctx: Variant = frame.get("decision_context")
@@ -20,9 +20,22 @@ static func choices(record: Dictionary) -> Array:
 		if round_before == null or not round_before.is_human_turn(): continue
 		if round_before.players[0].hole_cards.size() != 2 or round_before.players[0].hole_cards != record.frames[0].players[0].hole_cards: continue
 		if round_before.community_cards != frame.community_cards or round_before.hand_number != record.hand_number: continue
+		if not _matches_before_action(ctx,record.frames[i-1]): continue
 		if frame.action.type not in ctx.legal_actions: continue
 		result.append(i)
 	return result
+
+static func _matches_before_action(ctx: Dictionary, before: Dictionary) -> bool:
+	# A raise can bring action back to the same seat on an unchanged board.
+	# Match the preceding replay frame using only public information.
+	for key in ["stage","community_cards","current_player_index","pot","current_bet","min_raise",
+			"button_index","small_blind_player_index","big_blind_player_index"]:
+		if ctx[key] != before[key]: return false
+	if ctx.players.size() != before.players.size(): return false
+	for i in range(ctx.players.size()):
+		for key in ["stack","current_bet","total_bet","status"]:
+			if ctx.players[i][key] != before.players[i][key]: return false
+	return true
 
 static func _hero_action(frame: Dictionary) -> bool:
 	var action: Variant = frame.get("action")
@@ -39,7 +52,11 @@ static func question(record: Dictionary, index: int) -> Array:
 		if other.status in ["folded","out"]: continue
 		largest = maxi(largest, other.stack + other.current_bet - hero.current_bet)
 		if other.status == "all_in":
-			all_in.append("%s %s %d" % [_seat(i),GameLocalization.present("全下"),other.current_bet])
+			# Street bets reset on the next board card, but the chips stay in the pot.
+			if other.current_bet > 0:
+				all_in.append("%s %s %d" % [_seat(i),GameLocalization.present("全下"),other.current_bet])
+			else:
+				all_in.append(_t("%s 已全下 · 累计 %d","%s all-in · %d total") % [_seat(i),other.total_bet])
 	var position := "BTN+%d" % posmod(-int(ctx.button_index),ctx.players.size())
 	if ctx.small_blind_player_index == 0: position = "SB"
 	if ctx.big_blind_player_index == 0: position = "BB"
