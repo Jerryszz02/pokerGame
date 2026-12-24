@@ -86,6 +86,9 @@ const SEAT_LAYOUTS := {
 	5: {"portrait": Vector2(0.930, 0.500), "portrait_h": 0.230, "info": Vector2(0.795, 0.500), "plate": Vector2(0.880, 0.625)}
 }
 
+var compact := false
+var midnight: MidnightViews
+var _reward_delta := 0
 var game := PokerRound.new()
 var profile_path := LocalProfileScript.PROFILE_PATH
 var _ai_worker := AiTurnWorker.new()
@@ -158,9 +161,10 @@ func _ready() -> void:
 	pending_match_config = MatchConfig.normalize(profile.settings)
 	add_child(deepseek_review)
 	practice_views = PracticeViews.new(self)
+	midnight = MidnightViews.new(self)
 	coach_service.style_completed.connect(_on_style_completed)
 	for saved in practice_store.records():
-		if not practice_store.state.ledger.get(saved.id, {}).has("style"):
+		if not MatchConfig.is_night(saved.config.mode) and not practice_store.state.ledger.get(saved.id, {}).has("style"):
 			_style_queue.append(saved)
 	get_window().min_size = Vector2i(1280, 720)
 	get_tree().auto_accept_quit = false
@@ -239,7 +243,32 @@ func _clear() -> void:
 		remove_child(child)
 		child.queue_free()
 
+func _start_night(ranked: bool) -> void:
+	if _match_open: return
+	var id := "night-" + Crypto.new().generate_random_bytes(16).hex_encode()
+	if ranked and not practice_store.enter_night(id):
+		midnight.night()
+		return
+	_invalidate_ai_turn()
+	tutorial_controller = null
+	paused = false
+	log_open = false
+	raise_expanded = false
+	last_rendered_pot = -1
+	last_seen_event_fingerprint = ""
+	_match_open = true
+	var options := MatchConfig.night(ranked)
+	current_mode = options.mode
+	game.start_new_match(3, "hard", options, id)
+	if game.hand_number != 1:
+		if ranked: practice_store.cancel_night(id, false)
+		_match_open = false
+		midnight.night()
+		return
+	_render_table()
+
 func _show_menu(reset_pending: bool = true) -> void:
+	midnight.check_in()
 	if _match_open:
 		_record_match_outcome()
 		_match_open = false
@@ -304,6 +333,11 @@ func _show_menu(reset_pending: bool = true) -> void:
 	box.add_child(_menu_controls_panel())
 
 	add_child(_settings_button())
+	var lounge := VBoxContainer.new()
+	lounge.position = Vector2(24, 60)
+	lounge.add_theme_constant_override("separation", 9)
+	add_child(lounge)
+	midnight.home(lounge)
 
 func _menu_table_preview() -> Control:
 	var panel := PanelContainer.new()
@@ -553,6 +587,8 @@ func _refresh_stats_panel() -> void:
 			int(profile.stats.total_net_profit),
 			int(profile.stats.max_single_hand_win)
 		]
+	if stats_reset_pending and stats_label:
+		stats_label.text += MidnightViews.t("\n保留积分、收藏和夜场成绩。","\nKeeps points, collection and Night Cup.")
 	if stats_reset_button:
 		var color := COLOR_DANGER if stats_reset_pending else COLOR_ACTION
 		stats_reset_button.text = tr("再次点击确认" if stats_reset_pending else GameLocalization.present("重置历史汇总"))
@@ -1103,7 +1139,7 @@ func _build_table_shell() -> Control:
 	table_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(table_root)
 
-	var table_art := _texture_rect(TABLE_TEXTURE, TextureRect.STRETCH_SCALE)
+	var table_art := _texture_rect(MidnightViews.texture(practice_store.state.progress.tables,TABLE_TEXTURE), TextureRect.STRETCH_SCALE)
 	table_art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	table_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	table_root.add_child(table_art)
@@ -1582,6 +1618,11 @@ func _result_dock_height() -> int:
 		row_count += 1
 	return maxi(148, 120 + row_count * 22) + (44 if not _pending_records.is_empty() or not _pending_matches.is_empty() else 0)
 
+func _share_button(record: Dictionary) -> Button:
+	return practice_views._button(MidnightViews.t("分享这手","Share hand"),"ShareHand",func():
+		practice_views.replay_playing = false
+		SharePanel.new().open(self,record))
+
 func _result_panel() -> Control:
 	if _tutorial_active(): return _tutorial_result_panel()
 	# Vertical stacking keeps every line within the fixed 580px dock width,
@@ -1626,11 +1667,13 @@ func _result_panel() -> Control:
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 10)
-	if current_mode == "practice" or current_mode == "free":
+	if current_mode in ["practice","free"] or (MatchConfig.is_night(current_mode) and game.match_over):
 		var replay := _command_button(GameLocalization.present("复盘本手"), COLOR_ACTION, _white_color())
 		replay.name = "ReplayCurrentHandButton"
 		replay.pressed.connect(func(): _show_replay_view(game.completed_hand_record()))
 		buttons.add_child(replay)
+	if practice_store.saved(game.completed_hand_record().id):
+		buttons.add_child(_share_button(game.completed_hand_record()))
 	if game.players[0].stack > 0 and not game.match_over:
 		var next_button := _command_button(GameLocalization.present("下一手"), COLOR_BRASS, _ink_color())
 		next_button.pressed.connect(_next_hand)
@@ -1641,6 +1684,8 @@ func _result_panel() -> Control:
 	column.add_child(buttons)
 	var save_label := Label.new()
 	save_label.text = tr("本手牌谱已保存" if _pending_records.is_empty() else GameLocalization.present("牌谱未保存，可重试或清理旧牌谱"))
+	if _reward_delta > 0:
+		save_label.text += MidnightViews.t(" · 积分 +%d"," · +%d points") % _reward_delta
 	save_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	save_label.add_theme_font_size_override("font_size", FONT_SMALL)
 	column.add_child(save_label)
@@ -1714,8 +1759,11 @@ func _card_view(card: Dictionary, face_up: bool, compact: bool = false) -> Contr
 	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var card_region := Rect2(50, 45, 320, 440) if face_up else Rect2(735, 40, 330, 455)
 	var card_art := _texture_rect(_atlas_texture(CARD_COMPONENTS_TEXTURE, card_region), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	if not face_up:
+		card_art.texture = MidnightViews.texture(practice_store.state.progress.backs,card_art.texture)
 	card_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(card_art)
+	if not face_up and not card_art.texture is AtlasTexture: return panel
 	var label := Label.new()
 	label.text = CardUtil.card_label(card) if face_up else "◆"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1870,6 +1918,7 @@ func _table_input_available() -> bool:
 
 func _has_visible_popup(node: Node) -> bool:
 	for child in node.get_children():
+		if child is SharePanel: return true
 		if child is Popup and (child as Popup).visible:
 			return true
 		if _has_visible_popup(child):
@@ -1913,10 +1962,11 @@ func _record_completed_hand_if_needed() -> void:
 	var record := game.completed_hand_record()
 	if record.is_empty() or _submitted_hands.has(record.id): return
 	_submitted_hands[record.id] = true
+	_reward_delta = 0
 	_play_effect("settle")
 	last_recorded_hand_number = game.hand_number
 	_pending_records[record.id] = record
-	if not record.has("style"):
+	if not MatchConfig.is_night(record.config.mode) and not record.has("style"):
 		_style_queue.append(record.duplicate(true))
 		_pump_style_queue()
 	_auto_next_elapsed = 0.0
@@ -1955,7 +2005,9 @@ func _pump_style_queue() -> void:
 func _retry_practice_saves() -> void:
 	_practice_save_error = ""
 	for id in _pending_records.keys():
+		var previous: int = practice_store.state.progress.balance
 		if practice_store.commit_hand(_pending_records[id]):
+			_reward_delta += practice_store.state.progress.balance - previous
 			_pending_records.erase(id)
 		else:
 			_practice_save_error = practice_store.notice
@@ -1980,6 +2032,7 @@ func _pending_match_has_records(match_id: String) -> bool:
 	return false
 
 func _record_match_outcome() -> void:
+	if MatchConfig.is_night(game.match_config.mode): return
 	if game.match_config.mode == "tutorial": return
 	if game.match_id.is_empty(): return
 	var outcome := "left"
@@ -2165,6 +2218,14 @@ func _stage_label(stage_name: String) -> String:
 	return tr(STAGE_LABELS.get(stage_name, stage_name))
 
 func _status_message() -> String:
+	if MatchConfig.is_night(current_mode) and game.match_over:
+		var outcome := PokerRound.night_result(game.players)
+		var result := MidnightViews.label({"win":["夺冠","Winner"],"tie":["并列第一","Tied first"],"loss":["未夺冠","Defeat"]}[outcome])
+		if current_mode == "night_practice": return MidnightViews.t("免费练习 · ","Free practice · ") + result
+		if not practice_store.saved(game.completed_hand_record().id): return result + MidnightViews.t(" · 待保存"," · Save pending")
+		var wins: int = practice_store.state.progress.wins
+		if outcome == "win" and wins in [1,3]: result += " · " + MidnightViews.label(MidnightViews.NAMES["watch" if wins == 1 else "fan"])
+		return result + MidnightViews.t(" · 榜分 +%d"," · Score +%d") % {"win":3,"tie":1,"loss":0}[outcome]
 	if game.stage == TableState.STAGE_HAND_OVER:
 		return _localized_game_message(game.last_message)
 	if game.current_player_index >= 0:
@@ -2218,6 +2279,8 @@ func _confirm_leave(quit_app: bool) -> void:
 		return
 	if find_child("LeavePopup", true, false) != null: return
 	var message := GameLocalization.present("已成功保存的手牌、教程进度和设置保留。当前整场不支持续玩；离开会放弃未结算手牌，提前离桌单列。重新开桌免费。")
+	if current_mode == "night" and _match_open and not game.match_over:
+		message = MidnightViews.t("退出即认输，不退 10 分和本周名额。","Leaving forfeits this game, its 10 points and weekly entry.")
 	if _tutorial_active() or not _pending_guided_lessons.is_empty():
 		message = GameLocalization.present("已保存的教学进度会保留。尚未保存的进度可以重试，退出应用后会丢失这部分更新。")
 	if not _pending_records.is_empty() or not _pending_matches.is_empty():
@@ -2236,6 +2299,10 @@ func _confirm_leave(quit_app: bool) -> void:
 	leave.name = "ConfirmLeaveButton"
 	leave.pressed.connect(func():
 		popup.hide()
+		if _match_open and current_mode == "night" and not game.match_over:
+			if not practice_store.cancel_night(game.match_id,true):
+				_show_text_popup(tr("重试保存"),practice_store.notice,"NightSaveError")
+				return
 		if _match_open: _record_match_outcome()
 		_match_open = false
 		if quit_app: get_tree().quit()

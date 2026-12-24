@@ -290,6 +290,7 @@ func open_replay(record: Dictionary, from_table: bool) -> void:
 	for stage in stages:
 		var index: int = stages[stage]
 		controls.add_child(_button(host._stage_label(stage),"ReplayStage_"+stage,func(): _seek(index)))
+	if host.practice_store.saved(record.id): page.footer.add_child(host._share_button(record))
 	page.footer.add_child(_button(GameLocalization.present("分析说明"),"ReplayAnalysisInfo",func(): host._show_text_popup(GameLocalization.present("复盘分析"),GameLocalization.present("分析只使用每个行动前保存的局面、实际行动和中性范围；全知视角不会改变建议。旧牌谱如果没有行动前局面会显示不可用。"),"ReplayAnalysisPopup")))
 	page.footer.add_child(_button(GameLocalization.present("返回牌桌") if from_table else GameLocalization.present("返回记录"),"ReplayCloseButton",_close_replay))
 	_render_replay_frame()
@@ -318,8 +319,11 @@ func _render_replay_frame() -> void:
 				names.append("%s +%d" % [(GameLocalization.present("你") if int(payout.player_index) == 0 else frame.players[int(payout.player_index)].name),payout.amount])
 			replay_body.add_child(_label(GameLocalization.present("奖池 %d：%s") % [pot.amount,"、".join(names)],16))
 	if replay_visited.size() == replay.frames.size():
+		var before: int = host.practice_store.state.progress.balance
 		if host.practice_store.mark_replay_complete(replay.id):
 			replay_notice.text = GameLocalization.present("已完整遍历这手牌谱；回放成就已保存。")
+			var delta: int = host.practice_store.state.progress.balance - before
+			if delta > 0: replay_notice.text += MidnightViews.t(" 积分 +%d"," +%d points") % delta
 		else:
 			replay_notice.text = GameLocalization.present("已完整回放；成就未保存（牌谱可能尚未成功保存），可在保存后重试回放。")
 
@@ -484,7 +488,7 @@ func finish() -> void:
 	coach_service.finish()
 
 func _mode(mode: String) -> String:
-	return {"free":GameLocalization.present("自由对战"),"practice":GameLocalization.present("练习对局"),"tutorial":GameLocalization.present("教程")}.get(mode,mode)
+	return {"night":MidnightViews.t("十手夜场","Night Cup"), "night_practice":MidnightViews.t("夜场练习","Night practice"), "free":GameLocalization.present("自由对战"),"practice":GameLocalization.present("练习对局"),"tutorial":GameLocalization.present("教程")}.get(mode,mode)
 
 func _difficulty(difficulty: String) -> String:
 	return {"simple":GameLocalization.present("简单"),"medium":GameLocalization.present("普通"),"hard":GameLocalization.present("困难"),"hell":GameLocalization.present("地狱")}.get(difficulty,difficulty)
