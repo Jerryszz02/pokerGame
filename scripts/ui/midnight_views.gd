@@ -51,10 +51,14 @@ func home(box: Control) -> void:
 	var info := t("余额 %d 分","%d points") % p.balance
 	if not greeting.is_empty(): info += "  ·  " + greeting
 	var title := views._label(info, 16, host.COLOR_BRASS)
-	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	if not host.compact:
+		title.custom_minimum_size.x = 260
+		box.custom_minimum_size.x = 260
 	box.add_child(title)
 	if p.target not in p.owned:
-		var goal := views._label(label(NAMES[p.target]) + "  ·  " + t("还差 %d 分","%d to go") % maxi(0, Progression.PRICES[p.target]-p.balance),14)
+		var remaining: int = Progression.PRICES[p.target] - p.balance
+		var hint := t("还差 %d 分","%d to go") % remaining if remaining > 0 else t("可以解锁","Ready to unlock")
+		var goal := views._label(label(NAMES[p.target]) + "  ·  " + hint,14)
 		goal.autowrap_mode = TextServer.AUTOWRAP_OFF
 		box.add_child(goal)
 	var entries: BoxContainer = HBoxContainer.new() if host.compact else VBoxContainer.new()
@@ -174,7 +178,10 @@ func night() -> void:
 	body.add_child(ranked)
 	body.add_child(views._button(t("免费练习 · 不计分","Free practice · unranked"),"EnterNightPractice",func(): host._start_night(false)))
 	body.add_child(views._label(t("正式赛到账 / 榜分\n独赢 25 / 3 · 并列第一 10 / 1 · 其余或认输 0 / 0\n首胜解锁午夜怀表，3 胜解锁绯红折扇。","Ranked payout / score\nWin 25 / 3 · Tied first 10 / 1 · Loss or forfeit 0 / 0\nWin once for Midnight Watch, three times for Crimson Fan."),16))
-	body.add_child(views._label(t("本机周成绩 · 周一重置","Local results · resets Monday"),18,host.COLOR_BRASS))
+	var best := 0
+	for key in p.periods:
+		if key.begins_with("w"): best = maxi(best,p.periods[key].score)
+	body.add_child(views._label(t("本机周成绩 · 周一重置\n个人最高 %d 榜分","Local results · resets Monday\nPersonal best · %d score") % best,18,host.COLOR_BRASS))
 	var weeks: Array = p.periods.keys()
 	weeks.sort()
 	weeks.reverse()

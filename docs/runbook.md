@@ -144,7 +144,9 @@ mkdir -p /tmp/pokergame-web && unzip -o export/packages/PokerGame-<version>-web.
 python3 tools/serve_web.py --directory /tmp/pokergame-web --port 8060
 ```
 
-浏览器存档：Web 上 Godot `user://` 落在 IndexedDB，按浏览器、设备与源（scheme+host+port）隔离；换浏览器、隐私模式、清理站点数据或阻止存储都会使存档不可用；未发现 itch.io 云存档 API；启用/关闭 itch “SharedArrayBuffer support” 可能切换源并分离既有存档。现有存档格式、版本与迁移语义不变，本轮不新增存档功能。
+浏览器存档：Web 上 Godot `user://` 落在 IndexedDB，按浏览器、设备与源（scheme+host+port）隔离；换浏览器、隐私模式、清理站点数据或阻止存储都会使存档不可用；未发现 itch.io 云存档 API；启用/关闭 itch “SharedArrayBuffer support” 可能切换源并分离既有存档。本地积分和收藏与牌谱索引同存。Godot 报告缺少持久存储或资料只读时，普通桌仍可用，积分兑换和正式报名停用。存储检测无法保证浏览器以后不会清除数据。
+
+竖屏检查使用启用触摸的独立浏览器资料。确认 WebGL 2、`crossOriginIsolated` 和 `SharedArrayBuffer` 可用，再测试三手教程、单挑、六人桌、加注后旋转、完整回放、PNG 下载和夜场中断。兑换并装备后等浏览器同步，重开同一来源核对余额、装备和剩余场次。模拟跨日时让时间在写入之间前进，完全冻结时钟的 Chrome 测试中曾读回旧状态。窄视口通过后仍须单独验收 iPhone Safari、Android Chrome 和 itch.io 内嵌入口。
 
 ### Butler 上传
 

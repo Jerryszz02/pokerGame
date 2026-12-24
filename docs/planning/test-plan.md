@@ -200,3 +200,13 @@ Godot 回归与本机服务测试已接入 `tools/verify.py`；Worker 使用独�
 | `services/coach-worker/test/` | Worker/SQLite Durable Object 的并发准入、重启持久额度、请求合并、缓存、失败计数、输入/输出限制、超时和来源校验；执行命令见 [Runbook](../runbook.md#cloudflare-文字复盘服务)。 |
 
 地狱、实时提示和回放的耗时用 `tests/coach_benchmark.gd` 记录具体机器、版本和样本；固定牌序、座位轮换的对战样本不自动证明强度提升。六维口径与信息边界见[架构](../architecture.md#coach-and-player-style)，v1.4.0 检查与历史验证边界见[发布记录](../releases/1.4.0.md#verification)，本次用户人工反馈见[验收记录](../releases/2026-10-12-owner-acceptance.md)。
+
+## 竖屏、分享与午夜牌室
+
+`tools/verify.py` 运行以下三个探针。浏览器触摸和真机体验另行验收。
+
+- `tests/portrait_ui_probe.gd` 用中英文检查 360×640、390×844 和 430×932 的关键按钮、暂停保留加注、重复输入、回放、分享、外观加载、正式场确认与认输、免费夜场。
+- `tests/hand_share_test.gd` 对照全下后弃牌、未跟注返还和真实摊牌，拒绝错位的行动快照。旧牌谱仅显示结果摘要。
+- `tests/progression_test.gd` 核对日周上限、主题与回放替代、购买去重、跨周退票、回拨、容量重试和断写恢复。额外验证终局牌谱落盘但索引失败时，重开只能结算一次。
+
+Web 包检查沿用[本地预览步骤](../runbook.md#web-构建与-itchio-发布)。使用独立资料，逐个预览七款卡背和三款桌布。确认默认款可切回，未亮出的底牌不会出现在导出图中。不要把浏览器模拟结果记为手机验收。

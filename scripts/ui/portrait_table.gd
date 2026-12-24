@@ -259,10 +259,11 @@ func _settlement(box: Control, table: Control) -> void:
 	for win in game.winners:
 		table.add_child(_label("%s +%d · %s" % [host._seat_name(win.player_index),win.amount,tr(win.rank_name)],14))
 	var delta := tr("本手筹码变化：%+d") % game.last_hand_human_delta
-	if host._reward_delta > 0: delta += MidnightViews.t(" · 积分 +%d"," · +%d points") % host._reward_delta
+	if host._reward_delta > 0 and host.current_mode != "night": delta += MidnightViews.t(" · 积分 +%d"," · +%d points") % host._reward_delta
 	box.add_child(_label(delta,16,host.COLOR_BRASS))
 	var record := game.completed_hand_record()
 	if not host._pending_records.is_empty() or not host._pending_matches.is_empty():
+		box.add_child(_label(tr("牌谱未保存，可重试或清理旧牌谱"),14,host.COLOR_CARD))
 		box.add_child(_button(tr("重试保存"),"PracticeSaveRetry",func(): host._retry_practice_saves(); host._render_table()))
 	var row := _row(box)
 	if not record.is_empty() and (not MatchConfig.is_night(host.current_mode) or game.match_over):

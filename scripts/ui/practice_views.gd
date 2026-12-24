@@ -11,6 +11,7 @@ var replay_all := false
 var replay_playing := false
 var replay_elapsed := 0.0
 var replay_visited: Dictionary = {}
+var _completion_saved := false
 var replay_return_table := false
 var replay_body: VBoxContainer
 var replay_counter: Label
@@ -260,6 +261,7 @@ func open_replay(record: Dictionary, from_table: bool) -> void:
 	replay_index = 0
 	replay_all = false
 	replay_visited = {}
+	_completion_saved = false
 	replay_elapsed = 0.0
 	var page := _page(GameLocalization.present("第 %d 手回放 · %s · 净变化 %+d") % [record.hand_number,_mode(record.config.mode),record.net_change],"ReplayPanel")
 	replay_counter = _label("",18,host.COLOR_BRASS)
@@ -331,9 +333,10 @@ func _render_replay_frame() -> void:
 			for payout in pot.get("payouts",[]):
 				names.append("%s +%d" % [(GameLocalization.present("你") if int(payout.player_index) == 0 else frame.players[int(payout.player_index)].name),payout.amount])
 			replay_body.add_child(_label(GameLocalization.present("奖池 %d：%s") % [pot.amount,"、".join(names)],16))
-	if replay_visited.size() == replay.frames.size():
+	if not _completion_saved and replay_visited.size() == replay.frames.size():
 		var before: int = host.practice_store.state.progress.balance
 		if host.practice_store.mark_replay_complete(replay.id):
+			_completion_saved = true
 			replay_notice.text = GameLocalization.present("已完整遍历这手牌谱；回放成就已保存。")
 			var delta: int = host.practice_store.state.progress.balance - before
 			if delta > 0: replay_notice.text += MidnightViews.t(" 积分 +%d"," +%d points") % delta

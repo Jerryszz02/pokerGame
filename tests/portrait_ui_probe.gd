@@ -51,6 +51,8 @@ func _run() -> void:
 			await _press("HomeTasks")
 			await _press("RewardsBack")
 			await _press("HomeCollection")
+			for item in MidnightViews.NAMES:
+				check(MidnightViews.texture(item,null) != null, "missing texture " + item)
 			await _press("Preview_fan")
 			await _press("RewardsBack")
 			await _press("HomeFreePlayButton")

@@ -28,6 +28,8 @@ static func valid(p: Variant) -> bool:
 		if not row is Dictionary or not row.get("paid") is Dictionary: return false
 		for field in ["days","hands","reviews","rank","best","total","peak","entries","score","stack"]:
 			if not row.get(field) is int or row[field] < 0: return false
+		if row.rank > HandEvaluator.STRAIGHT_FLUSH or row.stack not in MatchConfig.STACKS: return false
+		if row.entries > 3 or row.score > row.entries * 3: return false
 		for value in row.paid.values():
 			if not value is int or value < 0: return false
 	for id in p.events:

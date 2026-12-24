@@ -9,6 +9,7 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _init() -> void:
+	_recovery()
 	var p := Progression.fresh()
 	var monday := Progression.week(Progression.today())
 	for day in range(monday, monday + 7):
@@ -89,3 +90,41 @@ func _init() -> void:
 	check(not store.shop("buy","moon") and not store.enter_night("temp"), "ephemeral storage")
 	if failures == 0: print("Progression tests passed.")
 	quit(failures)
+
+class InterruptedStore extends PracticeStore:
+	var block_index := false
+
+	func _atomic_write(file_path: String, value: Dictionary) -> bool:
+		if block_index and file_path.ends_with("profile.json"): return false
+		return super._atomic_write(file_path,value)
+
+func _recovery() -> void:
+	var interrupted := InterruptedStore.new(path+"-power")
+	interrupted.check_in()
+	var game := PokerRound.new()
+	game.start_new_match(1,"simple")
+	for i in range(3):
+		game.apply_action("fold")
+		interrupted.block_index = i == 2
+		check(interrupted.commit_hand(game.completed_hand_record()) == (i < 2),"interrupt hand index")
+		if i < 2: game.start_next_hand()
+	var hand := game.completed_hand_record()
+	var recovered := PracticeStore.new(interrupted.base_path)
+	var balance: int = recovered.state.progress.balance
+	check(Progression.period(recovered.state.progress,Progression.today(),false).hands == 3 and balance >= 10,"repair unindexed hand")
+	check(recovered.delete_record(hand.id) and recovered.commit_hand(hand) and recovered.state.progress.balance == balance,"delete and retry")
+	interrupted = InterruptedStore.new(recovered.base_path)
+	check(interrupted.enter_night("power"), "ranked entry before interruption")
+	game.start_new_match(3,"hard",MatchConfig.night(true),"power")
+	while not game.match_over:
+		while game.stage != "hand_over":
+			var legal := game.get_legal_actions(game.current_player_index)
+			if not game.apply_action("check" if "check" in legal.actions else "call"): break
+		interrupted.block_index = game.match_over
+		check(interrupted.commit_hand(game.completed_hand_record()) != game.match_over,"interrupt final index")
+		if not game.match_over: game.start_next_hand()
+	var result := PokerRound.night_result(game.players)
+	for i in range(2):
+		recovered = PracticeStore.new(interrupted.base_path)
+		check(not recovered.recovered_entry and recovered.state.progress.events.power.status == result,"settle before refund")
+		check(recovered.state.progress.balance == balance-10+{"win":25,"tie":10,"loss":0}[result],"pay once")

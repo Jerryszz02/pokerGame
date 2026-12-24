@@ -259,6 +259,7 @@ func _ai_request_is_current() -> bool:
 	return not _ai_request.is_empty() and _ai_request.epoch == _ai_epoch and _ai_request.hand == game.hand_number and _ai_request.actor == game.current_player_index and _ai_request.stage == game.stage
 
 func _clear() -> void:
+	if not raise_expanded: raise_target = 0
 	if practice_views != null: practice_views._cancel_replay_analysis()
 	raise_slider = null
 	raise_button = null
@@ -1695,7 +1696,7 @@ func _result_dock_height() -> int:
 	var row_count := payout_players.size()
 	if game.match_over and not game.match_summary.is_empty():
 		row_count += 1
-	return maxi(148, 120 + row_count * 22) + (44 if not _pending_records.is_empty() or not _pending_matches.is_empty() else 0)
+	return maxi(148, 120 + row_count * 22) + (28 if MatchConfig.is_night(current_mode) and game.match_over else 0) + (44 if not _pending_records.is_empty() or not _pending_matches.is_empty() else 0)
 
 func _share_button(record: Dictionary) -> Button:
 	return practice_views._button(MidnightViews.t("分享这手","Share hand"),"ShareHand",func():
@@ -1747,13 +1748,14 @@ func _result_panel() -> Control:
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 10)
-	if not game.completed_hand_record().is_empty() and (current_mode in ["practice","free"] or (MatchConfig.is_night(current_mode) and game.match_over)):
+	var record := game.completed_hand_record()
+	if not record.is_empty() and (current_mode in ["practice","free"] or (MatchConfig.is_night(current_mode) and game.match_over)):
 		var replay := _command_button(GameLocalization.present("复盘本手"), COLOR_ACTION, _white_color())
 		replay.name = "ReplayCurrentHandButton"
-		replay.pressed.connect(func(): _show_replay_view(game.completed_hand_record()))
+		replay.pressed.connect(_show_replay_view.bind(record))
 		buttons.add_child(replay)
-	if practice_store.saved(game.completed_hand_record().get("id","")):
-		buttons.add_child(_share_button(game.completed_hand_record()))
+	if practice_store.saved(record.get("id","")):
+		buttons.add_child(_share_button(record))
 	if game.players[0].stack > 0 and not game.match_over:
 		var next_button := _command_button(GameLocalization.present("下一手"), COLOR_BRASS, _ink_color())
 		next_button.pressed.connect(_next_hand)
@@ -1763,7 +1765,9 @@ func _result_panel() -> Control:
 	buttons.add_child(restart_button)
 	column.add_child(buttons)
 	var save_label := Label.new()
-	save_label.text = tr("本手牌谱已保存" if _pending_records.is_empty() else GameLocalization.present("牌谱未保存，可重试或清理旧牌谱"))
+	save_label.text = tr("本手筹码变化：%+d") % game.last_hand_human_delta
+	if not record.is_empty():
+		save_label.text += " · " + (tr("本手牌谱已保存") if _pending_records.is_empty() else tr("牌谱未保存，可重试或清理旧牌谱"))
 	if _reward_delta > 0 and current_mode != "night":
 		save_label.text += MidnightViews.t(" · 积分 +%d"," · +%d points") % _reward_delta
 	save_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2309,7 +2313,7 @@ func _status_message() -> String:
 		if current_mode == "night_practice": return MidnightViews.t("免费练习 · ","Free practice · ") + result
 		if not practice_store.saved(game.completed_hand_record().get("id","")): return result + MidnightViews.t(" · 待保存"," · Save pending")
 		var wins: int = practice_store.state.progress.wins
-		if outcome == "win" and wins in [1,3]: result += " · " + MidnightViews.label(MidnightViews.NAMES["watch" if wins == 1 else "fan"])
+		if outcome == "win" and wins in [1,3]: result += MidnightViews.t(" · 解锁 "," · Unlocked ") + MidnightViews.label(MidnightViews.NAMES["watch" if wins == 1 else "fan"])
 		return result + MidnightViews.t(" · 到账 %d · 榜分 +%d"," · Paid %d · Score +%d") % [{"win":25,"tie":10,"loss":0}[outcome],{"win":3,"tie":1,"loss":0}[outcome]]
 	if game.stage == TableState.STAGE_HAND_OVER:
 		return _localized_game_message(game.last_message)
@@ -2366,6 +2370,8 @@ func _confirm_leave(quit_app: bool) -> void:
 		return
 	if find_child("LeavePopup", true, false) != null: return
 	var message := GameLocalization.present("已成功保存的手牌、教程进度和设置保留。当前整场不支持续玩；离开会放弃未结算手牌，提前离桌单列。重新开桌免费。")
+	if current_mode == "night" and _match_open and game.match_over:
+		message = MidnightViews.t("夜场已结束。请重试保存，确保本次结算入账。","The event has ended. Retry saving to record your result.")
 	if current_mode == "night" and _match_open and not game.match_over:
 		message = MidnightViews.t("退出即认输，不退 10 分和本周名额。","Leaving forfeits this game, its 10 points and weekly entry.")
 	if _tutorial_active() or not _pending_guided_lessons.is_empty():

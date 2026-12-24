@@ -61,7 +61,7 @@ static func _seat(index: int) -> String:
 static func result(record: Dictionary, index: int) -> Array:
 	var final: Dictionary = record.frames.back()
 	var lines := [_t("本手结果","Hand result"),CardUtil.labels(final.players[0].hole_cards),
-		_t("公共牌  ","Board  ") + CardUtil.labels(final.community_cards),
+		_t("公共牌  ","Board  ") + (CardUtil.labels(final.community_cards) if not final.community_cards.is_empty() else "—"),
 		_t("净变化 %+d","Net %+d") % record.net_change]
 	if index < 0:
 		for i in range(record.frames.size()):
@@ -69,7 +69,8 @@ static func result(record: Dictionary, index: int) -> Array:
 	if index >= 0 and _hero_action(record.frames[index]):
 		var action: Dictionary = record.frames[index].action
 		var value := int(action.get("raise_to",0)) if action.type == "raise" else int(action.get("paid",0))
-		lines.append(_t("你的选择  ","You played  ") + GameLocalization.present(ACTIONS[action.type]) + (" %d" % value if value else ""))
+		var parts := GameLocalization.present(ACTIONS[action.type]) + (" %d" % value if value else "")
+		lines.append(_t("你的选择  ","You played  ") + parts)
 	for frame in record.frames:
 		if frame.type != "showdown": continue
 		for i in range(1,frame.players.size()):
