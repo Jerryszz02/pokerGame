@@ -4,15 +4,17 @@
 
 ## 当前状态（2026-12-24）
 
-本次同步对外介绍与宣传片发布结果，规划下次更新。规范项目目录为 `/Users/jerryszz/Desktop/Projects/pokerGame`，从远端主干 `394471b` 核对。游戏仍为 **v1.4.0**。
+本次在既有提案上同步日周任务、挑战赛、收藏与手机竖屏方案。规范项目目录为 `/Users/jerryszz/Desktop/Projects/pokerGame`，以远端主干 `394471b` 为游戏基线，在 [PR #37](https://github.com/Jerryszz02/pokerGame/pull/37) 中继续规划。游戏仍为 **v1.4.0**。
 
 | 项目 | 状态与证据 |
 | --- | --- |
 | 商店和仓库 | 已更新并核实 [itch.io](https://jerryszz02.itch.io/poker-game) 的三手教程、四张实机图、宣传片与安装说明，以及 [GitHub](https://github.com/Jerryszz02/pokerGame) 的简介、网站和主题。见[商店记录](../storefront/README.md)。游戏包和 Devlog 保持原样。 |
 | 四条宣传片 | 已发布。YouTube 横版和 Shorts 已公开，小红书和 B 站均已在已发布列表核对。见[平台链接及核验结果](../promo-review/README.md)。观看和游玩效果有待观察。 |
-| 下次更新 | [任务与奖励、牌局分享、手机适配](next-update.md)处于计划中。积分赛先试本地玩法，联网榜单需另行评估。未增加游戏功能或网络调用。 |
+| 下次更新 | [任务与奖励、牌局分享、手机适配](next-update.md)处于计划中。每日和每周任务分开，签到、卡背、桌布、角色皮肤和困难挑战赛先走本地存档。手机优先试 itch.io 竖屏。公开榜与原生 App 后置，未增加游戏功能或网络调用。 |
 
-本次新增一份综合提案，更新本索引、双语介绍、商店和宣传片记录。保留原型需求、技术设计和首发验收历史，尚未进入实现，不拆分为三套研发文档。最小检查为 `python3 /Users/jerryszz/.agents/skills/plan-project-docs/scripts/audit_planning_docs.py --root <项目根目录>`，另核对商店预览、图片路径和宣传片版本。游戏包、用户验收和旧 CI 仍按下方日期引用。
+本次仅更新本索引与综合提案，附[午夜牌室外观概念稿](concepts/midnight-collection.png)和[提示词](concepts/midnight-collection.prompt.txt)。前两行沿用当日早些时候的发布记录。核对[游戏设置](../../scripts/game/match_config.gd)、[牌谱账本](../../scripts/game/practice_store.gd)、[Web 导出](../../export_presets.cfg)、AI 与教练线程，平台文档链接见提案。最小检查为 `python3 /Users/jerryszz/.agents/skills/plan-project-docs/scripts/audit_planning_docs.py --root <项目根目录>`，另核对积分样例与图片路径。
+
+待确认项目包括试玩数值、挑战难度、手机真机启动和存档持久性。未进入实现或发布阶段，保留已有原型需求、测试与首发验收文件，不另建原生发布计划。本轮未更新商店、安装包或线上兼容性说明。
 
 ## 历史版本核对（2026-10-18）
 
@@ -34,7 +36,7 @@ AI 已有 169 类翻前范围、当手公开行动推断、加权 Monte Carlo �
 
 | 文档 | 职责 |
 | --- | --- |
-| [next-update.md](next-update.md) | 三项更新的范围、可试数值、分阶段验收和未定事项。 |
+| [next-update.md](next-update.md) | 日周任务、外观、积分挑战、牌局分享、竖屏 Web 方案与验收。 |
 | [../storefront/README.md](../storefront/README.md) | 已采用的商店文案、实机图来源、仓库简介和本地预览。 |
 | [../promo-review/README.md](../promo-review/README.md) | 公开链接、最终轮次、制作审核与试听边界。 |
 | [../architecture.md](../architecture.md) | 当前规则、AI、持久化、教练和六维画像机制。 |
