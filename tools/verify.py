@@ -30,6 +30,7 @@ def main():
     run([args.godot, '--headless', '--path', ROOT, '--import'], timeout=600, log_name='import')
     run([sys.executable, ROOT / 'tools/test_coach_service.py', '--godot', args.godot], log_name='coach_service')
     checks = [
+        ('progression_test.gd', 'Progression tests passed.'),
         ('localization_test.gd', 'Localization tests passed.'),
         ('localization_ui_probe.gd', 'Localization UI probes passed.'),
         ('audio_test.gd', 'Audio tests passed.'),

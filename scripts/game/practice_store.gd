@@ -11,6 +11,8 @@ var base_path := "user://poker_practice"
 var state: Dictionary = {}
 var notice := ""
 var _write_locked := false
+var persistent := not OS.has_feature("web") or OS.is_userfs_persistent()
+var recovered_entry := false
 var _records: Dictionary = {}
 var _disk_hand_count := 0
 
@@ -19,7 +21,7 @@ func _init(path: String = "user://poker_practice") -> void:
 	self.load()
 
 func _empty_state() -> Dictionary:
-	return {"version": VERSION, "tutorial_version": 1, "tutorial_completed": [],
+	return {"progress": Progression.fresh(), "version": VERSION, "tutorial_version": 1, "tutorial_completed": [],
 		"guided_tutorial": {"version": 1, "completed": []}, "achievements": {},
 		"legacy_stats": {}, "legacy_migrated": false, "ledger": {}, "matches": {}}
 
@@ -37,11 +39,14 @@ func load() -> Dictionary:
 			notice = "练习资料损坏或版本较新，已保留原文件；当前只读。"
 		else:
 			state = parsed
+			if not state.has("progress"): state.progress = Progression.fresh()
 			if not state.has("guided_tutorial"):
 				state.guided_tutorial = {"version": 1, "completed": []}
 	var dir := DirAccess.open(base_path)
 	if dir == null:
 		return state.duplicate(true)
+	var repaired := state.duplicate(true)
+	var dirty := false
 	for filename in dir.get_files():
 		if not filename.begins_with("hand_") or not filename.ends_with(".json"):
 			continue
@@ -51,13 +56,67 @@ func load() -> Dictionary:
 			_add_notice("部分牌谱损坏或版本不兼容，已跳过并保留原文件。")
 			continue
 		_records[record.id] = record
-		if not state.ledger.has(record.id) or not state.ledger[record.id].has("created_at"):
-			state.ledger[record.id] = _ledger_entry(record)
-			_unlock_hand(state, state.ledger[record.id])
-		# A durable enriched hand can repair metadata after an interrupted write.
-		if record.has("style") and not state.ledger[record.id].has("style"):
-			state.ledger[record.id].style = record.style.duplicate(true)
+		if not repaired.ledger.has(record.id):
+			_index_hand(repaired, record)
+			dirty = true
+		var entry: Dictionary = repaired.ledger[record.id]
+		if not entry.has("created_at"):
+			entry.created_at = record.created_at
+			dirty = true
+		if record.has("style") and not entry.has("style"):
+			entry.style = record.style.duplicate(true)
+			dirty = true
+	# A durable final hand settles before an interrupted entry can be refunded.
+	var active: String = repaired.progress.active
+	if active != "":
+		recovered_entry = Progression.close(repaired.progress, active, "refund")
+		dirty = true
+	if dirty and not _write_locked:
+		var warning := notice
+		if _commit_state(repaired):
+			notice = warning
+		else:
+			_write_locked = true
+			recovered_entry = false
 	return state.duplicate(true)
+
+func can_spend() -> bool:
+	return persistent and not _write_locked
+
+func check_in(day: int = Progression.today()) -> bool:
+	if not can_spend() or day <= state.progress.day: return false
+	var next := state.duplicate(true)
+	Progression.check_in(next.progress, day)
+	return _commit_state(next)
+
+func shop(action: String, item: String) -> bool:
+	if not can_spend(): return false
+	var next := state.duplicate(true)
+	return Progression.shop(next.progress, action, item) and _commit_state(next)
+
+func enter_night(id: String, day: int = Progression.today()) -> bool:
+	if not can_spend() or not _safe_id(id): return false
+	var next := state.duplicate(true)
+	return Progression.enter(next.progress, id, day) and _commit_state(next)
+
+func cancel_night(id: String, dealt: bool) -> bool:
+	var next := state.duplicate(true)
+	return Progression.close(next.progress, id, "loss" if dealt else "refund") and _commit_state(next)
+
+func saved(id: String) -> bool:
+	return state.ledger.has(id) and _records.has(id)
+
+func _index_hand(next: Dictionary, record: Dictionary) -> void:
+	var entry := _ledger_entry(record)
+	next.ledger[record.id] = entry
+	if MatchConfig.is_night(entry.config.mode):
+		if entry.config.mode == "night" and record.get("match_over", false):
+			Progression.close(next.progress, entry.match_id, PokerRound.night_result(record.frames.back().players))
+		return
+	_unlock_hand(next, entry)
+	if persistent and entry.has("settled_day"):
+		Progression.check_in(next.progress, entry.settled_day)
+		Progression.on_hand(next.progress, entry)
 
 func commit_hand(record: Dictionary) -> bool:
 	if not _can_write():
@@ -71,8 +130,7 @@ func commit_hand(record: Dictionary) -> bool:
 		return _commit_state(state.duplicate(true))
 	if _records.has(id):
 		var recovered := state.duplicate(true)
-		recovered.ledger[id] = _ledger_entry(_records[id])
-		_unlock_hand(recovered, recovered.ledger[id])
+		_index_hand(recovered, _records[id])
 		return _commit_state(recovered)
 	if _disk_hand_count >= CAPACITY:
 		notice = "牌谱已满 1000 手，请手动删除旧牌谱后重试；累计统计与成就保留。"
@@ -82,8 +140,7 @@ func commit_hand(record: Dictionary) -> bool:
 	_records[id] = record.duplicate(true)
 	_disk_hand_count += 1
 	var next := state.duplicate(true)
-	next.ledger[id] = _ledger_entry(record)
-	_unlock_hand(next, next.ledger[id])
+	_index_hand(next, record)
 	# Keep a durable hand available for retry even if the metadata write fails.
 	if not _commit_state(next):
 		return false
@@ -106,7 +163,7 @@ func delete_record(id: String) -> bool:
 	# Metadata must be durable BEFORE removing the only full record.
 	var next := state.duplicate(true)
 	if not next.ledger.has(id):
-		next.ledger[id] = _ledger_entry(_records[id])
+		_index_hand(next, _records[id])
 	if not _commit_state(next):
 		return false
 	var path := base_path.path_join("hand_%s.json" % id)
@@ -151,9 +208,10 @@ func guided_resume_lesson() -> String:
 	return "G1"
 
 func mark_replay_complete(id: String) -> bool:
-	if not _can_write() or not _records.has(id):
+	if not _can_write() or not saved(id):
 		return false
 	var next := state.duplicate(true)
+	if persistent: Progression.review(next.progress, next.ledger[id], Progression.today())
 	next.achievements.replay_first = {"name": "第一次完整回放", "source": "回放"}
 	return _commit_state(next)
 
@@ -180,7 +238,7 @@ func finish_match(match_id: String, outcome: String, config: Dictionary = {}) ->
 		if entry.match_id == match_id:
 			cfg = entry.config.duplicate(true)
 			assisted = assisted or entry.assistance_viewed
-	if not MatchConfig.validate(cfg) or cfg.mode == "tutorial":
+	if not MatchConfig.validate(cfg) or cfg.mode not in ["free","practice"]:
 		notice = "整场配置不完整，未记入场次。"
 		return false
 	var next := state.duplicate(true)
@@ -250,6 +308,7 @@ func _ledger_entry(record: Dictionary) -> Dictionary:
 		"showdown_win": record.showdown_win, "uncontested_win": record.uncontested_win,
 		"rank_value": record.rank_value, "rank_name": record.rank_name, "peak_stack": record.peak_stack,
 		"hand_start_stack": int(record.starting_stacks[0])}
+	if record.has("settled_day"): entry.settled_day = record.settled_day
 	if record.has("style") and PlayerStyle.validate(record.style): entry.style = record.style.duplicate(true)
 	return entry
 
@@ -275,7 +334,7 @@ func _matches_filters(config: Dictionary, assisted: bool, filters: Dictionary, c
 		if created_at.is_empty() or created_at < cutoff: return false
 	if filters.has("since") and (created_at.is_empty() or created_at < str(filters.since)): return false
 	if filters.has("until") and (created_at.is_empty() or created_at > str(filters.until)): return false
-	if config.mode == "tutorial":
+	if config.mode not in ["free","practice"]:
 		return false
 	for key in ["mode", "difficulty", "ai_count", "initial_stack"]:
 		if filters.has(key) and filters[key] != config[key]:
@@ -352,6 +411,7 @@ func _safe_id(value: Variant) -> bool:
 func _valid_state(value: Variant) -> bool:
 	if not value is Dictionary or not value.get("version") is int or value.version != VERSION:
 		return false
+	if value.has("progress") and not Progression.valid(value.progress): return false
 	if not value.get("tutorial_version", 1) is int or value.get("tutorial_version", 1) != 1: return false
 	for key in ["achievements", "legacy_stats", "ledger", "matches"]:
 		if not value.get(key) is Dictionary:
@@ -396,6 +456,7 @@ func _valid_ledger(value: Variant) -> bool:
 	for key in ["net_change", "rank_value", "peak_stack"]:
 		if not value.get(key) is int:
 			return false
+	if value.has("settled_day") and (not value.settled_day is int or value.settled_day <= 0): return false
 	if value.has("hand_start_stack") and not value.hand_start_stack is int:
 		return false
 	if value.has("style") and not PlayerStyle.validate(value.style): return false
