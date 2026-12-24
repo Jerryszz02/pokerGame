@@ -435,19 +435,19 @@ A royal flush is a straight flush, not a tenth hand type. Every remaining player
 发牌（收盲前）,Deal (before blinds),发牌（收盲前）
 收取盲注,Post blinds,收取盲注
 轮到 %s,Action on %s,轮到 %s
-%s 支付盲注 %d。,%s posts blind %d.,%s 支付盲注 %d。
+%s 支付盲注 %d。,%s posted a blind of %d.,%s 支付盲注 %d。
 已发%s。,Dealt %s.,已发%s。
 %s 公共牌现在有 %d 张。,%s There are now %d community cards.,%s 公共牌现在有 %d 张。
 全下后自动发牌，公共牌现在有 %d 张。,All-in runout: %d community cards now.,全下后自动发牌，公共牌现在有 %d 张。
 全下后发%s,All-in runout: %s,全下后发%s
 无人跟注,Uncontested,无人跟注
-%s 无人跟注，赢得 %d。,%s wins %d uncontested.,%s 无人跟注，赢得 %d。
+%s 无人跟注，赢得 %d。,%s won %d uncontested.,%s 无人跟注，赢得 %d。
 摊牌比较,Showdown comparison,摊牌比较
-%s 收回未被跟注的 %d。,%s receives %d in uncalled chips.,%s 收回未被跟注的 %d。
+%s 收回未被跟注的 %d。,%s got %d uncalled chips back.,%s 收回未被跟注的 %d。
 返还 %s 未被跟注的 %d,Return to %s: %d uncalled chips,返还 %s 未被跟注的 %d
-%s 用%s赢得 %d。,%s with %s wins %d.,%s 用%s赢得 %d。
+%s 用%s赢得 %d。,%s won  ·  %s  ·  %d chips,%s 用%s赢得 %d。
 摊牌结算完成。,Showdown complete.,摊牌结算完成。
-%s 摊牌：%s。,%s shows %s.,%s 摊牌：%s。
+%s 摊牌：%s。,%s showed %s.,%s 摊牌：%s。
 跟注到 %d,Call to %d,跟注到 %d
 加注到 %d,Raise to %d,加注到 %d
 全下到 %d,All-in to %d,全下到 %d
