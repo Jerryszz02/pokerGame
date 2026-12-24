@@ -153,6 +153,15 @@ func _change(action: String, value: String, preview: String) -> void:
 	store.shop(action,value)
 	collection(preview)
 
+func _confirm_night() -> void:
+	var p: Dictionary = store.state.progress.duplicate(true)
+	var row := Progression.period(p, Progression.today(), true)
+	var text := t("余额 %d → %d 分 · 本周剩余 %d → %d 场\n唯一第一到账 25，并列第一退 10。发牌后主动离开按认输处理，不退分或名额。","Balance %d → %d · Entries left %d → %d\nWin pays 25, tied first returns 10. Leaving after the deal forfeits the entry and points.") % [p.balance,p.balance-10,3-row.entries,2-row.entries]
+	var popup: PopupPanel = host._show_text_popup(t("报名十手夜场","Enter Night Cup"),text,"ConfirmNight")
+	popup.get_child(0).add_child(views._button(t("确认花费 10 分","Spend 10 points"),"ConfirmEntry",func():
+		popup.hide()
+		host._start_night(true)))
+
 func night() -> void:
 	var body := _page(t("十手夜场","Night Cup"),"NightPage")
 	var p: Dictionary = store.state.progress.duplicate(true)
@@ -160,7 +169,7 @@ func night() -> void:
 	var row := Progression.period(p,day,true)
 	body.add_child(views._label(t("本周剩余 %d/3 场 · 榜分 %d · 累计 %d 胜","%d/3 entries left · Score %d · %d career wins") % [3-row.entries,row.score,p.wins],18))
 	body.add_child(views._label(t("3 名困难 AI · 1,000 筹码 · 10/20\n打满 10 手按筹码排名。出局或独赢全桌提前结束。","3 Hard AI · 1,000 chips · 10/20\nMost chips after 10 hands wins. Bust out or take the table to finish early."),16))
-	var ranked := views._button(t("正式赛 · 10 分","Ranked · 10 points"),"EnterRanked",func(): host._start_night(true))
+	var ranked := views._button(t("正式赛 · 10 分","Ranked · 10 points"),"EnterRanked",_confirm_night)
 	ranked.disabled = not store.can_spend() or p.balance < 10 or row.entries >= 3 or p.active != "" or day != Progression.today()
 	body.add_child(ranked)
 	body.add_child(views._button(t("免费练习 · 不计分","Free practice · unranked"),"EnterNightPractice",func(): host._start_night(false)))

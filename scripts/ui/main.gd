@@ -87,6 +87,10 @@ const SEAT_LAYOUTS := {
 }
 
 var compact := false
+var portrait: PortraitTable
+var raise_target := 0
+var _orientation := false
+var _resume_required := false
 var midnight: MidnightViews
 var _reward_delta := 0
 var game := PokerRound.new()
@@ -166,7 +170,10 @@ func _ready() -> void:
 	for saved in practice_store.records():
 		if not MatchConfig.is_night(saved.config.mode) and not practice_store.state.ledger.get(saved.id, {}).has("style"):
 			_style_queue.append(saved)
-	get_window().min_size = Vector2i(1280, 720)
+	portrait = PortraitTable.new(self)
+	get_window().min_size = Vector2i(320, 320)
+	_fit_window()
+	get_window().size_changed.connect(_fit_window)
 	get_tree().auto_accept_quit = false
 	_setup_audio()
 	_show_menu()
@@ -177,7 +184,27 @@ func _ready() -> void:
 	if self_test:
 		call_deferred("_run_package_self_test")
 
+func _fit_window() -> void:
+	var window := get_window()
+	var vertical := window.size.y > window.size.x
+	var rotated := _orientation != vertical
+	_orientation = vertical
+	# Keep the current modal and input values intact through rotation. Change
+	# presentation families at a menu boundary, never during a pending action.
+	var small := vertical or window.size.x < 900
+	if not is_node_ready() or has_node("CompactHome") or find_child("MenuNoticeBoard",true,false) != null:
+		if small != compact:
+			compact = small
+			if is_node_ready(): _show_menu.call_deferred(false)
+	if rotated and _in_match() and (compact or OS.has_feature("web")):
+		_resume_required = true
+	var target := Vector2i(360,560) if compact else Vector2i(1280,720)
+	if window.content_scale_size != target: window.content_scale_size = target
+
 func _process(delta: float) -> void:
+	if _resume_required and _in_match() and not _has_visible_popup(self):
+		_resume_required = false
+		if not paused: _toggle_pause()
 	coach_service.poll()
 	_pump_style_queue()
 	if _profile_save_delay >= 0.0:
@@ -238,7 +265,7 @@ func _clear() -> void:
 	personality_options = null
 	personality_group = null
 	for child in get_children():
-		if child == sound_player or child == deepseek_review:
+		if child == sound_player or child == deepseek_review or child.is_queued_for_deletion():
 			continue
 		remove_child(child)
 		child.queue_free()
@@ -268,6 +295,9 @@ func _start_night(ranked: bool) -> void:
 	_render_table()
 
 func _show_menu(reset_pending: bool = true) -> void:
+	_resume_required = false
+	compact = get_window().size.y > get_window().size.x or get_window().size.x < 900
+	get_window().content_scale_size = Vector2i(360,560) if compact else Vector2i(1280,720)
 	midnight.check_in()
 	if _match_open:
 		_record_match_outcome()
@@ -280,6 +310,9 @@ func _show_menu(reset_pending: bool = true) -> void:
 	_clear()
 	add_child(_background(MENU_BACKGROUND_TEXTURE, Color(0.008, 0.018, 0.016, 0.24)))
 
+	if compact:
+		portrait.home()
+		return
 	var shell := CenterContainer.new()
 	shell.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shell)
@@ -481,6 +514,16 @@ func _show_settings_popup() -> void:
 	popup.add_theme_stylebox_override("panel", _panel_style(COLOR_PANEL, _edge_color(), 2, 2, Vector2(14, 12)))
 	add_child(popup)
 	popup.popup_hide.connect(func(): popup.queue_free())
+	if compact:
+		var scroll := ScrollContainer.new()
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		popup.add_child(scroll)
+		var panel := _settings_panel(popup,in_match)
+		panel.custom_minimum_size.x = 280
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(panel)
+		popup.popup_centered(Vector2i(342,516))
+		return
 	popup.add_child(_settings_panel(popup, in_match))
 	popup.popup_centered(Vector2i(540, 670) if in_match else Vector2i(540, 610))
 
@@ -524,6 +567,7 @@ func _settings_panel(popup: PopupPanel, in_match: bool) -> Control:
 		hints.text = tr("显示提示入口（尚无分析结果）")
 		hints.button_pressed = pending_match_config.show_hints
 		hints.toggled.connect(func(value: bool): pending_match_config.show_hints = value; profile.settings.show_hints = value; _save_profile())
+		if compact: hints.custom_minimum_size.y = 46
 		box.add_child(hints)
 	if in_match:
 		var pause_button := _command_button(GameLocalization.present("继续游戏") if paused else GameLocalization.present("暂停游戏"), COLOR_ACTION, _white_color())
@@ -595,8 +639,12 @@ func _refresh_stats_panel() -> void:
 		_apply_command_button_style(stats_reset_button, color)
 
 func _menu_row(label_text: String, field: Control, centered: bool = false) -> Control:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row: BoxContainer = VBoxContainer.new() if compact else HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3 if compact else 12)
+	if compact:
+		field.custom_minimum_size.y = 46
+		if field is OptionButton:
+			field.get_popup().add_theme_constant_override("v_separation",26)
 	if centered:
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 	var label := Label.new()
@@ -686,22 +734,43 @@ func _show_mode_config(mode: String) -> void:
 	add_child(center)
 	var panel := PanelContainer.new()
 	panel.name = "ModeConfigPanel"
-	panel.custom_minimum_size = Vector2(620, 500)
+	panel.custom_minimum_size = Vector2(348,510) if compact else Vector2(620, 500)
 	panel.add_theme_stylebox_override("panel", _panel_style(COLOR_PANEL_DARK, COLOR_BRASS.darkened(0.3), 2, 2, Vector2(24, 18)))
 	center.add_child(panel)
 	mode_config_panel = panel
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(570, 460)
-	panel.add_child(scroll)
+	scroll.custom_minimum_size = Vector2(300,405) if compact else Vector2(570, 460)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var config_body := VBoxContainer.new()
+	panel.add_child(config_body)
+	config_body.add_child(scroll)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 9)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(box)
 	var title := Label.new()
 	title.text = tr("新手教程" if mode == "tutorial" else (GameLocalization.present("练习对局配置") if mode == "practice" else GameLocalization.present("自由对战配置")))
 	title.add_theme_font_size_override("font_size", FONT_DISPLAY)
 	title.add_theme_color_override("font_color", COLOR_BRASS)
 	box.add_child(title)
-	box.add_child(_config_row(GameLocalization.present("AI 对手"), _build_ai_spin()))
+	var spin := _build_ai_spin()
+	if compact:
+		var seats := HBoxContainer.new()
+		spin.hide()
+		seats.add_child(spin)
+		var count := Label.new()
+		count.text = str(int(spin.value))
+		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		spin.value_changed.connect(func(value): count.text = str(int(value)))
+		seats.add_child(practice_views._button("−","FewerAI",func(): spin.value -= 1))
+		seats.add_child(count)
+		seats.add_child(practice_views._button("+","MoreAI",func(): spin.value += 1))
+		box.add_child(_config_row(tr("AI 对手"),seats))
+	else:
+		box.add_child(_config_row(tr("AI 对手"),spin))
 	box.add_child(_config_row(GameLocalization.present("难度"), _build_difficulty_options()))
 	personality_group = VBoxContainer.new()
 	personality_group.name = "OpponentPersonalityGroup"
@@ -733,10 +802,11 @@ func _show_mode_config(mode: String) -> void:
 	if mode == "practice":
 		var hints := CheckBox.new()
 		hints.name = "ShowHintsToggle"
-		hints.text = tr("显示提示入口（本地教练尚不可用）")
+		hints.text = MidnightViews.t("显示本地教练","Show local coach") if compact else tr("显示提示入口（本地教练尚不可用）")
 		hints.button_pressed = bool(pending_match_config.get("show_hints", false))
 		hints.add_theme_color_override("font_color", _white_color())
 		hints.toggled.connect(func(value): pending_match_config.show_hints = value)
+		if compact: hints.custom_minimum_size.y = 46
 		box.add_child(hints)
 		var pause_hand := CheckBox.new()
 		pause_hand.name = "PauseEachHandToggle"
@@ -744,6 +814,7 @@ func _show_mode_config(mode: String) -> void:
 		pause_hand.button_pressed = bool(pending_match_config.get("pause_each_hand", true))
 		pause_hand.add_theme_color_override("font_color", _white_color())
 		pause_hand.toggled.connect(func(value): pending_match_config.pause_each_hand = value)
+		if compact: pause_hand.custom_minimum_size.y = 46
 		box.add_child(pause_hand)
 	mode_config_notice = Label.new()
 	mode_config_notice.name = "ModeConfigNotice"
@@ -755,7 +826,7 @@ func _show_mode_config(mode: String) -> void:
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	var start := _command_button(GameLocalization.present("开始"), COLOR_BRASS, _ink_color())
 	start.name = "ConfigStartButton"
-	start.custom_minimum_size = Vector2(180, 42)
+	start.custom_minimum_size = Vector2(135,46) if compact else Vector2(180, 42)
 	start.pressed.connect(func():
 		pending_match_config.initial_stack = stack.get_selected_id()
 		var blind_index := blind.get_selected_id()
@@ -780,10 +851,10 @@ func _show_mode_config(mode: String) -> void:
 	actions.add_child(start)
 	var cancel := _command_button(GameLocalization.present("取消"), COLOR_ACTION, _white_color())
 	cancel.name = "ConfigCancelButton"
-	cancel.custom_minimum_size = Vector2(140, 42)
+	cancel.custom_minimum_size = Vector2(125,46) if compact else Vector2(140, 42)
 	cancel.pressed.connect(_show_menu)
 	actions.add_child(cancel)
-	box.add_child(actions)
+	(config_body if compact else box).add_child(actions)
 
 func _config_row(label_text: String, field: Control) -> Control:
 	return _menu_row(label_text, field)
@@ -886,6 +957,11 @@ func _render_table() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 
+	if compact:
+		portrait.render(root)
+		if log_open: root.add_child(_build_log_drawer())
+		if paused: root.add_child(_build_pause_overlay())
+		return
 	var table := _build_table_shell()
 	table.anchor_left = 0.105
 	table.anchor_top = 0.045
@@ -1042,7 +1118,7 @@ func _build_log_drawer() -> Control:
 	drawer.anchor_top = 0.0
 	drawer.anchor_right = 1.0
 	drawer.anchor_bottom = 1.0
-	drawer.offset_left = -424
+	drawer.offset_left = -350 if compact else -424
 	drawer.offset_top = 72
 	drawer.offset_right = -24
 	drawer.offset_bottom = -24
@@ -1092,7 +1168,7 @@ func _toggle_pause() -> void:
 	paused = not paused
 	if paused:
 		log_open = false
-	raise_expanded = false
+	if not compact: raise_expanded = false
 	_render_table()
 
 func _build_pause_overlay() -> Control:
@@ -1118,12 +1194,15 @@ func _build_pause_overlay() -> Control:
 	box.add_child(title)
 	var resume_button := _command_button(GameLocalization.present("继续游戏"), COLOR_BRASS, _ink_color())
 	resume_button.name = "PauseResumeButton"
-	resume_button.custom_minimum_size = Vector2(160, 40)
+	resume_button.custom_minimum_size = Vector2(160, 46)
 	resume_button.pressed.connect(_toggle_pause)
 	box.add_child(resume_button)
+	if compact and _tutorial_active():
+		var restart := practice_views._button(tr("重来本手"),"RestartTutorial",_open_tutorial_lesson.bind(tutorial_controller.lesson_id))
+		box.add_child(restart)
 	var quit_button := _command_button(GameLocalization.present("返回菜单"), COLOR_ACTION, _white_color())
 	quit_button.name = "PauseQuitButton"
-	quit_button.custom_minimum_size = Vector2(160, 40)
+	quit_button.custom_minimum_size = Vector2(160, 46)
 	quit_button.pressed.connect(func(): _confirm_leave(false))
 	box.add_child(quit_button)
 	return overlay
@@ -1632,6 +1711,7 @@ func _result_panel() -> Control:
 	column.add_theme_constant_override("separation", 4)
 	var title := Label.new()
 	title.text = _status_message()
+	if MatchConfig.is_night(current_mode): title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", COLOR_BRASS)
 	title.add_theme_font_size_override("font_size", FONT_BUTTON)
@@ -1667,12 +1747,12 @@ func _result_panel() -> Control:
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 10)
-	if current_mode in ["practice","free"] or (MatchConfig.is_night(current_mode) and game.match_over):
+	if not game.completed_hand_record().is_empty() and (current_mode in ["practice","free"] or (MatchConfig.is_night(current_mode) and game.match_over)):
 		var replay := _command_button(GameLocalization.present("复盘本手"), COLOR_ACTION, _white_color())
 		replay.name = "ReplayCurrentHandButton"
 		replay.pressed.connect(func(): _show_replay_view(game.completed_hand_record()))
 		buttons.add_child(replay)
-	if practice_store.saved(game.completed_hand_record().id):
+	if practice_store.saved(game.completed_hand_record().get("id","")):
 		buttons.add_child(_share_button(game.completed_hand_record()))
 	if game.players[0].stack > 0 and not game.match_over:
 		var next_button := _command_button(GameLocalization.present("下一手"), COLOR_BRASS, _ink_color())
@@ -1684,7 +1764,7 @@ func _result_panel() -> Control:
 	column.add_child(buttons)
 	var save_label := Label.new()
 	save_label.text = tr("本手牌谱已保存" if _pending_records.is_empty() else GameLocalization.present("牌谱未保存，可重试或清理旧牌谱"))
-	if _reward_delta > 0:
+	if _reward_delta > 0 and current_mode != "night":
 		save_label.text += MidnightViews.t(" · 积分 +%d"," · +%d points") % _reward_delta
 	save_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	save_label.add_theme_font_size_override("font_size", FONT_SMALL)
@@ -1799,13 +1879,13 @@ func _command_button(label: String, color: Color, text_color: Color) -> Button:
 	var button := Button.new()
 	button.text = tr(label)
 	button.pressed.connect(func(): _play_effect("deal"))
-	button.custom_minimum_size = BUTTON_SIZE
+	button.custom_minimum_size = Vector2(44,46) if compact else BUTTON_SIZE
 	button.add_theme_color_override("font_color", text_color)
 	button.add_theme_color_override("font_hover_color", text_color)
 	button.add_theme_color_override("font_pressed_color", text_color)
 	button.add_theme_color_override("font_focus_color", text_color)
 	button.add_theme_color_override("font_disabled_color", _muted_color())
-	button.add_theme_font_size_override("font_size", FONT_BUTTON)
+	button.add_theme_font_size_override("font_size", 15 if compact else FONT_BUTTON)
 	_apply_command_button_style(button, color)
 	return button
 
@@ -1864,6 +1944,7 @@ func _on_action(action: String, amount: int, revision: int = -1) -> void:
 		_tutorial_opponent_elapsed = 0.0
 	elif not game.apply_action(action, amount): return
 	raise_expanded = false
+	raise_target = 0
 	_play_action_sound(action)
 	_render_table()
 
@@ -1914,7 +1995,7 @@ func _ai_can_advance() -> bool:
 	return _table_input_available() and (not _tutorial_active() or tutorial_controller.opponent_can_act())
 
 func _table_input_available() -> bool:
-	return _in_match() and not paused and not log_open and not _has_visible_popup(self)
+	return _in_match() and not _resume_required and not paused and not log_open and not _has_visible_popup(self)
 
 func _has_visible_popup(node: Node) -> bool:
 	for child in node.get_children():
@@ -2041,7 +2122,7 @@ func _record_match_outcome() -> void:
 	_retry_practice_saves()
 
 func _next_hand() -> void:
-	if _tutorial_active(): return
+	if _tutorial_active() or game.match_over: return
 	if not _ai_can_advance() or game.stage != TableState.STAGE_HAND_OVER: return
 	_auto_next_elapsed = 0.0
 	game.start_next_hand()
@@ -2062,7 +2143,7 @@ func _audio_volume_control(key: String) -> Control:
 	slider.max_value = 100
 	slider.step = 1
 	slider.value = float(profile.settings[key]) * 100.0
-	slider.custom_minimum_size = Vector2(140, 28)
+	slider.custom_minimum_size = Vector2(140, 44 if compact else 28)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(slider)
 	var value_label := Label.new()
@@ -2176,7 +2257,7 @@ func _panel_style(bg: Color, border: Color, radius: int, border_width: int, marg
 
 func _button_style(bg: Color, outline_alpha: float) -> StyleBoxFlat:
 	var border := COLOR_CARD.darkened(0.10) if outline_alpha > 0.0 else bg.lightened(0.12)
-	var style := _panel_style(bg, border, 1, 2, Vector2(14, 8))
+	var style := _panel_style(bg, border, 1, 2, Vector2(6 if compact else 14, 8))
 	style.shadow_color = Color(0.005, 0.012, 0.010, 0.72)
 	style.shadow_size = 2
 	style.shadow_offset = Vector2(0, 2)
@@ -2221,11 +2302,15 @@ func _status_message() -> String:
 	if MatchConfig.is_night(current_mode) and game.match_over:
 		var outcome := PokerRound.night_result(game.players)
 		var result := MidnightViews.label({"win":["夺冠","Winner"],"tie":["并列第一","Tied first"],"loss":["未夺冠","Defeat"]}[outcome])
+		var place := 1
+		for seat in game.players:
+			if seat.stack > game.players[0].stack: place += 1
+		result = "#%d · " % place + result
 		if current_mode == "night_practice": return MidnightViews.t("免费练习 · ","Free practice · ") + result
-		if not practice_store.saved(game.completed_hand_record().id): return result + MidnightViews.t(" · 待保存"," · Save pending")
+		if not practice_store.saved(game.completed_hand_record().get("id","")): return result + MidnightViews.t(" · 待保存"," · Save pending")
 		var wins: int = practice_store.state.progress.wins
 		if outcome == "win" and wins in [1,3]: result += " · " + MidnightViews.label(MidnightViews.NAMES["watch" if wins == 1 else "fan"])
-		return result + MidnightViews.t(" · 榜分 +%d"," · Score +%d") % {"win":3,"tie":1,"loss":0}[outcome]
+		return result + MidnightViews.t(" · 到账 %d · 榜分 +%d"," · Paid %d · Score +%d") % [{"win":25,"tie":10,"loss":0}[outcome],{"win":3,"tie":1,"loss":0}[outcome]]
 	if game.stage == TableState.STAGE_HAND_OVER:
 		return _localized_game_message(game.last_message)
 	if game.current_player_index >= 0:
@@ -2268,6 +2353,8 @@ func _show_save_notice() -> void:
 	_show_text_popup(GameLocalization.present("未能保存"), GameLocalization.present("设置本次仍然有效，但未能写入本地文件。请检查磁盘空间和存档目录权限；退出后本次更新可能丢失。"), "SaveErrorPopup")
 
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and is_node_ready() and _in_match() and (compact or OS.has_feature("web") or MatchConfig.is_night(current_mode)):
+		_resume_required = true
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_confirm_leave(true)
 
@@ -2325,21 +2412,22 @@ func _show_text_popup(title_text: String, body: String, node_name: String) -> Po
 	popup.popup_hide.connect(func(): popup.queue_free())
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
-	box.custom_minimum_size.x = 540
+	box.custom_minimum_size.x = 284 if compact else 540
 	popup.add_child(box)
 	var title := Label.new()
 	title.text = tr(title_text)
-	title.add_theme_font_size_override("font_size", FONT_DISPLAY)
+	title.add_theme_font_size_override("font_size", 18 if compact else FONT_DISPLAY)
+	if compact: title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.add_theme_color_override("font_color", COLOR_BRASS)
 	box.add_child(title)
 	var content := Label.new()
 	content.text = tr(body)
 	content.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.custom_minimum_size.x = 540
+	content.custom_minimum_size.x = 272 if compact else 540
 	content.add_theme_font_size_override("font_size", FONT_BODY)
 	content.add_theme_color_override("font_color", _white_color())
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(540, 250)
+	scroll.custom_minimum_size = Vector2(284,150) if compact else Vector2(540, 250)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
@@ -2348,7 +2436,7 @@ func _show_text_popup(title_text: String, body: String, node_name: String) -> Po
 	close.name = "PopupCloseButton"
 	close.pressed.connect(func(): popup.hide())
 	box.add_child(close)
-	popup.popup_centered(Vector2i(584, 440))
+	popup.popup_centered(Vector2i(332,420) if compact else Vector2i(584, 440))
 	return popup
 
 func _run_package_self_test() -> void:

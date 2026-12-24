@@ -1,6 +1,8 @@
 class_name SharePanel
 extends ColorRect
 ## Only the allowlisted poster is attached to the export viewport.
+const LINK := "https://jerryszz02.itch.io/poker-game"
+var include_link := false
 var host: Control
 var record: Dictionary
 var steps: Array
@@ -47,6 +49,7 @@ func open(owner: Control, hand: Dictionary) -> void:
 	poster.disable_3d = true
 	add_child(poster)
 	preview = host._texture_rect(poster.get_texture(),TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	preview.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(preview)
 	plain = TextEdit.new()
@@ -59,6 +62,12 @@ func open(owner: Control, hand: Dictionary) -> void:
 	status = host.practice_views._label("",14,host.COLOR_BRASS)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(status)
+	var link := CheckBox.new()
+	link.text = MidnightViews.t("附上免费试玩链接","Include free play link")
+	link.name = "IncludeLink"
+	link.custom_minimum_size.y = 44
+	link.toggled.connect(func(value): include_link = value; _refresh())
+	box.add_child(link)
 	var actions := _row(box)
 	save = _button(actions,MidnightViews.t("保存 PNG","Save PNG"),"SavePNG",_save)
 	_button(actions,MidnightViews.t("复制","Copy"),"CopyShare",_copy)
@@ -94,6 +103,7 @@ func _refresh() -> void:
 	var index: int = steps[cursor] if cursor >= 0 else -1
 	var lines := HandShare.result(record,index) if reveal else HandShare.question(record,index)
 	current_text = "\n".join(lines) + "\nPokerGame"
+	if include_link: current_text += "\n"+LINK
 	plain.text = current_text
 	status.text = MidnightViews.t("只在本机生成，不会自动发布。","Created locally. Nothing is posted.")
 	for child in poster.get_children():
@@ -112,7 +122,8 @@ func _refresh() -> void:
 	_line(canvas,lines[1],195,98,host.COLOR_CARD)
 	for i in range(2,lines.size()):
 		_line(canvas,lines[i],365+(i-2)*gap,mini(49,int(gap*0.68)),host.COLOR_CARD if i == 2 else Color.WHITE)
-	_line(canvas,"◆   PokerGame   ◆",1072,36,host.COLOR_BRASS)
+	_line(canvas,"◆   PokerGame   ◆",1046 if include_link else 1072,36,host.COLOR_BRASS)
+	if include_link: _line(canvas,LINK,1100,28,host.COLOR_CARD)
 	save.disabled = true
 	revision += 1
 	var version := revision

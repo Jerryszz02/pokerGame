@@ -43,18 +43,18 @@ func _page(title: String, node_name: String) -> Dictionary:
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + edge, 100)
+		margin.add_theme_constant_override("margin_" + edge, 4 if host.compact else 100)
 	for edge in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + edge, 42)
+		margin.add_theme_constant_override("margin_" + edge, 6 if host.compact else 42)
 	host.add_child(margin)
 	var panel := PanelContainer.new()
 	panel.name = node_name
-	panel.add_theme_stylebox_override("panel", host._panel_style(host.COLOR_PANEL_DARK, host.COLOR_BRASS.darkened(0.3), 2, 2, Vector2(24,18)))
+	panel.add_theme_stylebox_override("panel", host._panel_style(host.COLOR_PANEL_DARK, host.COLOR_BRASS.darkened(0.3), 2, 2, Vector2(8,8) if host.compact else Vector2(24,18)))
 	margin.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	panel.add_child(box)
-	box.add_child(_label(title, 26, host.COLOR_BRASS))
+	box.add_child(_label(title, 18 if host.compact else 26, host.COLOR_BRASS))
 	var scroll := ScrollContainer.new()
 	scroll.name = node_name + "Scroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -64,7 +64,7 @@ func _page(title: String, node_name: String) -> Dictionary:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 12)
 	scroll.add_child(body)
-	var footer := HBoxContainer.new()
+	var footer: Container = HFlowContainer.new() if host.compact else HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 10)
 	box.add_child(footer)
 	return {"body":body, "footer":footer, "box":box}
@@ -94,7 +94,9 @@ func _cards(body: Node, title: String, cards: Array, visible_cards: bool = true)
 	row.add_theme_constant_override("separation", 8)
 	body.add_child(row)
 	var caption := _label(title, 16, host.COLOR_BRASS)
-	caption.custom_minimum_size.x = 160
+	if host.compact and title == GameLocalization.present("当前公共牌"):
+		caption.text = MidnightViews.t("公共牌","Board")
+	caption.custom_minimum_size.x = 76 if host.compact else 160
 	row.add_child(caption)
 	if cards.is_empty():
 		var empty := _label(GameLocalization.present("尚未发出"), 16, host._muted_color())
@@ -123,6 +125,8 @@ func history() -> void:
 			row.add_theme_constant_override("separation",8)
 			page.body.add_child(row)
 			var view := _button(GameLocalization.present("第 %d 手 · %d 人 · %s · %d 筹码 · %d/%d · 净变化 %+d") % [record.hand_number,int(record.config.ai_count)+1,_difficulty(record.config.difficulty),record.config.initial_stack,record.config.small_blind,record.config.big_blind,record.net_change],"ReplayRecord_"+record.id,func(): open_replay(record,false))
+			if host.compact:
+				view.text = "#%d · %dP · %d/%d · %+d" % [record.hand_number,record.config.ai_count+1,record.config.small_blind,record.config.big_blind,record.net_change]
 			view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(view)
 			row.add_child(_button(GameLocalization.present("删除"),"DeleteRecord_"+record.id,func(): _confirm_delete(record.id)))
@@ -189,6 +193,7 @@ func _filter(parent: Node, label: String, key: String, names: Array, values: Arr
 		var selected := values.find(filters[key])
 		option.select(maxi(0,selected))
 	host._apply_field_style(option)
+	if host.compact: option.custom_minimum_size.y = 46
 	option.item_selected.connect(func(index: int):
 		if values[index] == null: filters.erase(key)
 		else: filters[key] = values[index]
@@ -262,6 +267,9 @@ func open_replay(record: Dictionary, from_table: bool) -> void:
 	var perspective := CheckBox.new()
 	perspective.name = "ReplayOmniscientToggle"
 	perspective.text = GameLocalization.present("全知视角（仅此已结束手牌，包含已弃牌底牌）")
+	if host.compact:
+		perspective.text = MidnightViews.t("全知视角 · 显示弃牌","Reveal folded cards")
+		perspective.custom_minimum_size.y = 46
 	perspective.add_theme_font_size_override("font_size",16)
 	perspective.toggled.connect(func(value: bool): replay_all = value; _render_replay_frame())
 	page.body.add_child(perspective)
@@ -287,11 +295,16 @@ func open_replay(record: Dictionary, from_table: bool) -> void:
 	for i in range(replay.frames.size()):
 		var stage: String = replay.frames[i].stage
 		if not stages.has(stage): stages[stage] = i
+	var stage_controls := controls
+	if host.compact:
+		stage_controls = HFlowContainer.new()
+		page.body.add_child(stage_controls)
+		page.body.move_child(stage_controls,2)
 	for stage in stages:
 		var index: int = stages[stage]
-		controls.add_child(_button(host._stage_label(stage),"ReplayStage_"+stage,func(): _seek(index)))
+		stage_controls.add_child(_button(host._stage_label(stage),"ReplayStage_"+stage,func(): _seek(index)))
 	if host.practice_store.saved(record.id): page.footer.add_child(host._share_button(record))
-	page.footer.add_child(_button(GameLocalization.present("分析说明"),"ReplayAnalysisInfo",func(): host._show_text_popup(GameLocalization.present("复盘分析"),GameLocalization.present("分析只使用每个行动前保存的局面、实际行动和中性范围；全知视角不会改变建议。旧牌谱如果没有行动前局面会显示不可用。"),"ReplayAnalysisPopup")))
+	(page.body if host.compact else page.footer).add_child(_button(GameLocalization.present("分析说明"),"ReplayAnalysisInfo",func(): host._show_text_popup(GameLocalization.present("复盘分析"),GameLocalization.present("分析只使用每个行动前保存的局面、实际行动和中性范围；全知视角不会改变建议。旧牌谱如果没有行动前局面会显示不可用。"),"ReplayAnalysisPopup")))
 	page.footer.add_child(_button(GameLocalization.present("返回牌桌") if from_table else GameLocalization.present("返回记录"),"ReplayCloseButton",_close_replay))
 	_render_replay_frame()
 	_start_replay_analysis()
