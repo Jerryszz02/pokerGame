@@ -28,7 +28,7 @@ Hard playing its own policy returned zero across the complete rotations. Hell wo
 | Busts | 38/240 | 32/240 |
 | Fallback decisions | 0/346 | 0/385 |
 
-The first run took about 217 wall seconds with two workers and about 341 cumulative worker seconds. A 10 BB/100 half-width would require roughly 31,430 groups per cell under the pilot variance estimate, about 298 extra hours even with ideal two-way scheduling. With five groups per cell the variance estimate itself is unstable. Do not use this projection as a promise of precision or extend the run after seeing its outcome.
+The first run took about 217 wall seconds with two workers and about 341 cumulative worker seconds. A 10 BB/100 half-width would require roughly 31,430 groups per cell under the pilot variance estimate, about 298 extra hours even with ideal two-way scheduling. A second run at ffeeccf took about 276 wall seconds (501 cumulative worker seconds, projecting 437 extra hours) and reproduced all 60 paired traces after removing elapsed times. With five groups per cell the variance estimate itself is unstable. Do not use this projection as a promise of precision or extend the run after seeing its outcome.
 
 ## Hands worth replaying
 

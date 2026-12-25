@@ -93,6 +93,9 @@ def plan(a):
             if not path.is_file():
                 raise ValueError(f"Missing candidate {path.relative_to(ROOT)}")
             versions[name] = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    if "master" in versions:
+        tables = ROOT / "tests/fixtures/master"
+        require(any(tables.glob("*.bin")), "Missing candidate tables tests/fixtures/master/*.bin")
     budgets = {}
     for override in a.budget:
         name, values = override.split("=")
@@ -134,7 +137,7 @@ def run_worker(a, config, jobs, index, limit_ms):
 
 def fingerprint():
     digest = hashlib.sha256()
-    for folder in ("scripts", "tests/strength"):
+    for folder in ("scripts", "tests/strength", "tests/fixtures/master"):
         for path in sorted((ROOT / folder).rglob("*")):
             if path.is_file() and path.suffix != ".uid":
                 digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0")

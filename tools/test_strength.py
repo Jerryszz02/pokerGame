@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from strength import ROOT, fixed_trace, options, plan, read
+from strength import ROOT, fingerprint, fixed_trace, options, plan, read
 from strength_report import audit_hand, bootstrap, score
 
 
@@ -23,6 +23,25 @@ class Scoring(unittest.TestCase):
         self.assertEqual(result["HU"][2]["98.75"], [1, 1])
         self.assertEqual(result["multi"][2]["mean"], 3)
         self.assertNotIn("95", bootstrap({"2p-a": [(1, 2)]}, 1, 10)["overall"][2])
+
+    def test_candidate_tables_are_frozen(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("strength.ROOT", Path(tmp)):
+            root = Path(tmp)
+            for name in ("tools/strength.py", "tools/strength_report.py", "project.godot",
+                         "scripts/ai/master/strategy.gd"):
+                path = root / name
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.touch()
+            with patch.object(sys, "argv", ["strength", "--hero", "master", "--out", "unused"]):
+                with self.assertRaisesRegex(ValueError, "tests/fixtures/master"):
+                    plan(options())
+                table = root / "tests/fixtures/master/2p-100bb.bin"
+                table.parent.mkdir(parents=True)
+                table.write_bytes(b"before")
+                plan(options())
+                frozen = fingerprint()
+                table.write_bytes(b"after")
+                self.assertNotEqual(frozen, fingerprint())
 
     def test_sessions_have_one_vote_each(self):
         games = [{"hands": [1], "outcome": "win"}, {"hands": [1] * 10, "outcome": "tie"}]
