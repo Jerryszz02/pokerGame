@@ -3,7 +3,6 @@ extends RefCounted
 ## continuation models. Share the same deal and continuation draws throughout.
 const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 const Policy := preload("res://scripts/ai/master/policy.gd")
-const Table := preload("res://scripts/ai/master/table.gd")
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 
 var depth := 0
@@ -88,8 +87,8 @@ func batch(game: PokerRound, seat: int, actions: Array, rows: Dictionary, budget
 
 static func _response(game: PokerRound, seat: int, rows: Dictionary, draw: float, model: int) -> Dictionary:
 	var options := Policy.options(game)
-	var row := Table.lookup(rows, Buckets.describe(game, seat).keys)
-	var weights := Policy.project(options, row if not row.is_empty() else Policy.prior(game, seat))
+	var row := Policy.resolve(game, seat, rows, Buckets.describe(game, seat))
+	var weights := Policy.project(options, row.weights)
 	if model != 0:
 		for i in weights.size():
 			var tilt := signi(int(options.slots[i]) - 1)

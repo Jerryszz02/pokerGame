@@ -95,3 +95,15 @@ static func _bucket(value: float, edges: Array) -> int:
 		if value <= edges[i]:
 			return i
 	return edges.size()
+
+## Secondary rows share a street, price bucket and hand texture within the
+## same shard. Retain suited blockers and draws even when dropping position.
+static func pool_key(key: String) -> String:
+	var fields := key.split("/")
+	if fields.size() != 9:
+		return ""
+	var texture := fields[7]
+	if fields[0] != "preflop":
+		var parts := texture.split(".")
+		texture = "%s.%s.%s.%s" % [parts[0], parts[2], parts[4], parts[5]]
+	return "pool/%s/%s/%s/%s" % [fields[0], fields[4], fields[6], texture]

@@ -15,6 +15,7 @@ func _initialize() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 782112
 	var hits := 0
+	var pooled := 0
 	var tested := 0
 	var different := 0
 	var max_tv := 0.0
@@ -28,6 +29,8 @@ func _initialize() -> void:
 				printerr("Incompatible or missing files for ", shard)
 				quit(1)
 				return
+			var full: Dictionary = state.data.entries.duplicate()
+			full.merge(Pack.pooled(state.data.entries))
 			for trial in 64:
 				var game := PokerRound.new()
 				game.record_frames = false
@@ -43,9 +46,12 @@ func _initialize() -> void:
 					var key: String = desc.key
 					var move: int = opts.slots.find(1)
 					var draw := rng.randf()
+					if not runtime.data.has(key):
+						key = Buckets.pool_key(key)
 					if runtime.data.has(key):
 						hits += 1
-						var before := Policy.project(opts, state.data.entries[key].sum)
+						pooled += int(key.begins_with("pool/"))
+						var before := Policy.project(opts, full[key].sum)
 						var after := Policy.project(opts, Table.lookup(runtime.data, {key: 1.0}))
 						max_tv = maxf(max_tv, Pack.variation(before, after))
 						move = Policy.choose(before, draw)
@@ -55,6 +61,6 @@ func _initialize() -> void:
 						printerr("Illegal replay action")
 						quit(1)
 						return
-	print("PASS master compression replay, positions=", tested, " hits=", hits,
+	print("PASS master compression replay, positions=", tested, " hits=", hits, " pooled=", pooled,
 		" action_changes=", different, " max_projected_tv=", max_tv)
 	quit(int(hits == 0 or max_tv > 0.01))

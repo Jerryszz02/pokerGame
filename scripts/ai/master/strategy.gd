@@ -16,14 +16,14 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 			"decision_label": "master unavailable", "analysis": {"reason": file.error, "shard": shard},
 			"fallback_strategy": "check_fold"}
 	var desc := Buckets.describe(game, seat)
-	var row := Table.lookup(file.data, desc.keys)
-	var hit := not row.is_empty()
+	var row := Policy.resolve(game, seat, file.data, desc)
+	var hit: bool = row.source == "primary"
 	var opts := Policy.options(game)
-	var weights := Policy.project(opts, row if hit else Policy.prior(game, seat))
+	var weights := Policy.project(opts, row.weights)
 	var trigger := Search.critical(game, desc, weights)
 	var draw := budget.action_rng.randf()
-	var info := {"mode": mode, "shard": shard, "format": Table.FORMAT, "hit": hit,
-		"reason": "" if hit else "unseen", "trigger": trigger, "off_tree": desc.off_tree,
+	var info := {"mode": mode, "shard": shard, "format": Table.FORMAT, "hit": hit, "source": row.source,
+		"reason": "" if hit else "primary_miss", "trigger": trigger, "off_tree": desc.off_tree,
 		"worlds": 0, "cuts": 0, "dynamic": false}
 	var base := _choice(opts.actions, weights, draw, info)
 	if mode == "table" or trigger.is_empty() or budget.max_depth < 1 or budget.max_samples < 2:
@@ -68,5 +68,5 @@ static func _choice(actions: Array, weights: Array, draw: float, info: Dictionar
 	action.decision_label = "master search" if info.worlds else "master base"
 	action.analysis = info
 	if not info.hit:
-		action.fallback_strategy = "master_prior"
+		action.fallback_strategy = "master_" + str(info.source)
 	return action

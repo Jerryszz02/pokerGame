@@ -1,6 +1,7 @@
 extends RefCounted
 ## Keep the fixed slot order separate from the legal action order. D owns
 ## rounding, clipping, removing all-in calls and canonical raise amounts.
+const Table := preload("res://scripts/ai/master/table.gd")
 const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 
@@ -54,7 +55,20 @@ static func choose(weights: Array, draw: float) -> int:
 			return i
 	return last
 
-## This prior covers unseen buckets only. It is reported separately from hits.
+## A secondary row is less specific. Shrink it towards the same deterministic
+## prior used on misses, and keep it separate from primary coverage.
+static func resolve(game: PokerRound, seat: int, rows: Dictionary, desc: Dictionary) -> Dictionary:
+	var exact := Table.lookup(rows, desc.keys)
+	if not exact.is_empty():
+		return {"weights": exact, "source": "primary"}
+	var weights := prior(game, seat)
+	var coarse := Table.lookup(rows, {Buckets.pool_key(desc.key): 1.0})
+	if coarse.is_empty():
+		return {"weights": weights, "source": "prior"}
+	for i in weights.size():
+		weights[i] = lerpf(weights[i], coarse[i], 0.35)
+	return {"weights": weights, "source": "pool"}
+
 static func prior(game: PokerRound, seat: int) -> Array:
 	var strength := estimate(game, seat)
 	var price := mini(game.players[seat].stack, game.get_to_call(seat))
