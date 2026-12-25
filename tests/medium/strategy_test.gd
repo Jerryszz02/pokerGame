@@ -18,6 +18,7 @@ func _init() -> void:
 	_preflop()
 	_budget_and_visibility()
 	_batches()
+	_made_cache()
 	_style_round_trip()
 	_short_call()
 	_showdown()
@@ -142,6 +143,16 @@ func _batches() -> void:
 	Policy.new().decide(visible, seat, stop)
 	var first := _choose(game, 70, 20)
 	_check(stop.checkpoints == 1 and stop.accepted.analysis == first.analysis, "stop at checkpoint")
+	spec.time_ms = 60000
+	var prefix := OneBatch.new(visible.get_legal_actions(seat), spec, null)
+	Policy.new().decide(visible, seat, prefix)
+	_check(prefix.checkpoints == 1 and prefix.accepted.analysis.action_ev.world_count == 4,
+		"early timed checkpoint")
+	for n in [1, 4, 5, 20, 21, 200]:
+		var fixed := _choose(game, 70, n)
+		var timed := _choose(game, 70, n, 1, 60000)
+		timed.diagnostics.time_ms = -1
+		_check(fixed == timed, "timed prefix leaves both streams and scores intact at %d" % n)
 	var combined := _choose(game, 70, 21)
 	# Reconstruct the weighted mean through ActionEV's independent range setup.
 	var rng := RandomNumberGenerator.new()
@@ -192,3 +203,18 @@ func _showdown() -> void:
 			print("four-street showdown seed=%d" % seed_value)
 			return
 	_check(false, "no four-street showdown")
+
+func _made_cache() -> void:
+	# Three through five matching public suits, including a wheel and
+	# straight-flush blockers. Same ranks can have different suit masks.
+	for suited in [2, 3, 4, 5]:
+		var board := []
+		for rank in range(2, 7):
+			board.append(CardUtil.make_card(rank, "S" if rank - 2 < suited else "H"))
+		var posterior := Policy.DecisionRange.new([], board)
+		var unseen := CardUtil.without_known(CardUtil.full_deck(), board)
+		for i in unseen.size():
+			for j in range(i):
+				var combo := [unseen[i], unseen[j]]
+				var strength := ActionEV.hand_strength(HandEvaluator.evaluate(combo + board))
+				_check(posterior._combo_strength(combo, board) == strength, "made cache preserves ranks")

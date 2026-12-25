@@ -1,10 +1,60 @@
 extends RefCounted
 ## Offline medium candidate. The request owns both random streams and the work limit.
-const VERSION := "b1"
+const VERSION := "b2"
 const SAMPLES := 200
 const BATCH := 20
 const HISTORY := 10
 const CLOSE_BB := 0.20
+
+const PREVIEW := 4
+const RETURN_US := 5000
+
+# This posterior is built once, then sampled read-only for a single decision.
+# Keep all of OpponentRange's updates and normalization in their original order.
+# Only the final cumulative distribution is ever used by MonteCarlo.
+class DecisionRange extends OpponentRange:
+	# For a fixed public board, rank-equivalent holdings only differ in
+	# made-hand strength when a flush can be made. At most one suit can
+	# reach five. Record exactly which ranks of the holding belong to it.
+	# Draw potential remains combo-specific in the parent.
+	func _combo_strength(combo: Array, board: Array) -> float:
+		if board.is_empty():
+			return super._combo_strength(combo, board)
+		var n := board.size()
+		if not _feature_cache.has(n):
+			var counts := {}
+			var suited := ""
+			for card in board:
+				counts[card.suit] = counts.get(card.suit, 0) + 1
+				if counts[card.suit] >= 3:
+					suited = card.suit
+			_feature_cache[n] = {"suit": suited, "count": counts.get(suited, 0), "made": {}}
+		# The offline snapshot builds each board_before from the same
+		# current-board prefix, so its length identifies it for this job.
+		var row: Dictionary = _feature_cache[n]
+		var first := int(combo[0].suit == row.suit)
+		var second := int(combo[1].suit == row.suit)
+		var mask := first * 2 + second if row.count + first + second >= 5 else 0
+		var key: int = (combo[0].rank * 16 + combo[1].rank) * 4 + mask
+		if not row.made.has(key):
+			row.made[key] = super._combo_strength(combo, board)
+		return row.made[key]
+
+	func _rebuild_distribution() -> void:
+		pass
+
+	func freeze() -> void:
+		super._rebuild_distribution()
+
+	func _rebuild_distribution_if_needed() -> void:
+		# No class-prior changes after freeze. Avoid serializing the same 169
+		# weights on every draw (and every collision retry).
+		pass
+
+# Per-instance profiling, kept out of the returned decision and replay traces.
+var ranges_us := 0
+var sampling_us := 0
+var scoring_us := 0
 
 func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary:
 	var style: Dictionary = game.players[seat].personality
@@ -63,6 +113,7 @@ func _preflop(game: PokerRound, seat: int, style: Dictionary, rng: RandomNumberG
 			"entry_frequency": enter, "raise_frequency": attack}}}
 
 func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrategyBudget, history_limit: int) -> Dictionary:
+	var start := Time.get_ticks_usec()
 	var hero: Array = game.players[seat].hole_cards
 	var board := game.community_cards
 	var recent := game.public_action_history.slice(-history_limit)
@@ -76,21 +127,30 @@ func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrateg
 			continue
 		if budget.should_stop():
 			return {}
-		var posterior := OpponentRange.new(hero, board, combos, features)
+		var posterior := DecisionRange.new(hero, board, combos, features)
 		for observation in recent:
 			if budget.should_stop():
 				return {}
 			posterior.update_from_observation(observation, other)
+		posterior.freeze()
 		ranges.append(posterior)
+	ranges_us = Time.get_ticks_usec() - start
 
 	var count := 0
 	var scores := []
 	var equity := 0.0
 	var limit := mini(budget.max_samples, ActionEV.MAX_WORLDS)
+	var timed := budget._time_ms >= 0
+	var deadline := budget._started + budget._time_ms * 1000
+	var last_batch_us := 0
 	var initial_state := budget.action_rng.state
 	while count < limit and not budget.should_stop():
+		var began := Time.get_ticks_usec()
+		if timed and count > 0 and began + RETURN_US + last_batch_us * 5 / 4 >= deadline:
+			break
 		var size := mini(BATCH, limit - count)
 		var worlds := MonteCarlo.sample_worlds(hero, board, ranges, size, budget.sample_rng)
+		sampling_us += Time.get_ticks_usec() - began
 		# Never let ActionEV replace an empty supplied batch with its own draw.
 		if worlds.size() != size:
 			if count == 0:
@@ -98,8 +158,19 @@ func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrateg
 			break
 		if budget.should_stop():
 			break
-		var batch := ActionEV.evaluate(game, seat, style, {
-			"worlds": worlds, "world_count": size, "rng": budget.sample_rng})
+		# A timed prefix uses the exact same worlds and response rolls as
+		# the full first batch. Restore both streams before expanding it.
+		if timed and count == 0 and size > PREVIEW:
+			var state := budget.sample_rng.state
+			var preview := _evaluate(game, seat, style, worlds.slice(0, PREVIEW), budget)
+			if preview.world_count != PREVIEW or preview.candidates.is_empty() or budget.should_stop():
+				break
+			if not _save(game, style, budget, initial_state, PREVIEW, preview.equity, recent.size(), preview.candidates):
+				break
+			if Time.get_ticks_usec() + RETURN_US + scoring_us * size / PREVIEW >= deadline:
+				break
+			budget.sample_rng.state = state
+		var batch := _evaluate(game, seat, style, worlds, budget)
 		if batch.world_count != size or batch.candidates.is_empty() or budget.should_stop():
 			break
 		if count == 0:
@@ -112,17 +183,28 @@ func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrateg
 				if scores[i].has(key):
 					scores[i][key] = lerpf(scores[i][key], batch.candidates[i][key], fraction)
 		count += size
-		# Replay one preference draw at every checkpoint. More samples must
-		# only change the estimates, never advance a second action lottery.
-		budget.action_rng.state = initial_state
-		var chosen := select_close(game, scores, style, budget.action_rng, CLOSE_BB)
-		var choice := {"action_type": chosen.action_type, "amount": chosen.amount,
-			"decision_label": AiDecision._candidate_label(chosen),
-			"analysis": {"action_ev": {"world_count": count, "equity": equity,
-				"history_used": recent.size(), "candidates": scores, "assumptions": ActionEV.ASSUMPTIONS}}}
-		if not budget.checkpoint(choice, count, 1):
+		if not _save(game, style, budget, initial_state, count, equity, recent.size(), scores):
 			break
+		last_batch_us = Time.get_ticks_usec() - began
 	return {}
+
+func _evaluate(game: PokerRound, seat: int, style: Dictionary, worlds: Array, budget: AiStrategyBudget) -> Dictionary:
+	var start := Time.get_ticks_usec()
+	var result := ActionEV.evaluate(game, seat, style, {
+		"worlds": worlds, "world_count": worlds.size(), "rng": budget.sample_rng})
+	scoring_us += Time.get_ticks_usec() - start
+	return result
+
+func _save(game: PokerRound, style: Dictionary, budget: AiStrategyBudget, initial_state: int,
+		count: int, equity: float, history: int, scores: Array) -> bool:
+	# Replay the same preference draw at every complete checkpoint.
+	budget.action_rng.state = initial_state
+	var chosen := select_close(game, scores, style, budget.action_rng, CLOSE_BB)
+	var choice := {"action_type": chosen.action_type, "amount": chosen.amount,
+		"decision_label": AiDecision._candidate_label(chosen),
+		"analysis": {"action_ev": {"world_count": count, "equity": equity,
+			"history_used": history, "candidates": scores, "assumptions": ActionEV.ASSUMPTIONS}}}
+	return budget.checkpoint(choice, count, 1)
 
 static func select_close(game: PokerRound, scores: Array, style: Dictionary, rng: RandomNumberGenerator, margin_bb: float) -> Dictionary:
 	var best := -INF
