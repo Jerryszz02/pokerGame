@@ -4,6 +4,7 @@ extends SceneTree
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 const Table := preload("res://scripts/ai/master/table.gd")
 const Policy := preload("res://scripts/ai/master/policy.gd")
+const Trainer := preload("res://tools/master/trainer.gd")
 const Pack := preload("res://tools/master/pack.gd")
 
 func _initialize() -> void:
@@ -19,16 +20,19 @@ func _initialize() -> void:
 	var tested := 0
 	var different := 0
 	var max_tv := 0.0
+	var total_bytes := 0
 	for seats in range(2, 7):
-		for bb in [50, 100]:
+		for bb in [10, 50, 100, 200]:
 			var shard := "%dp-%dbb" % [seats, bb]
 			var prefix := args[0].path_join(shard)
 			var state := Table.read(prefix + ".checkpoint", "checkpoint", shard)
 			var runtime := Table.read(prefix + ".bin", "runtime", shard)
-			if state.has("error") or runtime.has("error") or Pack.pack(state.data.entries).rows != runtime.data:
+			if state.has("error") or runtime.has("error") or state.data.config != Trainer.CONFIG \
+					or Pack.pack(state.data.entries).rows != runtime.data:
 				printerr("Incompatible or missing files for ", shard)
 				quit(1)
 				return
+			total_bytes += int(runtime.bytes)
 			var full: Dictionary = state.data.entries.duplicate()
 			full.merge(Pack.pooled(state.data.entries))
 			for trial in 64:
@@ -37,8 +41,7 @@ func _initialize() -> void:
 				game.record_events = false
 				game.capture_decision_context = false
 				game.shuffle_rng.seed = rng.randi()
-				game.start_new_match(seats - 1, "simple", {"small_blind": 5 if bb == 100 else 10,
-					"big_blind": 10 if bb == 100 else 20})
+				game.start_new_match(seats - 1, "simple", Trainer.starting_config(bb))
 				while game.stage != "hand_over":
 					tested += 1
 					var opts := Policy.options(game)
@@ -61,6 +64,10 @@ func _initialize() -> void:
 						printerr("Illegal replay action")
 						quit(1)
 						return
-	print("PASS master compression replay, positions=", tested, " hits=", hits, " pooled=", pooled,
+	if total_bytes > Table.LIMIT or hits == 0 or max_tv > 0.01:
+		printerr("Runtime budget or compression check failed: ", total_bytes, " bytes, variation=", max_tv)
+		quit(1)
+		return
+	print("PASS master compression replay, bytes=", total_bytes, " positions=", tested, " hits=", hits, " pooled=", pooled,
 		" action_changes=", different, " max_projected_tv=", max_tv)
-	quit(int(hits == 0 or max_tv > 0.01))
+	quit()
