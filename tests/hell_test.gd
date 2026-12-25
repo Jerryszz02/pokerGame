@@ -1,0 +1,150 @@
+extends SceneTree
+const Hell = preload("res://scripts/ai/hell/strategy.gd")
+const ActionTree = preload("res://scripts/ai/solver/action_tree.gd")
+const Solver = preload("res://scripts/ai/solver/cfr.gd")
+const Subgame = preload("res://scripts/ai/solver/subgame.gd")
+const Fixture = preload("res://tests/fixtures/legacy_ai.gd")
+const Preflop = preload("res://scripts/ai/hell/preflop.gd")
+const HeadsUp = preload("res://scripts/ai/hell/heads_up.gd")
+var failures := 0
+
+func check(ok: bool, label: String) -> void:
+	if not ok:
+		failures += 1
+		printerr("FAIL ", label)
+
+func _initialize() -> void:
+	test_future()
+	test_side_pot()
+	test_table()
+	for seats in [2, 4]:
+		for street in ["preflop", "flop", "turn", "river"]:
+			test_decision(seats, street)
+	for seats in range(2, 7):
+		play(seats)
+	test_limits()
+	print("PASS hell D2/D3" if failures == 0 else "FAILED %d" % failures)
+	quit(int(failures > 0))
+
+func decide(game: PokerRound, samples := 27, depth := 4, ms := -1) -> Dictionary:
+	var request := AiStrategy.candidate("hell", Hell.VERSION, Hell, 821, 991, samples, depth, ms)
+	return AiDecision.decide_offline(game, game.current_player_index, request)
+
+func test_decision(seats: int, street: String) -> void:
+	var game := Fixture.position(seats, street)
+	var seat := game.current_player_index
+	var result := decide(game)
+	var diag: Dictionary = result.diagnostics
+	var data: Dictionary = result.analysis
+	print(seats, "p ", street, " ", data.get("mode"), " worlds=", diag.samples, " depth=", diag.depth,
+		" us=", diag.elapsed_us, " cut=", data.get("cutoff_rate", 0), " fallback=", diag.fallback_strategy)
+	var expected := "table" if street == "preflop" else ("range_cfr_plus" if seats == 2 else "paired_rollout")
+	check(data.get("mode") == expected and diag.fallback_strategy.is_empty(), "mode")
+	check(diag.samples <= 27 and diag.depth <= 4 and diag.stop_reason in ["complete", "sample_budget"], "budget")
+	var sum := 0.0
+	for probability in data.frequencies:
+		check(probability >= 0, "positive")
+		sum += probability
+	check(absf(sum - 1.0) < 1e-8, "normalized")
+	for i in seats:
+		if seat != i:
+			game.players[i].hole_cards = []
+			game.players[i].personality = {"name": "Rock"}
+			game.players[i].hand_result = {"rank_value": 8}
+	game.deck.cards = []
+	var again := decide(game)
+	result.diagnostics.erase("elapsed_us")
+	again.diagnostics.erase("elapsed_us")
+	check(again == result, "no hidden data")
+	if seats == 2:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 3
+		var before := HeadsUp.draw_public(game, [seat, 1 - seat], rng, 2)
+		game.players[seat].hole_cards = []
+		rng.seed = 3
+		check(before == HeadsUp.draw_public(game, [seat, 1 - seat], rng, 2), "reference independent of actual hero hand")
+
+func test_limits() -> void:
+	var game := Fixture.position(2, "river")
+	for result in [decide(game, 0), decide(game, 27, 4, 0), decide(game, 27, 0)]:
+		check(result.diagnostics.fallback_strategy == "check_fold" and result.action_type == "fold", "no budget")
+	var small := decide(game, 3, 1)
+	check(small.diagnostics.fallback_strategy == "hell_rollout" and small.diagnostics.samples == 3, "small budget")
+	var timed := decide(game, 64, 4, 60)
+	print("60ms cap ", timed.diagnostics)
+	check(timed.diagnostics.stop_reason in ["complete", "sample_budget", "time_budget"], "time stop")
+	if timed.diagnostics.samples > 0:
+		var replay := decide(game, timed.analysis.batches * 9, 4)
+		check(replay.analysis == timed.analysis and replay.action_type == timed.action_type, "last full batch")
+
+func test_table() -> void:
+	var game := Fixture.position(2, "preflop")
+	check(game.apply_action("raise", 67), "off-grid opening")
+	var seat := game.current_player_index
+	var row := Preflop.lookup(game, seat)
+	check(row.rows.size() == 2 and game.current_bet == 67 and game.total_pot() == 87, "off-grid interpolation")
+	check(Preflop.lookup(game, seat, "user://absent.json").is_empty(), "missing table")
+	var file := FileAccess.open("user://broken.json", FileAccess.WRITE)
+	file.store_string("{}")
+	file.close()
+	check(Preflop.lookup(game, seat, "user://broken.json").is_empty(), "corrupt table")
+	check(game.apply_action("all_in"), "preflop jam")
+	var result := decide(game)
+	check(result.action_type in ["fold", "call"] and result.analysis.actions.size() == 2, "all-in legal mapping")
+
+func test_future() -> void:
+	var game := Fixture.position(2, "turn")
+	game.community_cards = [CardUtil.make_card(2, "C"), CardUtil.make_card(4, "D"),
+		CardUtil.make_card(7, "C"), CardUtil.make_card(9, "H")]
+	var a := game.current_player_index
+	var aces := [CardUtil.make_card(14, "S"), CardUtil.make_card(14, "H")]
+	var kings := [CardUtil.make_card(13, "S"), CardUtil.make_card(13, "H")]
+	var ranges := [[{"cards": aces, "weight": 1}], [{"cards": kings, "weight": 1}]]
+	var runouts := []
+	for card in CardUtil.without_known(CardUtil.full_deck(), game.community_cards + aces + kings):
+		runouts.append([card])
+	var tree := Subgame.new().build(game, [a, 1 - a], ranges, runouts, {"raises": 0})
+	var solver := Solver.new(tree, "plus")
+	# Only the two remaining kings reverse the showdown, 42 wins and 2 losses.
+	check(tree.children.size() == 44 and solver.policy().size() == 90, "future hidden until river")
+	check(absf(solver.value(solver.policy()) - 20.0 * 40.0 / 44) < 1e-8, "exact turn expectation")
+	check(not solver.step_against(0, {}), "missing opponent policy rejected")
+
+func test_side_pot() -> void:
+	var game := Fixture.position(4, "preflop")
+	# Short UTG, deeper button, folded small blind, covering big blind.
+	var a := game.current_player_index
+	var b := (a + 1) % 4
+	var sb := game.small_blind_player_index
+	var bb := game.big_blind_player_index
+	game.players[a].stack = 50
+	game.players[b].stack = 120
+	var holes := {a: [CardUtil.make_card(14, "S"), CardUtil.make_card(14, "H")],
+		b: [CardUtil.make_card(13, "S"), CardUtil.make_card(13, "H")],
+		sb: [CardUtil.make_card(12, "S"), CardUtil.make_card(12, "H")],
+		bb: [CardUtil.make_card(10, "S"), CardUtil.make_card(10, "H")]}
+	var board := [CardUtil.make_card(2, "C"), CardUtil.make_card(4, "D"),
+		CardUtil.make_card(7, "C"), CardUtil.make_card(9, "H"), CardUtil.make_card(11, "D")]
+	var world := ActionTree.world(game, holes, board)
+	for action in ["all_in", "all_in", "fold"]:
+		check(world.apply_action(action), "side-pot setup")
+	var choice := decide(world, 6)
+	check(choice.analysis.mode == "paired_rollout" and choice.action_type in ["call", "fold"], "multiplayer all-in")
+	check(world.apply_action("call"), "side pot call")
+	var net := ActionTree.payoffs(game, world)
+	check(net[a] == 110 and net[b] == 20 and net[sb] == -10 and net[bb] == -120, "side pots, eligibility, dead money")
+
+func play(seats: int) -> void:
+	var game := Fixture.position(seats, "preflop")
+	var count := 0
+	while game.stage != "hand_over" and count < 100:
+		var choice := decide(game, 18)
+		if not game.apply_action(choice.action_type, choice.amount, choice.decision_label):
+			check(false, "illegal candidate action")
+			return
+		count += 1
+	var chips := 0
+	for p in game.players:
+		chips += p.stack
+	check(game.stage == "hand_over" and chips == seats * 1000, "complete %d seats" % seats)
+	print("hand ", seats, "p ", count, " decisions")
