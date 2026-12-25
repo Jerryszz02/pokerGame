@@ -145,8 +145,12 @@ and evaluation use the same fixture. This is a cost experiment only.
   through the production engine. Solve the entire sampled cross product
   for 24 iterations. Freeze the opponent's average, then run 12 one-sided
   updates for the actual hand against that profile, removing blockers.
-  Average complete batch frequencies by compatible probe count. The actual
-  hand cannot steer opponent training. The small disjoint samples approximate
+  Average complete batch frequencies by compatible probe count. Before the first solve,
+  checkpoint paired rollouts over the same
+  compatible probe worlds, legal root actions and action draw. Count each
+  world only once. A deadline before the first solved average keeps this
+  provisional result and records `hell_rollout` with reason `pending_solve`.
+  The actual hand cannot steer opponent training. The small disjoint samples approximate
   a much larger range and can miss rare hands. River allows a half-pot
   bet, reraise and jam, up to four plies. Earlier streets use half-pot
   sizing, one raise per street and up to three plies. Cutoffs average
@@ -201,13 +205,21 @@ across comparisons provides a replay check and adds no independent samples.
 
 S counts sampled two-player solves, including larger tables reduced to two
 contenders. R counts paired rollouts. All 137 choices are included. Median /
-p95 latency in the Hard comparison was 0.31 / 0.39 ms for the table,
-292 / 376 ms for solving and 70 / 103 ms for rollouts. No fallback occurred
+p95 latency in the Hard comparison was 0.43 / 0.99 ms for the table,
+474 / 1,155 ms for solving and 103 / 137 ms for rollouts with two benchmark
+processes sharing the machine. No fallback occurred
 in that run. A separate seed-11 pilot had one rollout fallback in 26
 decisions. In fixed two-player fixtures, 62.5% of flop leaves and 71.4% of
 turn leaves used cutoff estimates, versus 0% on the river. A 60 ms river
-probe retained 9 complete worlds and returned after 60.27 ms. Timing and
-fallback rates depend on hardware and the positions reached.
+probe retained a complete three-world provisional estimate in 60.64 ms.
+
+With the same seeds and a 100 ms cap, the initial implementation had 36
+check/fold fallbacks in 157 decisions. After adding the provisional
+checkpoint, 40 of 132 decisions hit the time limit. There were 81 table
+reads, 27 standard rollouts, 19 provisional rollouts, 5 decisions with at least one
+completed solve batch and zero check/fold fallbacks. The p95 was 101.05 ms.
+Different actions change the number of subsequent decisions. Device timing
+is load-dependent and the small cap often prevents any solve from completing.
 
 The following differences are Hell minus control, BB/100. Parentheses show
 95% intervals from 20,000 paired bootstrap resamples of complete rotation
