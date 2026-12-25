@@ -7,7 +7,8 @@ const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 const Table := preload("res://scripts/ai/master/table.gd")
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 
-const CONFIG := "es-v1:two:5-1-1-1"
+const CONFIG := "es-v2:two:6-2-2-2:explore20"
+const EXPLORATION := 0.20
 var deals := RandomNumberGenerator.new()
 var sampling := RandomNumberGenerator.new()
 var seats: int
@@ -51,13 +52,16 @@ func step() -> bool:
 	_root.record_frames = false
 	_root.capture_decision_context = false
 	_root.shuffle_rng.seed = deals.randi()
-	_root.start_new_match(seats - 1, "simple", {"small_blind": 5 if bb == 100 else 10,
-		"big_blind": 10 if bb == 100 else 20}, "master-training")
-	# Stratify starting streets without tying a seat to one street.
-	var start := maxi(0, (iterations / seats) % 8 - 4)
-	var street: String = ["preflop", "flop", "turn", "river"][start]
+	_root.start_new_match(seats - 1, "simple", starting_config(bb), "master-training")
+	# Independent starting subgames, not samples of the preflop reach.
+	# Give every traverser the same number of passive and raised starts.
+	var orbit := (iterations / seats) % 12
+	var street: String = ["preflop", "flop", "turn", "river"][maxi(0, (orbit - 4) / 2)]
+	if orbit >= 6 and orbit % 2 == 1:
+		if not _root.apply_action("raise", 3 * _root.big_blind):
+			return false
 	while _root.stage != street:
-		if not _root.apply_action("call" if _root.get_to_call(_root.current_player_index) else "check"):
+		if _root.stage == "hand_over" or not _root.apply_action("call" if _root.get_to_call(_root.current_player_index) else "check"):
 			return false
 	var reach := []
 	reach.resize(seats)
@@ -73,7 +77,7 @@ func step() -> bool:
 		row.visits += 1
 		for i in update.slots.size():
 			var slot: int = update.slots[i]
-			row.regret[slot] += update.values[i] - update.ev
+			row.regret[slot] += update.counterfactual * (update.values[i] - update.ev)
 			row.sum[slot] += update.reach * update.policy[i]
 	_updates.clear()
 	iterations += 1
@@ -85,7 +89,21 @@ static func match_regrets(row: Dictionary, slots: Array) -> Array:
 		positive.append(maxf(0.0, row.regret[slot]) if not row.is_empty() else 0.0)
 	return Policy.normalize(positive)
 
-func _walk(node: PokerRound, hero: int, reach: Array, remaining: int) -> float:
+static func starting_config(depth: int) -> Dictionary:
+	var blind := 100 if depth == 10 else (20 if depth == 50 else 10)
+	return {"initial_stack": blind * depth, "small_blind": blind / 2, "big_blind": blind}
+
+static func proposal(policy: Array) -> Array:
+	var result := []
+	for p in policy:
+		result.append(lerpf(p, 1.0 / policy.size(), EXPLORATION))
+	return result
+
+# Sampled chance is the target deal distribution. q covers sampled actions
+# since this subgame's root. Traverser actions are enumerated, never in q.
+func _walk(node: PokerRound, hero: int, reach: Array, remaining: int,
+		q: float = 1.0, opponents: float = 1.0) -> float:
+	var suffix := 1.0
 	while node.stage != TableState.STAGE_HAND_OVER:
 		var actor := node.current_player_index
 		var key: String = Buckets.describe(node, actor).key
@@ -100,13 +118,22 @@ func _walk(node: PokerRound, hero: int, reach: Array, remaining: int) -> float:
 					failed = true
 					return 0.0
 				var next := ActionTree.reach(reach, actor, policy[i])
-				var value := _walk(child, hero, next, remaining - 1)
+				var value := _walk(child, hero, next, remaining - 1, q, opponents)
 				values.append(value)
 				ev += policy[i] * value
 			_updates.append({"key": key, "slots": opts.slots, "policy": policy,
-				"reach": reach[hero], "values": values, "ev": ev})
-			return ev
-		var action: Dictionary = opts.actions[Policy.choose(policy, sampling.randf())]
+				"reach": reach[hero] / q, "counterfactual": opponents / q, "values": values, "ev": ev})
+			return suffix * ev
+		# After both branches, all remaining play is on-policy. Otherwise
+		# full support lets us estimate own-reach averages even behind a
+		# zero-probability opponent action.
+		var probs := proposal(policy) if remaining > 0 else policy
+		var index := Policy.choose(probs, sampling.randf())
+		if remaining > 0:
+			q *= probs[index]
+			opponents *= policy[index]
+			suffix *= policy[index] / probs[index]
+		var action: Dictionary = opts.actions[index]
 		if node == _root:
 			node = ActionTree.child(node, action)
 			if node == null:
@@ -120,4 +147,4 @@ func _walk(node: PokerRound, hero: int, reach: Array, remaining: int) -> float:
 		failed = true
 		return 0.0
 	terminals += 1
-	return float(net[hero]) / _root.big_blind
+	return suffix * float(net[hero]) / _root.big_blind

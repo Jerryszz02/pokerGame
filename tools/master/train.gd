@@ -16,8 +16,8 @@ func _initialize() -> void:
 	var bb := int(args[2])
 	var target := int(args[3])
 	var interval := int(args[5])
-	if seats < 2 or seats > 6 or bb not in [50, 100] or target < 1 or interval < 1:
-		_fail("Expected 2..6 seats, 50 or 100 BB and positive counts")
+	if seats < 2 or seats > 6 or bb not in [10, 50, 100, 200] or target < 1 or interval < 1:
+		_fail("Expected 2..6 seats, 10, 50, 100 or 200 BB and positive counts")
 		return
 	if DirAccess.make_dir_recursive_absolute(args[0]) != OK:
 		_fail("Cannot create output directory")

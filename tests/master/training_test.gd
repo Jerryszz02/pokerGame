@@ -33,6 +33,13 @@ func _initialize() -> void:
 	print("Uniform short river EV (BB): enumeration=", exact, " sample=", sample)
 	_check(not trainer.failed and absf(exact - sample) < 3.0, "external sampling vs enumeration")
 	_check(Trainer.match_regrets({"regret": [-2.0, 1.0, 3.0]}, [0, 1, 2]) == [0.0, 0.25, 0.75], "positive regret")
+	_weighted_tree(game)
+	for bb in [10, 50, 100, 200]:
+		var trial := Trainer.new(4, bb, 113)
+		trial.iterations = 44
+		_check(trial.step() and trial._root.stage == "river", "raised river start")
+		_check(trial._root.initial_stack == bb * trial._root.big_blind, "training depth")
+		_check(trial._root.public_action_history[0].action == "raise", "nonpassive training history")
 	var path := "user://master-resume-%d.bin" % OS.get_process_id()
 	var one := Trainer.new(2, 50, 555)
 	for i in 16:
@@ -62,3 +69,35 @@ func _check(ok: bool, label: String) -> void:
 	if not ok:
 		failures += 1
 		push_error(label)
+
+# The opponent checks with probability 0.9 and jams with 0.1. Both
+# traverser response nodes must receive one unit of average-policy mass.
+func _weighted_tree(game: PokerRound) -> void:
+	var opponent := game.current_player_index
+	var hero := 1 - opponent
+	var trainer := Trainer.new(2, 50, 18)
+	trainer._root = game
+	var key: String = Buckets.describe(game, opponent).key
+	trainer.entries[key] = {"regret": [0.0, 9.0, 0.0, 0.0, 0.0, 0.0, 1.0]}
+	var exact := 0.0
+	var children := ActionTree.actions(game, Buckets.FRACTIONS)
+	for i in children.size():
+		exact += [0.9, 0.1][i] * _enumerate(game, ActionTree.child(game, children[i]), hero)
+	var ev := 0.0
+	var averages := [0.0, 0.0]
+	var regrets := [0.0, 0.0]
+	var draws := 2048
+	for i in draws:
+		ev += trainer._walk(game, hero, [1.0, 1.0], 2) / draws
+		var update: Dictionary = trainer._updates.back()
+		var branch := int(update.slots.has(0))
+		averages[branch] += update.reach / draws
+		regrets[branch] += update.counterfactual / draws
+		trainer._updates.clear()
+	print("Weighted tree exact=", exact, " sampled=", ev, " average_mass=", averages, " opponent_mass=", regrets)
+	_check(absf(ev - exact) < 2.0, "weighted return matches enumeration")
+	for i in 2:
+		_check(absf(averages[i] - 1.0) < 0.12, "inverse sampling probability")
+		_check(absf(regrets[i] - [0.9, 0.1][i]) < 0.03, "counterfactual prefix")
+	var support := Trainer.proposal([1.0, 0.0])
+	_check(support[1] > 0.0, "zero target action still samples averages")
