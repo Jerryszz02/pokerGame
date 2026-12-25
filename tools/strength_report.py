@@ -1,4 +1,5 @@
 """Audit chip ledgers, then resample paired, complete rotation groups."""
+import hashlib
 from collections import Counter, defaultdict
 from math import ceil, sqrt
 import random
@@ -45,6 +46,8 @@ def audit(group, config, job):
         require(len(arm) == n, "partial rotations")
         for pos, game in enumerate(arm):
             ids = [hero] + [job["pool"][i % len(job["pool"])] for i in range(n - 1)]
+            if config["table"]:
+                ids = [job["pool"][0]] + [hero] * (n - 1)
             require(game["rotation"] == pos and game["ids"] == ids, "wrong assignment")
             prev = [job["stack"]] * n
             hands = game["hands"]
@@ -52,14 +55,35 @@ def audit(group, config, job):
             for index, hand in enumerate(hands, 1):
                 require(hand["start"] == prev, "stack discontinuity")
                 audit_hand(hand, job)
+                turns = Counter()
+                for row in hand["actions"]:
+                    seat = row["actor"]
+                    policy = ids[seat]
+                    tag = f"{job['stream']}/{index}/{(seat + pos) % n}/{turns[seat]}"
+                    turns[seat] += 1
+                    for key in ("sample", "action"):
+                        seed = int(hashlib.sha256(f"{key}/{tag}".encode()).hexdigest()[:15], 16)
+                        require(row[key + "_seed"] == str(seed), "random stream mismatch")
+                    info = row["diagnostics"]
+                    require(info["strategy_id"] == policy and info["strategy_version"] == config["versions"][policy]
+                            and info["time_ms"] == config["clocks"].get(policy, config["time_ms"])
+                            and not info["stop_reason"].startswith("invalid"), "wrong policy, version or clock")
+                    if not policy.startswith("legacy_"):
+                        require([info["max_samples"], info["max_depth"]] == config["budgets"].get(
+                            policy, [config["samples"], config["depth"]]), "wrong work budget")
                 prev = hand["end"]
                 terminal = prev[0] == 0 or max(prev) == sum(prev) or config["mode"] == "reset"
                 terminal |= config["mode"] == "night" and index == 10
                 require(terminal == (index == len(hands)), "wrong match length")
             expected = "loss" if prev[0] < max(prev) else "tie" if prev.count(prev[0]) > 1 else "win"
             require(game["outcome"] == expected, "incorrect match result")
+    require(len({game["hands"][0]["deal_hash"] for arm in group["arms"] for game in arm}) == 1,
+            "wrong rotation deck")
     for left, right in zip(*group["arms"]):
-        require(left["styles"][1:] == right["styles"][1:], "unpaired opponent styles")
+        fixed = slice(0, 1) if config["table"] else slice(1, None)
+        require(left["styles"][fixed] == right["styles"][fixed], "unpaired fixed seats")
+        for h1, h2 in zip(left["hands"], right["hands"]):
+            require(h1["deal_hash"] == h2["deal_hash"], "unpaired deck")
         require(left["hands"][0]["hero_cards"] == right["hands"][0]["hero_cards"],
                 "unpaired opening deal")
 
@@ -214,7 +238,8 @@ def analyze(manifest, groups):
         cell = job["cell"]
         disagreement(group, disputed)
         seconds += group["duration_us"] / 1e6
-        cells[cell].append(tuple(score(arm, job["bb"], config["mode"]) for arm in group["arms"]))
+        values = tuple(score(arm, job["bb"], config["mode"]) for arm in group["arms"])
+        cells[cell].append(values[::-1] if config["table"] else values)
         for i, arm in enumerate(group["arms"]):
             for game in arm:
                 review(targets[i], i, job, game)
@@ -225,7 +250,7 @@ def analyze(manifest, groups):
     level = "98.75" if manifest["family"] == 4 else "95"
     verdict = "暂不能区分"
     eligible = (manifest["split"] == "blind" and config["mode"] == "reset"
-                and config["time_ms"] == -1 and n >= 30 and {"HU", "multi"} <= estimates.keys())
+                and not config["timed"] and not config["table"] and n >= 30 and {"HU", "multi"} <= estimates.keys())
     need = None
     if n > 1:
         var = sum(variance(left - right for left, right in values)
@@ -248,6 +273,8 @@ def markdown(manifest, result):
     reset = config["mode"] == "reset"
     level = result["level"]
     a, b = config["arms"]
+    if config["table"]:
+        a, b = "测试玩家对 " + b, "测试玩家对 " + a
     units = "BB/100" if reset else "独赢率 %，差值为百分点"
     def interval(stat, key="95"):
         if key not in stat:
@@ -264,10 +291,10 @@ def markdown(manifest, result):
         "",
         f"{manifest['split']} / {config['mode']}，每格 {result['groups_per_cell']} 组，"
         f"共 {len(manifest['jobs'])} 组。对手 {' / '.join(pools)}，盲注 {first['sb']}/{first['bb']}。"
-        f"受测风格 {config['hero_style']}。每个桌型、深度、对手池、对手风格在各自层内等权。",
+        f"受测风格 {sorted({j['focal_style'] for j in manifest['jobs']})}。每个桌型、深度、对手池、对手风格在各自层内等权。",
         "",
         f"甲 {a}，乙 {b}。版本 {config['versions']}。候选上限 {config['samples']} 样本、"
-        f"{config['depth']} 层，单独配置 {config['budgets']}，时限 {config['time_ms']} ms（-1 为固定工作量），旧版保留原采样预算。",
+        f"{config['depth']} 层，单独配置 {config['budgets']}，时限 {config['time_ms']} ms（-1 为固定工作量），逐策略时限 {config['clocks']}，旧版保留原采样预算。",
         "",
         f"运行 {manifest['revision']}，Godot {manifest['engine']}，{manifest['workers']} 进程。"
         "开发、计时和连续比赛仅供诊断。小样本区间可能过窄。职业水平未校准。",
@@ -298,7 +325,7 @@ def markdown(manifest, result):
                      f"终局相差 {item['spread']:.2f} BB。单手结果不能证明动作优劣。")
     for i, refs in enumerate(result["reviews"]):
         for reason, item in refs.items():
-            lines.append(f"- {'甲乙'[i]} {reason} · `{item['ref']}`，净 {item['net_bb']:+.2f} BB")
+            lines.append(f"- {'乙甲'[i] if config['table'] else '甲乙'[i]} {reason} · `{item['ref']}`，净 {item['net_bb']:+.2f} BB")
     direct = sorted({j["cell"] for j in manifest["jobs"] if j["pool"] == [b]})
     if direct and reset:
         lines += ["", "## 直接对战", "",
@@ -317,7 +344,7 @@ def markdown(manifest, result):
         def rate(k, base="hands"):
             return f"{c[k]}/{c[base]}"
         latency = "/".join(f"{t[p]:.2f}" for p in (50, 95, 99)) if t else "—"
-        lines.append(f"| {'甲乙'[int(key[0])]} {key[2:]} | {c['hands']} | {100*c['profit']/c['hands']:+.2f} | "
+        lines.append(f"| {'乙甲'[int(key[0])] if config['table'] else '甲乙'[int(key[0])]} {key[2:]} | {c['hands']} | {100*c['profit']/c['hands']:+.2f} | "
                      f"{rate('positive')} | {rate('vpip','vpip_opps')} | {rate('reraise','reraise_opps')} | "
                      f"{rate('preflop_shove')} | {rate('shove')} | {rate('call_off')} | "
                      f"{sum(row['busts_by_hand'].values())}/{c['sessions']} | {row['worst_bb']:.1f} | "

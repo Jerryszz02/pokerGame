@@ -26,6 +26,8 @@ class Pressure:
 var policies := {"weak": Weak, "caller": Caller, "pressure": Pressure}
 var config: Dictionary
 var error := ""
+var _fixed_prefix := {}
+var _group := ""
 
 func configure(options: Dictionary) -> void:
 	config = options
@@ -38,11 +40,12 @@ func configure(options: Dictionary) -> void:
 			policies[id] = load(path)
 
 func request(id: String, sample: int, action: int) -> AiStrategy:
+	var ms := int(config.get("clocks", {}).get(id, config.time_ms))
 	if id.begins_with("legacy_"):
-		return AiStrategy.legacy(id.trim_prefix("legacy_"), action, config.time_ms)
+		return AiStrategy.legacy(id.trim_prefix("legacy_"), action, ms)
 	var limits: Array = config.budgets.get(id, [config.samples, config.depth])
 	return AiStrategy.candidate(id, config.versions[id], policies[id], sample, action,
-		limits[0], limits[1], config.time_ms)
+		limits[0], limits[1], ms)
 
 static func count_event(counts: Dictionary, seat: int, metric: String, hit: bool) -> void:
 	if not counts.has(seat):
@@ -92,8 +95,29 @@ static func valid_deck(game: PokerRound) -> bool:
 		keys[CardUtil.card_key(card)] = true
 	return all.size() == 52 and keys.size() == 52
 
-func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, stats: Dictionary, hand: Dictionary) -> void:
+# Verify actual hole/board order against a separate RNG and fresh deck. Never
+# attach this reference or the audit trace to an offline strategy snapshot.
+static func audit_deal(game: PokerRound, hand: Dictionary, reference: RandomNumberGenerator) -> bool:
+	var deck := Deck.new()
+	deck.rng.seed = reference.randi()
+	deck.shuffle()
+	hand.deal_hash = CardUtil.labels(deck.cards).sha256_text()
+	for i in 2:
+		for d in game.players.size():
+			var seat: int = (hand.button + 1 + d) % game.players.size()
+			if hand.start[seat] > 0 and game.players[seat].hole_cards[i] != deck.draw(1)[0]:
+				return false
+	return deck.draw(game.community_cards.size()) == game.community_cards and deck.cards == game.deck.cards
+
+func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, stats: Dictionary, hand: Dictionary, reference: RandomNumberGenerator) -> void:
 	var turns := {}
+	# Within this deal and rotation all non-focal seats share cards, styles,
+	# budgets and RNG streams. A public prefix uniquely determines their input.
+	var reuse: bool = config.get("reuse", false) and config.mode == "reset" and not config.table and not config.timed
+	var prefix := str(rotation)
+	if _group != job.stream:
+		_fixed_prefix.clear()
+		_group = job.stream
 	game.start_next_hand()
 	hand.button = game.button_index
 	hand.blinds = [game.small_blind_player_index, game.big_blind_player_index]
@@ -112,9 +136,19 @@ func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, sta
 			spec.with_public_counts(stats)
 		var legal := game.get_legal_actions(seat)
 		var start := Time.get_ticks_usec()
-		var choice := AiDecision.decide_offline(game, seat, spec)
+		var cache_key := prefix + "/" + str(seat) + "/" + str(ids[seat])
+		var cached := reuse and seat != 0 and _fixed_prefix.has(cache_key)
+		var choice: Dictionary
+		if cached:
+			choice = _fixed_prefix[cache_key].duplicate(true)
+		else:
+			choice = AiDecision.decide_offline(game, seat, spec)
+			if reuse and seat != 0:
+				_fixed_prefix[cache_key] = choice.duplicate(true)
 		var row := {"actor": seat, "legal": legal, "sample_seed": str(sample), "action_seed": str(action),
 			"duration_us": Time.get_ticks_usec() - start}
+		if cached:
+			row.reused = true
 		hand.actions.append(row)
 		if choice.is_empty():
 			error = "Empty decision"
@@ -123,6 +157,13 @@ func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, sta
 		for key in ["sample_rng_state", "action_rng_state"]:
 			info[key] = str(info[key])
 		row.diagnostics = info
+		var meta: Dictionary = choice.get("analysis", {})
+		for key in ["source", "hit", "mode", "shard", "pending_search", "worlds", "cuts"]:
+			if meta.has(key) and typeof(meta[key]) in [TYPE_INT, TYPE_STRING, TYPE_BOOL]:
+				row[key] = meta[key]
+		if choice.decision_label == "master unavailable":
+			error = "Missing or corrupt master table"
+			return
 		if not info.fallback_strategy.is_empty():
 			var analysis: Dictionary = choice.get("analysis", {})
 			row.fallback_reason = str(analysis.get("fallback_reason", analysis.get("reason", info.stop_reason)))
@@ -133,12 +174,14 @@ func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, sta
 			error = "Rejected decision: " + info.stop_reason
 			return
 		row.merge(game.public_action_history.back())
+		if reuse:
+			prefix += "/%d:%s:%d" % [seat, row.action, row.amount]
 	hand.end = game.players.map(func(p): return p.stack)
 	hand.pots = game.side_pots
 	hand.refunds = game.completed_hand_record().refunds
 	hand.board = game.community_cards
 	hand.hero_cards = game.players[0].hole_cards
-	if not valid_deck(game) or hand.end.min() < 0 or hand.end.reduce(add) != hand.start.reduce(add):
+	if not audit_deal(game, hand, reference) or not valid_deck(game) or hand.end.min() < 0 or hand.end.reduce(add) != hand.start.reduce(add):
 		error = "Invalid deck or chip balance"
 		return
 	observe(stats, hand.actions)
@@ -164,7 +207,10 @@ func play(job: Dictionary, hero: String, rotation: int) -> Dictionary:
 	game.small_blind = game.match_config.small_blind
 	game.big_blind = game.match_config.big_blind
 	game.difficulty = game.match_config.difficulty
-	var ids := [hero]
+	var reference := RandomNumberGenerator.new()
+	reference.seed = game.shuffle_rng.seed
+	var table: bool = config.get("table", false)
+	var ids := [job.pool[0] if table else hero]
 	var styles := []
 	var rng := RandomNumberGenerator.new()
 	# A default Hard hero draws a profile. That draw must not shift the opponents.
@@ -173,8 +219,8 @@ func play(job: Dictionary, hero: String, rotation: int) -> Dictionary:
 		if i == 1:
 			rng.seed = str(job.style_seed).to_int()
 		if i > 0:
-			ids.append(job.pool[(i - 1) % job.pool.size()])
-		var style: String = config.hero_style if i == 0 else job.style
+			ids.append(hero if table else job.pool[(i - 1) % job.pool.size()])
+		var style: String = job.get("focal_style", config.hero_style) if i == 0 else job.style
 		if style == "random" or (style == "default" and ids[i] == "legacy_hard"):
 			style = PersonalityProfiles.PROFILES.keys()[rng.randi_range(0, PersonalityProfiles.PROFILES.size() - 1)]
 		var profile := {} if ids[i] == "legacy_simple" or style == "default" else PersonalityProfiles.get_profile(style)
@@ -188,7 +234,7 @@ func play(job: Dictionary, hero: String, rotation: int) -> Dictionary:
 	while not game.match_over:
 		var hand := {"start": game.players.map(func(p): return p.stack), "actions": []}
 		result.hands.append(hand)
-		play_hand(game, job, ids, rotation, stats, hand)
+		play_hand(game, job, ids, rotation, stats, hand, reference)
 		if error.is_empty() and not hand.has("end"):
 			error = "Hand aborted"
 		if not error.is_empty() or config.mode == "reset":
