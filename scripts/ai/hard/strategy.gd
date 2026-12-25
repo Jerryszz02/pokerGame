@@ -1,7 +1,7 @@
 extends RefCounted
 ## Offline candidate. A fresh instance and fresh model are used per decision.
 
-const VERSION := "c1"
+const VERSION := "c2"
 const Model := preload("res://scripts/ai/hard/table_model.gd")
 const Preflop := preload("res://scripts/ai/hard/preflop.gd")
 const Rollout := preload("res://scripts/ai/hard/rollout.gd")
@@ -11,6 +11,7 @@ var dynamic_sizes := true
 var multistep := true
 var enumerate_river := true
 var adapt := true
+var discount_risk := true
 
 var _moves := []
 var _worlds := []
@@ -180,7 +181,8 @@ func _choose(game: PokerRound, seat: int, style: Dictionary) -> Dictionary:
 		if move.action_type in ["raise", "all_in"]:
 			# Guard against both high-variance wins and no calls at all in a tiny batch.
 			var exposure := maxi(0, move.risk - passive.risk)
-			move.score -= (1.12 - 0.52 * style.aggression) * pair.se + 0.65 * exposure / n
+			if discount_risk:
+				move.score -= (1.12 - 0.52 * style.aggression) * pair.se + 0.65 * exposure / n
 			if best.is_empty() or move.score > best.score:
 				best = move
 		rows.append({"action": move.action_type, "amount": move.amount, "risk": move.risk,
