@@ -1,7 +1,7 @@
 extends RefCounted
 ## Offline candidate. A fresh instance and fresh model are used per decision.
 
-const VERSION := "c2"
+const VERSION := "c1-probes"
 const Model := preload("res://scripts/ai/hard/table_model.gd")
 const Preflop := preload("res://scripts/ai/hard/preflop.gd")
 const Rollout := preload("res://scripts/ai/hard/rollout.gd")

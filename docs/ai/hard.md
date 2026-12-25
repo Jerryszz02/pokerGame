@@ -1,4 +1,4 @@
-# Offline Hard candidate c1
+# Offline Hard candidate and development probes
 
 This is a development strategy for the [offline contract](strategy-contract.md).
 The game, coach and old difficulty selections keep their existing behavior.
@@ -23,6 +23,7 @@ Use Godot 4.7.2 with an isolated home from the repository root.
 export HOME="$(mktemp -d)"
 "$GODOT" --headless --path . --import
 "$GODOT" --headless --path . -s tests/hard/checks.gd
+"$GODOT" --headless --path . -s tests/hard/pressure.gd
 "$GODOT" --headless --path . -s tests/hard/experiments.gd
 python3 tools/verify.py --godot "$GODOT"
 ```
@@ -180,3 +181,48 @@ copy left all 120 final stack vectors unchanged. Additionally setting
 adverse subset. Recheck the preflop response to repeated aggression and the
 frequency of giving up large pots on a broader development pool. Keep the
 existing difficulty mapping pending independent validation.
+
+## Repeated raises and response tests
+
+The default preflop policy retains the original c1 participation threshold.
+The trace now separates distinct aggressors, cold callers since the latest
+raise and an all-in increase below the minimum full raise. It reports the
+fraction of effective chips already invested and the share of the remaining
+effective stack required to call.
+
+The pressure probe reconstructs a six-player 100 BB sequence ending in five
+raises. For each public state, two independently seeded draws of 128 fresh
+worlds use the visible ranges. All seats call outstanding bets and check
+through subsequent streets. With JJ, calling the last raise returned +79.13
+and +37.72 BB over folding. With QQ at a four-player 200 BB table after two
+raises and a cold call, calling returned +11.23 and +9.85 BB, and raising to
+33 BB returned +31.68 and +27.55 BB. The model omits future aggression and
+overstates the value of raises that would normally induce folds.
+
+Two experimental preflop changes were screened against c1. Each batch
+covered 60 groups with 240 seat rotations per arm at 2, 4 and 6 seats,
+50 and 100 BB, 10/20 blinds, legacy Simple and a high-pressure script.
+The historical opponent mix here is for diagnosis only. The strategy used
+32 worlds and depth 4. Each cell had only five independent groups.
+
+| Development experiment | Seed 46744 | Seed 59132 |
+| --- | ---: | ---: |
+| Lower the entry threshold after multiple raises | −177.96 | −107.94 |
+| Search expensive responses with a paired standard error guard | +61.74 | −111.39 |
+
+Numbers are equal-cell BB/100 differences from c1. Opening more hands under
+pressure lost heavily in six-player pots. A 251 BB swing on a single pair of
+sixes accounted for much of the first search gain. The next batch lost on
+each of its five changed outcomes. Neither change was retained.
+
+The experiments script also compares disabling the risk discount with
+the dynamic policy, and tests fixed and switching opponents in separate
+sessions. In a 12-position test using 64 new shared worlds per position,
+dynamic sizing, fixed sizing, single-round responses and undiscounted
+dynamic sizing earned 58.93, 58.65, 35.83 and 45.23 chips per world.
+The exact river oracle and a separate 990-world sample agreed on the
+direction of all six calls. With two 36-hand sessions, reads changed
+first-24/last-48 totals from 620/1520 to 680/1420 chips against the fixed
+script and from 620/769 to 680/1005 against the switching script. The
+pressure signal changed sign after four and five hands in the two seats.
+These small probes do not establish a cross-session advantage.

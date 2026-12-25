@@ -15,6 +15,11 @@ class OneRound:
 		super()
 		multistep = false
 
+class NoDiscount:
+	extends Hard
+	func _init() -> void:
+		discount_risk = false
+
 class SampleOnly:
 	extends Hard
 	func _init() -> void:
@@ -32,7 +37,8 @@ func _init() -> void:
 	if not OS.get_cmdline_user_args().has("--trace-only"):
 		compare_moves()
 		compare_river()
-		compare_reads()
+		compare_reads(false)
+		compare_reads(true)
 	if not errors:
 		print("PASS hard experiments")
 	quit(int(errors > 0))
@@ -65,13 +71,13 @@ func trace() -> void:
 	errors += 1
 
 func compare_moves() -> void:
-	var policies := [Hard, Grid, OneRound]
-	var names := ["dynamic", "grid", "single"]
-	var elapsed := [0, 0, 0]
-	var nets := [0, 0, 0]
-	var faced := [0, 0, 0]
-	var losses := [0, 0, 0]
-	var differences := [0, 0, 0]
+	var policies := [Hard, Grid, OneRound, NoDiscount]
+	var names := ["dynamic", "grid", "single", "undiscounted"]
+	var elapsed := [0, 0, 0, 0]
+	var nets := [0, 0, 0, 0]
+	var faced := [0, 0, 0, 0]
+	var losses := [0, 0, 0, 0]
+	var differences := [0, 0, 0, 0]
 	for k in 12:
 		var game := Checks.table([4000, 4000], 2200 + k)
 		game.apply_action("raise", 80)
@@ -84,7 +90,8 @@ func compare_moves() -> void:
 			var choice := choose(game, policies[i], k + 700, 32)
 			elapsed[i] += choice.diagnostics.elapsed_us
 			choices.append(choice)
-			if i > 0 and (choice.action_type != choices[i - 1].action_type or choice.amount != choices[i - 1].amount):
+			var base := 1 if i == 2 else 0
+			if i > 0 and (choice.action_type != choices[base].action_type or choice.amount != choices[base].amount):
 				differences[i] += 1
 		# Fresh common holdout worlds. Re-evaluate the selected moves only,
 		# all with the same multistep response model and no sizing search.
@@ -110,7 +117,7 @@ func compare_moves() -> void:
 					faced[i] += 1
 					losses[i] += mini(0, result.net)
 	for i in policies.size():
-		print(names[i], " 12 spots, changed vs previous=", differences[i], " us/decision=", elapsed[i] / 12.0,
+		print(names[i], " 12 spots, changed vs ", "grid" if i == 2 else "dynamic", "=", differences[i], " us/decision=", elapsed[i] / 12.0,
 			" holdout chips/world=", nets[i] / 768.0, " reraises faced=", faced[i], " gross loss there=", losses[i])
 
 func compare_river() -> void:
@@ -125,7 +132,7 @@ func compare_river() -> void:
 		print("river ", k, " exact=", a.ev, " ", exact.action_type, " us=", exact.diagnostics.elapsed_us,
 			" sample=", b.ev, " +/- ", b.se, " ", sampled.action_type, " us=", sampled.diagnostics.elapsed_us)
 
-func compare_reads() -> void:
+func compare_reads(switch_style: bool) -> void:
 	# A scripted public-history fixture. Only the two price metrics exercised
 	# by this opponent are counted, once at hand end, with fresh counts per table.
 	for policy in [NoReads, Hard]:
@@ -148,7 +155,7 @@ func compare_reads() -> void:
 					if game.current_player_index == rotation:
 						apply(game, choose(game, policy, 8000 + k * 100 + turn, 12, {villain: stats}))
 					else:
-						var limit := 1 if k < 12 else 40
+						var limit := 1 if k < 12 or not switch_style else 40
 						var fold_now := game.current_bet > limit * game.big_blind
 						var move := "check" if not game.get_to_call(villain) else ("fold" if fold_now else "call")
 						apply(game, {"action_type": move, "amount": 0})
@@ -167,4 +174,4 @@ func compare_reads() -> void:
 				if k >= 12 and first_negative == -1 and Hard.Model.tendencies(stats).pressure < 0:
 					first_negative = k - 11
 			recovered.append(first_negative)
-		print("reads=", policy == Hard, " chips first 24/next 48 hands=", net, " pressure turned negative after=", recovered)
+		print("switch=", switch_style, " reads=", policy == Hard, " chips first 24/next 48 hands=", net, " pressure turned negative after=", recovered)
