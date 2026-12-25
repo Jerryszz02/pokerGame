@@ -20,6 +20,11 @@ class NoDiscount:
 	func _init() -> void:
 		discount_risk = false
 
+class NoPassiveLines:
+	extends Hard
+	func _init() -> void:
+		passive_lines = false
+
 class SampleOnly:
 	extends Hard
 	func _init() -> void:
@@ -33,8 +38,9 @@ class NoReads:
 var errors := 0
 
 func _init() -> void:
-	trace()
+	trace(Hard)
 	if not OS.get_cmdline_user_args().has("--trace-only"):
+		trace(NoPassiveLines)
 		compare_moves()
 		compare_river()
 		compare_reads(false)
@@ -54,30 +60,33 @@ func apply(game: PokerRound, move: Dictionary) -> void:
 	if not game.apply_action(move.action_type, move.amount):
 		errors += 1
 
-func trace() -> void:
+func trace(policy: GDScript) -> void:
 	var k := 87
 	var game := Checks.table([2000, 2000], k)
 	var rows := []
 	while game.stage != "hand_over" and rows.size() < 100:
 		var seed_value := k * 100 + rows.size()
-		var move := choose(game, Hard, seed_value, 32)
+		var move := choose(game, policy, seed_value, 32)
 		rows.append({"street": game.stage, "seat": game.current_player_index, "sample_seed": seed_value,
 			"action_seed": seed_value + 71000, "action": move.action_type, "amount": move.amount,
 			"analysis": move.analysis, "depth": move.diagnostics.depth, "samples": move.diagnostics.samples})
 		apply(game, move)
-	if not game.players[0].hand_result.is_empty() and rows.back().street == "river":
-		print("TRACE ", JSON.stringify({"deal": k, "decisions": rows, "net": game.players[0].stack - 2000}))
+	var full_hand: bool = not game.players[0].hand_result.is_empty() and rows.back().street == "river"
+	if policy == NoPassiveLines and not full_hand:
+		errors += 1
+	if game.stage == "hand_over" and game.players[0].stack + game.players[1].stack == 4000:
+		print("TRACE " if policy == Hard else "BASELINE ", JSON.stringify({"deal": k, "decisions": rows, "net": game.players[0].stack - 2000}))
 		return
 	errors += 1
 
 func compare_moves() -> void:
-	var policies := [Hard, Grid, OneRound, NoDiscount]
-	var names := ["dynamic", "grid", "single", "undiscounted"]
-	var elapsed := [0, 0, 0, 0]
-	var nets := [0, 0, 0, 0]
-	var faced := [0, 0, 0, 0]
-	var losses := [0, 0, 0, 0]
-	var differences := [0, 0, 0, 0]
+	var policies := [Hard, Grid, OneRound, NoDiscount, NoPassiveLines]
+	var names := ["dynamic", "grid", "single", "undiscounted", "ordinary-only"]
+	var elapsed := [0, 0, 0, 0, 0]
+	var nets := [0, 0, 0, 0, 0]
+	var faced := [0, 0, 0, 0, 0]
+	var losses := [0, 0, 0, 0, 0]
+	var differences := [0, 0, 0, 0, 0]
 	for k in 12:
 		var game := Checks.table([4000, 4000], 2200 + k)
 		game.apply_action("raise", 80)

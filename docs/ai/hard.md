@@ -31,8 +31,10 @@ python3 tools/verify.py --godot "$GODOT"
 Look for `PASS hard:` and `PASS hard experiments` with no script errors.
 Append `-- --trace-only` to the experiments command for a single JSON trace.
 Deal 87, Balanced vs Balanced, 2,000 chips each, 10/20 blinds and 32 worlds
-at depth 4 produce a raise to 46, call, two flop checks, turn check, bet 44,
-call and two river checks. Seat zero wins 90 chips net. Each decision records
+at depth 4 produce a raise to 46, call, flop check, shove and fold in c4.
+Seat zero wins 46 chips net. With passive lines disabled, that same deal
+instead reaches showdown after two flop checks, turn check, bet 44, call and
+two river checks. Seat zero wins 90 chips net. Each decision records
 its own seeds and accepted work. Postflop rows report chip EV, standard error,
 paired delta and error versus the best passive action, risk, adjusted score,
 refinement and reraise counts. Timings are host-dependent.
@@ -217,7 +219,8 @@ each of its five changed outcomes. Neither change was retained.
 
 The experiments script also compares disabling the risk discount with
 the dynamic policy, and tests fixed and switching opponents in separate
-sessions. In a 12-position test using 64 new shared worlds per position,
+sessions. The following measurements use the c1 response model.
+In a 12-position test using 64 new shared worlds per position,
 dynamic sizing, fixed sizing, single-round responses and undiscounted
 dynamic sizing earned 58.93, 58.65, 35.83 and 45.23 chips per world.
 The exact river oracle and a separate 990-world sample agreed on the
@@ -226,3 +229,42 @@ first-24/last-48 totals from 620/1520 to 680/1420 chips against the fixed
 script and from 620/769 to 680/1005 against the switching script. The
 pressure signal changed sign after four and five hands in the two seats.
 These small probes do not establish a cross-session advantage.
+
+## Persistent passive replies in c4
+
+Standard responses model the next action from the price, board and simulated
+holding. A player who repeatedly calls may continue even when that model
+would expect a fold. For each sampled world, c4 mixes in a second possibility
+for each opponent. That seat checks or calls throughout the strategic reply
+horizon. The chance comes from earlier completed-hand counts and the seat's
+public checks and calls this hand. Any observed raise rules out this purely
+passive line for that seat this hand. The factors are heuristic. No opponent
+policy name, true hidden card or unexposed board enters the decision.
+
+All root moves share the same model choice. The seat's initial uniform draw
+selects the model. Within the ordinary branch its remaining interval is
+rescaled to a uniform draw for the first reply. Later replies use their
+usual separate draws. The same preflop, amount grid, effective caps, reply
+limit and risk discount apply. The experiments script disables the mixture
+in isolation for the ordinary-only comparison.
+
+In a development screen against c1, the opponent pools were fixed callers
+and legacy Simple. The remaining conditions were the same as the preceding
+60-group preflop experiments. Each arm played 240 hands per batch.
+
+| Seed | Caller | Legacy Simple | Equal-cell change (descriptive 95% interval), BB/100 |
+| --- | ---: | ---: | ---: |
+| 385763 | +601.07 | +6.94 | +304.01 (+13.32 to +651.12) |
+| 692105 | +599.03 | +54.58 | +326.81 (+12.62 to +656.58) |
+
+The fixed caller accounts for most of the gain. These two small development
+batches cannot establish an improvement against ordinary aggressive players,
+an adjacent tier advantage or the effect of upgrading an entire table.
+
+On the same 12 selected positions, disabling the passive line did not change
+any of the selected root actions. The 36-hand session probes did change.
+The fixed opponent produced first-24/last-48 chip totals of 660/1320 with
+reads disabled and 680/1400 with reads enabled. For the switching opponent
+the corresponding totals were 660/1195 and 680/1097. The pressure signal
+turned negative after five and nine hands with reads enabled. This remains
+mixed evidence on cross-hand adaptation.
