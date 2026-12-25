@@ -1,4 +1,4 @@
-# Offline Hell candidate d1 and solver-v1
+# Offline Hell candidate d2 and solver-v1
 
 Use Godot 4.7.2, one local CPU worker and the [offline contract](strategy-contract.md).
 The player-facing policies, coach, saves and difficulty selection are unchanged.
@@ -128,19 +128,31 @@ and evaluation use the same fixture. This is a cost experiment only.
 
 ## Where the candidate spends its budget
 
-- **Table.** `scripts/ai/hell/preflop.json`, version d1, 5,046 bytes,
-  SHA-256 `6c8036376985273561033569ca14a320d7edb2d105aea945f90a24d1f28a329a`.
-  Seed 180591, 32 paired worlds per cell, 9,216 total. Nine starting-hand
-  tiers, heads-up button / big blind and four-handed big blind / button
-  proxies for earlier / later seats, 50 or 100 BB, current wager 1, 2, 4
-  or 8 BB. The 8 BB scenario faces a three-bet after opening to 2.5 BB.
-  Mix the tier prior and a softmax of simulated chip EV equally, with a
-  1.5 BB temperature. Store fold, passive and raise in basis points.
-  Interpolate nearby prices and stacks, clamp outside the grid and remap
-  to the true legal menu using the real pot and a 0.75 pot raise.
-  This is a heuristic opening model. Multiway all-ins skip the table.
+- **Preflop.** The d2 table has 15,698 bytes. Its SHA-256 is
+  `33e078de73af24fb7c0f5555e0618a41382299bf42e2e3e552e134c6c49971ad`.
+  Seed 180591 gives 256 independent boards per starting class across all
+  169 classes. On each board, deal five random pairs without replacement.
+  For each possible opponent count, rotate the first opponent through the
+  five cyclic orders and compare through `HandEvaluator.evaluate()`. Each
+  board is still one sample. The first opponent gets uniform, opening or
+  repeat-raiser weights of 1, 0.1 + s² or 0.01 + s⁵ using the starting
+  table's ordering s. Store the weighted share, including splits, in basis
+  points. The tilt is a heuristic. Estimates have sampling noise.
+- **Wager pricing.** Use the live button-relative position, including all
+  six positions at a full table, actual price and remaining stack. Cap each
+  contribution at the hero's reachable total, including dead money. Keep
+  speculative extra calls separate from that capped pot. Pending players
+  count as 0.25 expected calls, or 0.45 if they previously acted. Blend
+  depth premiums at 10, 50, 100 and 200 BB. With no further betting,
+  compare equity with pot odds directly. Interpolate between adjacent
+  opponent counts. A legal open or reraise uses 65% or 55% of the pot
+  after a call. Multiway all-ins use the production side-pot simulation.
+  A regression checks the cold decision with Q9o facing 64.5 BB after
+  four raises. The old lookup treated all wagers above 8 BB alike.
 - **Range CFR+.** Each batch draws two first-seat and three second-seat
-  reference hands from a deck excluding only the board. Public aggression
+  reference hands from a deck excluding only the board. At river pots of
+  at least 6 BB, pool up to nine opposing hands per solve, subject to the
+  same total work budget. Public aggression
   tilts combination weights. One or two shared sampled runouts branch
   through the production engine. Solve the entire sampled cross product
   for 24 iterations. Freeze the opponent's average, then run 12 one-sided
@@ -153,18 +165,22 @@ and evaluation use the same fixture. This is a cost experiment only.
   The actual hand cannot steer opponent training. The small disjoint samples approximate
   a much larger range and can miss rare hands. River allows a half-pot
   bet, reraise and jam, up to four plies. Earlier streets use half-pot
-  sizing, one raise per street and up to three plies. Cutoffs average
+  sizing, one raise per street and up to three plies. Turns with at least
+  12 BB in the pot use up to four plies. Cutoffs average
   check/call, selective and pressure continuations to real settlement.
 - **Paired rollout.** Multiway play samples each live opponent with a
   bounded rejection sampler tilted by observed aggression. Compare
   legal passive and half/full-pot actions in the same world, rotating
-  through three fixed policies, with at most one pressure bet. Search
-  depth is at most six. Thereafter check/call to settlement. Choose by
-  softmax of mean chips with temperature max(1 chip, 8% of pot). The
+  through three fixed policies. Before the depth cutoff the pressure
+  continuation allows two raises. Afterward it can only call, check or
+  fold using the same price model. Subtract 0.75 times the standard error
+  of each aggressive action's paired gain over a passive move, then use a
+  softmax with temperature max(1 chip, 8% of pot). This is a heuristic for
+  noisy choices. The
   side-pot fixture checks net +110, +20, −10, −120 with a folded blind.
   No multiplayer equilibrium bound follows from the two-player tests.
 - **Limits.** Up to 64 complete worlds per decision. A solve batch needs
-  room for 9 or 18 worlds including probes. Stop when fewer than 9 remain.
+  room for 9 to 27 worlds including probes. Stop when fewer than 9 remain.
   Each solve reserves at most 1,024 tree nodes and uses an 8 MiB sizing
   estimate adjusted for visible-key length. This is a node-based allocation
   guard. Actual process memory can vary. The P0 deadline is cooperative. Overruns
@@ -175,7 +191,27 @@ and evaluation use the same fixture. This is a cost experiment only.
   policy is available in this branch. No lower tier is silently loaded.
   Candidate style tuning is disabled. RNG streams stay per decision.
 
-## Development comparisons
+## d2 development comparisons
+
+The preflop-only control overlays the d2 preflop script and its JSON table
+on `f5f1dc8`. The full version also changes heads-up sampling, turn depth and
+multiway replies. The no-solve control runs the full version with
+`use_solver()` returning false. Reuse the same frozen runner and independent
+local project copies. Run seeds 45251 and 45252 separately.
+
+```sh
+python3 tools/strength.py --hero hell --budget hell=27,4 --control caller \
+  --bb 20 --seats 2,4,6 --stacks 50,200 --pool pressure --pool caller \
+  --pool legacy_simple --groups 5 --seed 45251 --out "$HOME/dev-45251"
+```
+
+Compute the cross-version difference from the first arm with identical
+deals and verify that the independent caller control replays exactly.
+These stress and smoke runs do not measure the required default table
+or the full individual matrix. Keep d1 available as the baseline until
+both development batches and the subsequent screening support replacement.
+
+## Historical d1 development comparisons
 
 Development only, no blind selection. Use a temporary archive of this branch
 plus the benchmark files from `ffeeccf` and only `scripts/ai/hard/` from

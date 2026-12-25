@@ -10,7 +10,7 @@ const MEMORY_BYTES := 8 * 1024 * 1024
 
 # Sample BOTH reference ranges and the public runouts without conditioning on
 # hero. Freeze that strategy before introducing the actual hand as a probe.
-static func draw_public(game: PokerRound, seats: Array, rng: RandomNumberGenerator, boards: int) -> Dictionary:
+static func draw_public(game: PokerRound, seats: Array, rng: RandomNumberGenerator, boards: int, width: int = 3) -> Dictionary:
 	var deck := CardUtil.without_known(CardUtil.full_deck(), game.community_cards)
 	var ranges := [[], []]
 	for side in 2:
@@ -18,7 +18,7 @@ static func draw_public(game: PokerRound, seats: Array, rng: RandomNumberGenerat
 		for event in game.public_action_history:
 			if event.get("actor") == seats[side] and event.get("increased_current_bet", false):
 				pressure += 1
-		for i in 2 + side:
+		for i in (2 if side == 0 else width):
 			var pair := [Rollout.draw(deck, rng), Rollout.draw(deck, rng)]
 			var weight := 1.0
 			if pressure > 0:
@@ -51,8 +51,9 @@ static func solve(game: PokerRound, seats: Array, budget: AiStrategyBudget, publ
 	# long histories by their serialized visible-key size as well as node count.
 	var key := ActionTree.info_key(game, seats[0])
 	var capacity := mini(MAX_NODES, floori(float(MEMORY_BYTES) / (8192 + key.length() * 4)))
+	var deep_turn := game.stage == "turn" and game.total_pot() >= 12 * game.big_blind
 	var options := {"sizes": [0.5], "raises": 2 if river else 1, "shove": river,
-		"depth": mini(budget.max_depth, 4 if river else 3), "max_nodes": capacity,
+		"depth": mini(budget.max_depth, 4 if river or deep_turn else 3), "max_nodes": capacity,
 		"estimate": Rollout.estimate.bind(budget.should_stop)}
 	var builder := Subgame.new()
 	var tree := builder.build(game, seats, public.ranges, public.boards, options, budget.should_stop)

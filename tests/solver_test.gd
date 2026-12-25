@@ -135,13 +135,14 @@ func test_river() -> void:
 	var builder := Subgame.new()
 	var tree := builder.build(game, [a, b], ranges, [[]])
 	check(tree.weights == [2.0, 1.0, 1.0], "blockers and relative chance")
-	var solver := Solver.new(tree, "plus")
-	for i in 500:
-		solver.step()
-	verify(tree, solver)
-	var gap := solver.gap(solver.policy()) / game.total_pot()
-	print("river single size gap/pot=", gap)
-	check(gap < 0.01, "river gap")
+	for variant in ["cfr", "plus", "dcfr"]:
+		var solver := Solver.new(tree, variant)
+		for i in 500:
+			solver.step()
+		verify(tree, solver)
+		var gap := solver.gap(solver.policy()) / game.total_pot()
+		print("river ", variant, " n=500 single size gap/pot=", gap)
+		check(gap < (0.01 if variant == "plus" else 0.05), "river gap " + variant)
 	compare_sizes(game, [a, b], ranges)
 	check(builder.build(game, [a, b], ranges, [[]], {"max_nodes": 4}).is_empty() and builder.stopped == "node_limit", "atomic limit")
 

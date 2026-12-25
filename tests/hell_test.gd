@@ -5,6 +5,7 @@ const Solver = preload("res://scripts/ai/solver/cfr.gd")
 const Subgame = preload("res://scripts/ai/solver/subgame.gd")
 const Fixture = preload("res://tests/fixtures/legacy_ai.gd")
 const Preflop = preload("res://scripts/ai/hell/preflop.gd")
+const Rollout = preload("res://scripts/ai/hell/rollout.gd")
 const HeadsUp = preload("res://scripts/ai/hell/heads_up.gd")
 var failures := 0
 
@@ -17,6 +18,8 @@ func _initialize() -> void:
 	test_future()
 	test_side_pot()
 	test_table()
+	test_prices()
+	test_continuations()
 	for seats in [2, 4]:
 		for street in ["preflop", "flop", "turn", "river"]:
 			test_decision(seats, street)
@@ -92,7 +95,7 @@ func test_limits() -> void:
 	print("60ms cap ", timed.diagnostics)
 	check(timed.diagnostics.stop_reason in ["complete", "sample_budget", "time_budget"], "time stop")
 	if timed.analysis.get("mode") == "range_cfr_plus":
-		var replay := decide(game, timed.analysis.batches * 9, 4)
+		var replay := decide(game, timed.analysis.planned, 4)
 		check(replay.analysis == timed.analysis and replay.action_type == timed.action_type, "last full batch")
 
 func test_table() -> void:
@@ -100,7 +103,7 @@ func test_table() -> void:
 	check(game.apply_action("raise", 67), "off-grid opening")
 	var seat := game.current_player_index
 	var row := Preflop.lookup(game, seat)
-	check(row.rows.size() == 2 and game.current_bet == 67 and game.total_pot() == 87, "off-grid interpolation")
+	check(row.rows == {50: 1.0} and row.price.cost == 47 and row.price.pot == 134 and game.current_bet == 67 and game.total_pot() == 87, "off-grid interpolation")
 	check(Preflop.lookup(game, seat, "user://absent.json").is_empty(), "missing table")
 	var file := FileAccess.open("user://broken.json", FileAccess.WRITE)
 	file.store_string("{}")
@@ -109,6 +112,58 @@ func test_table() -> void:
 	check(game.apply_action("all_in"), "preflop jam")
 	var result := decide(game)
 	check(result.action_type in ["fold", "call"] and result.analysis.actions.size() == 2, "all-in legal mapping")
+
+func test_prices() -> void:
+	for depth in [10, 50, 100, 200]:
+		var game := PokerRound.new()
+		game.initial_stack = depth * 20
+		game.small_blind = 10
+		game.big_blind = 20
+		game.shuffle_rng.seed = 2512
+		for i in 6:
+			game.players.append(game._make_player(i, "seat", false, "hell", {}))
+		game.start_next_hand()
+		var spot := Preflop.lookup(game, game.current_player_index)
+		check(spot.rows == {depth: 1.0} and spot.opponents == 5, "effective depth and six seats")
+		if depth != 200:
+			continue
+		# Historical Q9o cold 5-bet. Rescale the price from 5/10 to 10/20.
+		for target in [50, 0, 180, 490, 1290]:
+			check(game.apply_action("call" if target == 0 else "raise", target), "repeated raise")
+		var actor := game.current_player_index
+		game.players[actor].hole_cards = [CardUtil.make_card(12, "C"), CardUtil.make_card(9, "D")]
+		var weak := Preflop.lookup(game, actor)
+		check(weak.raises == 4 and weak.price.cost == 1270, "real cold price")
+		game.players[actor].hole_cards = [CardUtil.make_card(14, "H"), CardUtil.make_card(14, "D")]
+		var value := Preflop.lookup(game, actor)
+		check(value.probs.back() > weak.probs.back() and weak.probs[0] > 0.9, "cold raise strength")
+	var short := Fixture.position(2, "preflop")
+	check(short.apply_action("all_in"), "covering jam")
+	var bb := short.current_player_index
+	short.players[bb].stack = 80
+	var price := Preflop._price(short, bb)
+	check(price.cost == 80 and price.pot == 200, "exclude unmatched chips")
+
+func test_continuations() -> void:
+	var game := Fixture.position(2, "flop")
+	var actor := game.current_player_index
+	var holes := {actor: [CardUtil.make_card(14, "S"), CardUtil.make_card(14, "H")],
+		1 - actor: [CardUtil.make_card(13, "S"), CardUtil.make_card(13, "H")]}
+	game.community_cards = [CardUtil.make_card(14, "C"), CardUtil.make_card(13, "C"), CardUtil.make_card(7, "D")]
+	var runout := [CardUtil.make_card(2, "C"), CardUtil.make_card(9, "D")]
+	var values := []
+	for active in [false, true]:
+		var world := ActionTree.world(game, holes, runout)
+		var result := Rollout.finish(game, world, actor, 2, 3, Callable(), active)
+		var raises := 0
+		for event in world.public_action_history.slice(game.public_action_history.size()):
+			raises += int(event.increased_current_bet)
+		check(raises == (2 if active else 1), "one extra reraise before cutoff")
+		check(result.cutoff and result.depth == 3 and world.stage == "hand_over", "fixed continuation")
+		var net := ActionTree.payoffs(game, world)
+		check(net[0] + net[1] == 0, "tail conservation")
+		values.append(result.value)
+	check(values[1] > values[0], "top set gains on a called extra raise")
 
 func test_future() -> void:
 	var game := Fixture.position(2, "turn")
