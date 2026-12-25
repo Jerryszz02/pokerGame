@@ -11,7 +11,12 @@ func _initialize() -> void:
 	var batch: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
 	var table := Table.new()
 	table.configure(batch.config)
+	var began := Time.get_ticks_msec()
 	for job in batch.jobs:
+		if Time.get_ticks_msec() - began >= batch.get("limit_ms", 28800000):
+			printerr("Time limit reached before ", job.id)
+			quit(3)
+			return
 		var start := Time.get_ticks_usec()
 		var result := {"job": job, "arms": []}
 		for hero in batch.config.arms:

@@ -40,8 +40,9 @@ func configure(options: Dictionary) -> void:
 func request(id: String, sample: int, action: int) -> AiStrategy:
 	if id.begins_with("legacy_"):
 		return AiStrategy.legacy(id.trim_prefix("legacy_"), action, config.time_ms)
+	var limits: Array = config.budgets.get(id, [config.samples, config.depth])
 	return AiStrategy.candidate(id, config.versions[id], policies[id], sample, action,
-		config.samples, config.depth, config.time_ms)
+		limits[0], limits[1], config.time_ms)
 
 static func count_event(counts: Dictionary, seat: int, metric: String, hit: bool) -> void:
 	if not counts.has(seat):
@@ -122,6 +123,9 @@ func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, sta
 		for key in ["sample_rng_state", "action_rng_state"]:
 			info[key] = str(info[key])
 		row.diagnostics = info
+		if not info.fallback_strategy.is_empty():
+			var analysis: Dictionary = choice.get("analysis", {})
+			row.fallback_reason = str(analysis.get("fallback_reason", analysis.get("reason", info.stop_reason)))
 		row.label = choice.decision_label
 		row.amount = choice.amount
 		row.action = choice.action_type
@@ -163,14 +167,17 @@ func play(job: Dictionary, hero: String, rotation: int) -> Dictionary:
 	var ids := [hero]
 	var styles := []
 	var rng := RandomNumberGenerator.new()
-	rng.seed = str(job.style_seed).to_int()
+	# A default Hard hero draws a profile. That draw must not shift the opponents.
+	rng.seed = ("hero/" + str(job.style_seed)).sha256_text().left(15).hex_to_int()
 	for i in seats:
+		if i == 1:
+			rng.seed = str(job.style_seed).to_int()
 		if i > 0:
 			ids.append(job.pool[(i - 1) % job.pool.size()])
 		var style: String = config.hero_style if i == 0 else job.style
-		if style == "random":
+		if style == "random" or (style == "default" and ids[i] == "legacy_hard"):
 			style = PersonalityProfiles.PROFILES.keys()[rng.randi_range(0, PersonalityProfiles.PROFILES.size() - 1)]
-		var profile := {} if ids[i] == "legacy_simple" else PersonalityProfiles.get_profile(style)
+		var profile := {} if ids[i] == "legacy_simple" or style == "default" else PersonalityProfiles.get_profile(style)
 		styles.append(profile.get("name", "default"))
 		var level: String = ids[i].trim_prefix("legacy_")
 		if level not in PersonalityProfiles.DIFFICULTIES:
@@ -182,6 +189,8 @@ func play(job: Dictionary, hero: String, rotation: int) -> Dictionary:
 		var hand := {"start": game.players.map(func(p): return p.stack), "actions": []}
 		result.hands.append(hand)
 		play_hand(game, job, ids, rotation, stats, hand)
+		if error.is_empty() and not hand.has("end"):
+			error = "Hand aborted"
 		if not error.is_empty() or config.mode == "reset":
 			break
 		if game.hands_completed >= 10000 and not game.match_over:

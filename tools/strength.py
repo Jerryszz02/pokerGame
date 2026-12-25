@@ -6,13 +6,17 @@ import hashlib
 import itertools
 import json
 import os
+import platform
+import time
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
+from strength_report import analyze, audit, markdown, require
+
 ROOT = Path(__file__).resolve().parents[1]
-STYLES = ("Balanced", "LooseAggressive", "TightAggressive", "CallingStation", "Rock", "random")
+STYLES = ("Balanced", "LooseAggressive", "TightAggressive", "CallingStation", "Rock", "random", "default")
 LEGACY = ("legacy_simple", "legacy_medium", "legacy_hard", "legacy_hell")
 CANDIDATES = ("medium", "hard", "hell", "master")
 POLICIES = LEGACY + CANDIDATES + ("weak", "caller", "pressure")
@@ -35,16 +39,27 @@ def options():
     p.add_argument("--hero", choices=POLICIES, default="legacy_medium")
     p.add_argument("--control", choices=POLICIES, default="legacy_simple")
     p.add_argument("--pool", action="append", help="repeat per opponent pool; comma-separated rotating roster")
-    p.add_argument("--seats", default="2", help="comma-separated table sizes")
+    p.add_argument("--seats", help="comma-separated table sizes")
     p.add_argument("--bb", type=int, help="big blind in chips, small blind defaults to half")
     p.add_argument("--sb", type=int)
-    p.add_argument("--stacks", default="100", help="comma-separated initial depths in BB")
-    p.add_argument("--styles", default="Balanced", help="comma-separated opponent styles")
+    p.add_argument("--stacks", help="comma-separated initial depths in BB")
+    p.add_argument("--styles", help="comma-separated opponent styles")
     p.add_argument("--hero-style", choices=STYLES, default="Balanced")
     p.add_argument("--groups", type=int, default=5, help="independent deals per cell before rotation")
-    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--seed", type=int)
+    p.add_argument("--split", choices=("dev", "blind"), default="dev")
+    p.add_argument("--batch", help="fresh cohort label, required for a blind lock")
+    p.add_argument("--family", type=int, choices=(1, 4), default=1)
+    p.add_argument("--precision", type=float, default=10, help="planning target for CI half-width")
+    p.add_argument("--hours", type=float, default=8, help="wall budget checked at group boundaries")
+    p.add_argument("--estimate-from", type=Path, help="compatible dev pilot directory")
+    p.add_argument("--lock-only", action="store_true", help="write manifest without playing")
+    p.add_argument("--resume", action="store_true", help="run the immutable manifest in --out")
+    p.add_argument("--replay", help="rerun one group in a temporary directory and compare")
     p.add_argument("--workers", type=int, choices=(1, 2), default=1)
     p.add_argument("--samples", type=int, default=64)
+    p.add_argument("--budget", action="append", default=[], metavar="ID=SAMPLES,DEPTH",
+                   help="override per candidate, e.g. medium=200,1")
     p.add_argument("--depth", type=int, default=4)
     p.add_argument("--time-ms", type=int, default=-1)
     p.add_argument("--no-counts", action="store_true")
@@ -53,15 +68,18 @@ def options():
 
 
 def plan(a):
-    seats = list(map(int, a.seats.split(",")))
-    stacks = list(map(int, a.stacks.split(",")))
+    seats = list(map(int, (a.seats or "2").split(",")))
+    stacks = list(map(int, (a.stacks or "100").split(",")))
     pools = [x.split(",") for x in (a.pool or ["legacy_simple"])]
-    styles = a.styles.split(",")
+    styles = (a.styles or "Balanced").split(",")
     bb = a.bb if a.bb is not None else 10
     sb = a.sb if a.sb is not None else bb // 2
     if a.mode == "night":
+        require(not any(x is not None for x in (a.seats, a.stacks, a.pool, a.styles, a.sb, a.bb)),
+                "Night rules fix seats, blinds, stacks and opponents")
         seats, stacks, pools, styles, sb, bb = [4], [50], [["legacy_hard"]], ["random"], 10, 20
-    if not (0 < sb < bb and min(stacks) >= 2 and all(2 <= n <= 6 for n in seats)
+    if not (0 < a.hours <= 8 and 0 < a.precision < 1e9 and 0 < sb < bb
+            and max(stacks) * bb < 2**40 and min(stacks) >= 2 and all(2 <= n <= 6 for n in seats)
             and all(s in STYLES for s in styles) and a.groups >= 1 and a.time_ms >= -1
             and a.depth >= 0 and a.samples >= 0):
         raise ValueError("Invalid table, group count, style or budget")
@@ -75,12 +93,22 @@ def plan(a):
             if not path.is_file():
                 raise ValueError(f"Missing candidate {path.relative_to(ROOT)}")
             versions[name] = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-    config = dict(arms=[a.hero, a.control], versions=versions, samples=a.samples, depth=a.depth,
+    budgets = {}
+    for override in a.budget:
+        name, values = override.split("=")
+        samples, depth = map(int, values.split(","))
+        require(name in versions and name in CANDIDATES and name not in budgets
+                and min(samples, depth) >= 0, "Invalid candidate budget")
+        budgets[name] = [samples, depth]
+    config = dict(budgets=budgets, arms=[a.hero, a.control], versions=versions, samples=a.samples, depth=a.depth,
                   time_ms=a.time_ms, counts=not a.no_counts, mode=a.mode, hero_style=a.hero_style)
+    if a.split == "blind":
+        require(a.lock_only and a.batch and a.seed is not None, "Blind runs require --lock-only --batch NAME --seed N")
+    prefix = a.split + ("/" + a.batch if a.batch else "")
     jobs = []
     for n, depth, pool, style, i in itertools.product(seats, stacks, pools, styles, range(a.groups)):
         cell = f"{n}p-{depth}bb-{','.join(pool)}-{style}"
-        stream = f"dev/{a.seed}/{cell}/{i}"
+        stream = f"{prefix}/{a.seed if a.seed is not None else 1}/{cell}/{i}"
         def seed(key):
             return str(int(hashlib.sha256(f"{key}/{stream}".encode()).hexdigest()[:15], 16))
         jobs.append(dict(id=f"g{len(jobs):07}", cell=cell, seats=n, sb=sb, bb=bb, stack=bb * depth,
@@ -90,49 +118,209 @@ def plan(a):
     return config, jobs
 
 
-def run_worker(a, config, jobs, index):
+def run_worker(a, config, jobs, index, limit_ms):
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
         batch = home / "batch.json"
-        dump(batch, dict(config=config, jobs=jobs))
+        dump(batch, dict(config=config, jobs=jobs, limit_ms=limit_ms))
         cmd = [a.godot, "--headless", "--path", str(ROOT), "-s", "tests/strength/worker.gd",
                "--", str(batch), str(a.out.resolve())]
         result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                 env=dict(os.environ, HOME=tmp, XDG_DATA_HOME=tmp, XDG_CONFIG_HOME=tmp))
         (a.out / f"worker-{index}.log").write_text(result.stdout, encoding="utf8")
         if result.returncode or "ERROR:" in result.stdout or "PASS strength worker" not in result.stdout:
-            raise ValueError(result.stdout[-2000:])
+            raise ValueError(("ERROR: " if "ERROR:" in result.stdout else "") + result.stdout[-2000:])
+
+
+def fingerprint():
+    digest = hashlib.sha256()
+    for folder in ("scripts", "tests/strength"):
+        for path in sorted((ROOT / folder).rglob("*")):
+            if path.is_file() and path.suffix != ".uid":
+                digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0")
+                digest.update(hashlib.sha256(path.read_bytes()).digest())
+    for path in ("tools/strength.py", "tools/strength_report.py", "project.godot"):
+        digest.update((ROOT / path).read_bytes())
+    return digest.hexdigest()
+
+
+def build_manifest(a, config, jobs):
+    git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    return dict(config=config, jobs=jobs, workers=a.workers, split=a.split, batch=a.batch,
+                family=a.family, precision=a.precision, bootstrap_seed=711123, hours=a.hours,
+                weights="equal cells", revision=git.stdout.strip() or "archive",
+                rules="c8ab037", source=fingerprint(), engine=engine_version(a),
+                machine=[platform.system(), platform.release(), platform.machine(), os.cpu_count()],
+                streams="SHA256 first 60 bits: deal/style by stream, sample/action by stream/hand/position/turn")
+
+
+def engine_version(a):
+    return subprocess.check_output([a.godot, "--version"], text=True).strip()
+
+
+def forecast(a, manifest):
+    jobs = manifest["jobs"]
+    print(f"{len(jobs)} groups, {sum(j['seats'] for j in jobs)} rotations per arm, "
+          f"{manifest['hours']:g} h cap", flush=True)
+    if a.estimate_from:
+        pilot = read(a.estimate_from / "manifest.json")
+        require(pilot["config"] == manifest["config"] and pilot["split"] == "dev"
+                and pilot["source"] == manifest["source"] and pilot["engine"] == manifest["engine"]
+                and pilot["jobs"][0]["bb"] == jobs[0]["bb"] and pilot["jobs"][0]["sb"] == jobs[0]["sb"]
+                and {j["cell"] for j in jobs} == {j["cell"] for j in pilot["jobs"]},
+                "Pilot must use the same arms, rules, budget and matrix")
+        projected = (read(a.estimate_from / "summary.json")["seconds"] * len(jobs)
+                     / len(pilot["jobs"]) / manifest["workers"])
+        print(f"Pilot projection {projected:.1f}s at ideal parallelism, excluding I/O", flush=True)
+    else:
+        print("Cost unknown. Time a dev pilot and supply --estimate-from before scaling up.", flush=True)
+
+
+def check(path, job, config):
+    group = read(path)
+    audit(group, config, job)
+    return group
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def fixed_trace(value):
+    if isinstance(value, list):
+        return [fixed_trace(x) for x in value]
+    if isinstance(value, dict):
+        return {k: fixed_trace(v) for k, v in value.items() if k not in ("elapsed_us", "duration_us")}
+    return value
+
+
+def replay(a, manifest):
+    job = next((j for j in manifest["jobs"] if j["id"] == a.replay), None)
+    require(job is not None, "Unknown group")
+    config = manifest["config"]
+    require(config["time_ms"] == -1, "Exact replay requires fixed work")
+    name = job["id"] + ".json"
+    expected = check(a.out / name, job, config)
+    with tempfile.TemporaryDirectory() as tmp:
+        target = argparse.Namespace(out=Path(tmp), godot=a.godot)
+        run_worker(target, config, [job], 0, 28800000)
+        actual = check(target.out / name, job, config)
+        require(fixed_trace(expected) == fixed_trace(actual), "Replay disagreement")
+    print("PASS replay", job["id"])
+
+
+def run(a, manifest):
+    config = manifest["config"]
+    index = a.out / "state.json"
+    state = read(index) if index.exists() else dict(elapsed=0, complete={}, attempt=0)
+    remaining = manifest["hours"] * 3600 - state["elapsed"]
+    start = time.monotonic()
+    needs = []
+    state["attempt"] += 1
+    rejected = a.out / f"failed-{state['attempt']}"
+    for j in manifest["jobs"]:
+        key = j["id"]
+        path = a.out / (key + ".json")
+        if path.exists():
+            try:
+                data = check(path, j, config)
+                require(state["complete"].get(key) == digest(data), "unverified group")
+                continue
+            except (ValueError, KeyError, IndexError, TypeError):
+                rejected.mkdir(exist_ok=True)
+                path.rename(rejected / path.name)
+        state["complete"].pop(key, None)
+        needs.append(j)
+    if not needs:
+        return
+    require(remaining > 0, "Expired budget. No partial ranking.")
+    print(f"Running {len(needs)} pending groups", flush=True)
+    for name in ("summary.json", "report.md"):
+        path = a.out / name
+        if path.exists():
+            rejected.mkdir(exist_ok=True)
+            path.rename(rejected / name)
+    workers = manifest["workers"]
+    errors = []
+    try:
+        with concurrent.futures.ThreadPoolExecutor(workers) as executor:
+            # Keep completed shards recoverable even if a later worker is interrupted.
+            size = min(12, (len(needs) + workers - 1) // workers)
+            chunks = enumerate(needs[i:i+size] for i in range(0, len(needs), size))
+            pending = {}
+            while True:
+                left = remaining - (time.monotonic() - start)
+                while not errors and left > 0 and len(pending) < workers:
+                    chunk = next(chunks, None)
+                    if chunk is None:
+                        break
+                    i, shard = chunk
+                    task = executor.submit(run_worker, a, config, shard, i, int(left * 1000))
+                    pending[task] = (shard, i)
+                if not pending:
+                    break
+                task = next(concurrent.futures.as_completed(pending))
+                shard, i = pending.pop(task)
+                try:
+                    task.result()
+                except (OSError, ValueError) as error:
+                    rejected.mkdir(exist_ok=True)
+                    log = a.out / f"worker-{i}.log"
+                    if log.exists():
+                        log.rename(rejected / log.name)
+                    errors.append(str(error))
+                    if "ERROR:" in str(error):
+                        continue
+                for j in shard:
+                    try:
+                        data = check(a.out / (j["id"] + ".json"), j, config)
+                        state["complete"][j["id"]] = digest(data)
+                    except (ValueError, OSError, KeyError, IndexError, TypeError) as error:
+                        errors.append(f"{j['id']}: {error}")
+                dump(index, dict(state, elapsed=state["elapsed"] + time.monotonic() - start))
+    finally:
+        state["elapsed"] += time.monotonic() - start
+        dump(index, state)
+    require(all(j["id"] in state["complete"] for j in needs) and not errors,
+            "Incomplete batch or expired budget. No partial ranking. Resume the same manifest. " + "\n".join(errors[:3]))
 
 
 def main():
     a = options()
-    config, jobs = plan(a)
-    a.out.mkdir(exist_ok=True, parents=True)
-    if any(a.out.iterdir()):
-        raise ValueError("Use a new output directory")
-    dump(a.out / "manifest.json", dict(config=config, jobs=jobs, workers=a.workers))
-    with concurrent.futures.ThreadPoolExecutor(a.workers) as executor:
-        tasks = [executor.submit(run_worker, a, config, jobs[i::a.workers], i)
-                 for i in range(min(a.workers, len(jobs)))]
-        for task in tasks:
-            task.result()
-    for index, name in enumerate(config["arms"]):
-        total = 0
-        hands = 0
-        for job in jobs:
-            result = read(a.out / (job["id"] + ".json"))
-            if result["error"] or result["job"] != job or len(result["arms"][index]) != job["seats"]:
-                raise ValueError(f"Invalid {job['id']}")
-            for match in result["arms"][index]:
-                for hand in match["hands"]:
-                    total += (hand["end"][0] - hand["start"][0]) / job["bb"]
-                    hands += 1
-        print(f"{name}: {hands} hands, {100 * total/hands:+.2f} BB/100 (raw, development only)")
-    print("PASS strength", len(jobs), "paired groups")
+    path = a.out / "manifest.json"
+    if a.resume or a.replay:
+        require(not a.lock_only, "Cannot lock and resume together")
+        manifest = read(path)
+        require(digest(manifest) == (a.out / "manifest.sha256").read_text(), "Changed manifest")
+        require(manifest["source"] == fingerprint() and manifest["engine"] == engine_version(a),
+                "Source or engine changed. Use the frozen checkout.")
+        if a.replay:
+            replay(a, manifest)
+            return
+    else:
+        config, jobs = plan(a)
+        manifest = build_manifest(a, config, jobs)
+        a.out.mkdir(exist_ok=True, parents=True)
+        require(not any(a.out.iterdir()), "Use a new output directory or --resume")
+        with path.open("x", encoding="utf8") as f:
+            json.dump(manifest, f, ensure_ascii=False, indent=2)
+        (a.out / "manifest.sha256").write_text(digest(manifest))
+    forecast(a, manifest)
+    if a.lock_only:
+        return
+    run(a, manifest)
+    require(manifest["source"] == fingerprint(), "Sources changed during the run")
+    groups = (check(a.out / (j["id"] + ".json"), j, manifest["config"]) for j in manifest["jobs"])
+    result = analyze(manifest, groups)
+    report = markdown(manifest, result)
+    dump(a.out / "summary.json", result)
+    (a.out / "report.md").write_text(report, encoding="utf8")
+    print("\n".join(report.splitlines()[:3]))
+    print("PASS strength", len(manifest["jobs"]), "paired groups", a.out / "report.md")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
         sys.exit(str(error))
