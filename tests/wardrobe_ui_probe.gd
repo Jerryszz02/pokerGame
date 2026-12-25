@@ -72,6 +72,11 @@ func _run() -> void:
 			await _layout()
 			host.set_process(false)
 			host.practice_store.state.progress.balance = 500
+			var browse := host.find_child("BrowseCollections", true, false) as Button
+			check(browse != null and browse.text.contains(ProjectSettings.get_setting("application/config/version")), "show release version")
+			check(browse.get_global_rect().size.y >= (44 if host.compact else 36), "collection shortcut height")
+			await _press("BrowseCollections")
+			await _press("RewardsBack")
 			await _press("HomeCollection")
 			for slug in WardrobeCatalog.titles:
 				await _series(slug)
@@ -104,6 +109,8 @@ func _run() -> void:
 			var p: Dictionary = reopened.state.progress
 			check(p.balance == 0 and p.tables == "heist_vault" and p.skins == "lunar_astronaut" and p.backs == "zodiac_dragon+stars_pisces", "mixed loadout, persisted exact debit")
 			await _press("RewardsBack")
+			var art := host.find_child("MenuTablePreviewTexture", true, false) as TextureRect
+			check(art.texture == MidnightViews.texture(p.tables,null), "home previews equipped table")
 			await _press("HomeFreePlayButton")
 			await _press("ConfigStartButton")
 			check(host._character_texture(0) == MidnightViews.texture(p.skins,null) and host._character_texture(1) == host.CHARACTER_TEXTURES[1], "only player changes")

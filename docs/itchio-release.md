@@ -1,6 +1,8 @@
 # itch.io Web build and release
 
 This document describes the Godot Web export added for itch.io play-in-browser.
+[v1.5.0](releases/1.5.0-devlog.md) targets the same three itch.io channels. The GitHub mirror below is for the previous release.
+
 As checked on 2026-10-12, **itch.io publishes v1.4.0** through the `web`, `windows-x64`, and `macos-universal` Butler channels:
 <https://jerryszz02.itch.io/poker-game>. See [release delivery and verification](releases/1.4.0.md). [GitHub Releases](https://github.com/Jerryszz02/pokerGame/releases/tag/v1.4.0) mirrors the same original packages.
 Browser audio and local persistence are implemented. The code waits for an input
@@ -77,7 +79,7 @@ python3 tools/build_release.py --godot "$GODOT_BIN" --target macos
 
 A clean checkout is required for a release build. For an explicitly unverified
 local package add `--candidate`; the manifest records the actual checkout state.
-Version 1.4.0 is published through stable Butler channels on itch.io. Preserve
+Updates are published through stable Butler channels on itch.io. Preserve
 previous release packages locally; a channel push replaces its current download.
 The user tried the local preview without reported issues on 2026-09-11. The public
 itch.io embed and v1.2.0 downloads were subsequently confirmed from the page.

@@ -61,9 +61,7 @@ func home() -> void:
 	var box := _scroll(shell)
 	box.add_theme_constant_override("separation",9)
 	box.add_child(_label("♠  POKERGAME  ♦",30,host.COLOR_BRASS))
-	var art: TextureRect = host._texture_rect(host.MENU_PREVIEW_TEXTURE,TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
-	art.custom_minimum_size.y = 95
-	box.add_child(art)
+	box.add_child(host._menu_table_preview())
 	for entry in [["新手教程","HomeTutorialButton","tutorial"],["自由对战","HomeFreePlayButton","free"],["练习对局","HomePracticeButton","practice"]]:
 		box.add_child(_button(tr(entry[0]),entry[1],host._open_mode.bind(entry[2])))
 	var history := _row(box)

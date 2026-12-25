@@ -127,7 +127,7 @@ python3 tools/build_release.py --godot "$GODOT_BIN" --target windows
 
 ## Web 构建与 itch.io 发布
 
-当前发布为 v1.4.0：itch.io 提供浏览器入口和桌面下载，GitHub Releases 同步相同原始发布包。包来源及同步校验见 [1.4.0 发布记录](releases/1.4.0.md)。浏览器音频与本地存档已实现；2026-10-12 用户报告完整验收无明显问题，具体平台覆盖见[用户验收记录](releases/2026-10-12-owner-acceptance.md)。构建脚本本身不执行上传或发布。完整步骤、存储语义与人工验收表见 [itchio-release.md](itchio-release.md)。
+v1.5.0 面向 itch.io 浏览器入口和桌面下载，见[更新日志](releases/1.5.0-devlog.md)。上个版本的 GitHub Releases 同步校验见 [1.4.0 发布记录](releases/1.4.0.md)。浏览器音频与本地存档已实现；2026-10-12 用户报告完整验收无明显问题，具体平台覆盖见[用户验收记录](releases/2026-10-12-owner-acceptance.md)。构建脚本本身不执行上传或发布。完整步骤、存储语义与人工验收表见 [itchio-release.md](itchio-release.md)。
 
 ```sh
 python3 tools/build_release.py --godot "$GODOT_BIN" --target web

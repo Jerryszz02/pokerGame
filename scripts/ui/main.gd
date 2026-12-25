@@ -48,7 +48,6 @@ const GameLocalizationScript := preload("res://scripts/game/localization.gd")
 const UI_FONT := preload("res://assets/fonts/UI-Regular.tres")
 const MENU_BACKGROUND_TEXTURE := preload("res://assets/art/generated/misc/menu-background.png")
 const MENU_NOTICE_BOARD_TEXTURE := preload("res://assets/art/generated/ui/menu-notice-board.png")
-const MENU_PREVIEW_TEXTURE := preload("res://assets/art/generated/misc/menu-table-preview.png")
 const TITLE_LOGO_TEXTURE := preload("res://assets/art/generated/misc/title-logo.png")
 const TABLE_TEXTURE := preload("res://assets/art/generated/table/poker-table.png")
 const CARD_COMPONENTS_TEXTURE := preload("res://assets/art/generated/cards/card-components.png")
@@ -377,12 +376,38 @@ func _show_menu(reset_pending: bool = true) -> void:
 func _menu_table_preview() -> Control:
 	var panel := PanelContainer.new()
 	panel.name = "MenuTablePreview"
-	panel.custom_minimum_size = Vector2(0, 214)
+	panel.custom_minimum_size.y = 110 if compact else 214
 	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	var preview := _texture_rect(MENU_PREVIEW_TEXTURE, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	var stack := VBoxContainer.new()
+	panel.add_child(stack)
+	var gallery := HBoxContainer.new()
+	gallery.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gallery.add_theme_constant_override("separation", 8)
+	stack.add_child(gallery)
+	# Showcase Whale’s Back in any slot the player has left empty.
+	var gear: Dictionary = practice_store.state.progress
+	var back := CollectionBack.new(gear.backs if gear.backs != "" else "whale_cabin")
+	var table := MidnightViews.texture(gear.tables if gear.tables != "" else "whale_porthole", TABLE_TEXTURE)
+	var preview := _texture_rect(table, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	preview.name = "MenuTablePreviewTexture"
-	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(preview)
+	preview.size_flags_stretch_ratio = 3.2
+	var skin := MidnightViews.texture(gear.skins if gear.skins != "" else "whale_diver", CHARACTER_TEXTURES[0])
+	var player := _texture_rect(_atlas_texture(skin, Rect2(0, 122, 418, 630)), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	for art: Control in [back, preview, player]:
+		art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		gallery.add_child(art)
+	var version := str(ProjectSettings.get_setting("application/config/version"))
+	var caption := MidnightViews.t("v%s  ·  八大主题收藏", "v%s  ·  8 new collections") % version
+	var browse := _command_button(caption, COLOR_PANEL_DARK, Color("#ffe3a1"))
+	browse.name = "BrowseCollections"
+	browse.pressed.connect(midnight.collection)
+	browse.custom_minimum_size.y = 44 if compact else 36
+	var face := FontVariation.new()
+	face.base_font = UI_FONT
+	face.variation_embolden = 0.55
+	browse.add_theme_font_override("font", face)
+	stack.add_child(browse)
 	return panel
 
 func _menu_controls_panel() -> Control:
