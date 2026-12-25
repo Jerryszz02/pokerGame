@@ -1,7 +1,7 @@
 extends RefCounted
 ## Local data only. Keep checkpoint precision and RNG state out of the
 ## runtime path. Verify the entire compressed payload before decoding it.
-const Buckets := preload("res://scripts/ai/master/buckets.gd")
+const WIDTH := 7 # fold, passive, four sizes, all-in
 const FORMAT := "master-1/solver-v1"
 const LIMIT := 8 * 1024 * 1024
 const CHECKPOINT_LIMIT := 256 * 1024 * 1024
@@ -65,12 +65,12 @@ static func lookup(rows: Dictionary, keys: Dictionary) -> Array:
 		if not rows.has(key) or keys[key] <= 0:
 			continue
 		var row: Variant = rows[key]
-		if not row is PackedByteArray or row.size() not in [Buckets.WIDTH, 2 * Buckets.WIDTH]:
+		if not row is PackedByteArray or row.size() not in [WIDTH, 2 * WIDTH]:
 			return []
-		var wide: bool = row.size() == 2 * Buckets.WIDTH
+		var wide: bool = row.size() == 2 * WIDTH
 		var scale := 65535 if wide else 255
 		var sum := 0
-		for i in Buckets.WIDTH:
+		for i in WIDTH:
 			var value: int = row.decode_u16(2 * i) if wide else row[i]
 			sum += value
 			result[i] += keys[key] * value / scale
@@ -85,6 +85,6 @@ static func lookup(rows: Dictionary, keys: Dictionary) -> Array:
 
 static func zeros() -> Array:
 	var values := []
-	values.resize(Buckets.WIDTH)
+	values.resize(WIDTH)
 	values.fill(0.0)
 	return values

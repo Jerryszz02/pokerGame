@@ -4,7 +4,6 @@ extends RefCounted
 
 const FRACTIONS := [1.0 / 3.0, 2.0 / 3.0, 1.0, 1.5]
 const JAM := 6
-const WIDTH := 7 # fold, passive, four sizes, all-in
 
 static func shard(game: PokerRound, seat: int) -> String:
 	var player: Dictionary = game.players[seat]

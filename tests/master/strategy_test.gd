@@ -1,0 +1,93 @@
+extends SceneTree
+
+const Master := preload("res://scripts/ai/master/strategy.gd")
+const Policy := preload("res://scripts/ai/master/policy.gd")
+const Buckets := preload("res://scripts/ai/master/buckets.gd")
+const Table := preload("res://scripts/ai/master/table.gd")
+const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
+
+class Pure extends Master:
+	func _init() -> void:
+		mode = "table"
+
+class Dynamic extends Master:
+	func _init() -> void:
+		mode = "dynamic"
+
+class Missing extends Master:
+	func _init() -> void:
+		directory = "user://absent-master"
+
+var failures := 0
+
+func _initialize() -> void:
+	var game := PokerRound.new()
+	game.shuffle_rng.seed = 1
+	game.start_new_match(1, "simple", {"small_blind": 5, "big_blind": 10})
+	var first := _pick(game, Pure)
+	_check(first.analysis.hit and first.diagnostics.samples == 0, "table only")
+	_check(_pick(game, Missing).diagnostics.fallback_strategy == "check_fold", "no shard")
+	_check(_pick(game, Master, 0).diagnostics.stop_reason == "sample_budget", "zero work")
+	_check(_pick(game, Master, 4, 0).diagnostics.stop_reason == "time_budget", "zero time")
+	_check(game.apply_action("raise", 31), "off-tree")
+	var choice := _pick(game, Master)
+	_check(choice.analysis.worlds == 3 and choice.analysis.trigger == "off_tree", "search completed")
+	_check(choice.diagnostics.depth <= 4 and choice.diagnostics.samples == 4, "limits")
+	_check(_pick(game, Dynamic).analysis.dynamic, "dynamic size")
+	_check(_pick(game, Master, 1).analysis.worlds == 0, "insufficient search budget")
+	var other := 1 - game.current_player_index
+	game.players[other].hole_cards = []
+	game.players[other].personality = {"aggression": 1.0}
+	game.deck.cards = []
+	game.public_action_history[0]["hand_result"] = {"winner": 1}
+	var replay := _pick(game, Master)
+	for item in [choice, replay]:
+		item.diagnostics.erase("elapsed_us")
+	_check(replay == choice and game.current_bet == 31, "private data irrelevant")
+	_check(game.apply_action("fold"), "finish")
+	for seats in range(2, 7):
+		for bb in [50, 100]:
+			_play(seats, bb)
+	if failures == 0:
+		print("PASS master shards, privacy, budget, legal actions and full 2-6 seat play")
+	quit(int(failures > 0))
+
+func _play(seats: int, bb: int) -> void:
+	var game := PokerRound.new()
+	game.shuffle_rng.seed = 101 + seats
+	game.start_new_match(seats - 1, "simple", {"big_blind": 10 if bb == 100 else 20,
+		"small_blind": 5 if bb == 100 else 10})
+	var shard := Buckets.shard(game, 0)
+	var stem := "res://tests/fixtures/master/" + shard
+	if not FileAccess.file_exists(stem + ".json"):
+		_check(false, "missing manifest " + shard)
+		return
+	var metadata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(stem + ".json"))
+	_check(FileAccess.get_sha256(stem + ".bin") == metadata.sha256, "verified " + shard)
+	var file := Table.read(stem + ".bin", "runtime", shard)
+	_check(file.data.size() == metadata.rows and file.raw_bytes <= Table.LIMIT, "size " + shard)
+	for key in file.data:
+		_check(not Table.lookup(file.data, {key: 1.0}).is_empty(), "valid probabilities")
+	for i in 100:
+		if game.stage == "hand_over":
+			var chips := 0
+			for p in game.players:
+				chips += p.stack
+			_check(chips == 1000 * seats, "conservation")
+			return
+		var opts := Policy.options(game)
+		_check(opts.actions == ActionTree.actions(game, Buckets.FRACTIONS), "D action order")
+		var result := _pick(game, Master, 2)
+		if not game.apply_action(result.action_type, result.amount):
+			_check(false, "illegal")
+			return
+	_check(false, "nonterminal")
+
+func _pick(game: PokerRound, script: GDScript, samples: int = 4, ms: int = -1) -> Dictionary:
+	var request := AiStrategy.candidate("master", "e1", script, 971, 991, samples, 4, ms)
+	return AiDecision.decide_offline(game, game.current_player_index, request)
+
+func _check(ok: bool, label: String) -> void:
+	if not ok:
+		failures += 1
+		push_error(label)

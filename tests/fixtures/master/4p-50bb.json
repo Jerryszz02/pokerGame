@@ -1,0 +1,16 @@
+{
+	"bytes": 23382,
+	"cold": 6330,
+	"config": "es-v1:two:5-1-1-1",
+	"iterations": 3072,
+	"max_tv": 0.0029973852717820534,
+	"mean_tv": 0.0009960127027918333,
+	"raw_bytes": 108132,
+	"refined": 447,
+	"rows": 1930,
+	"seed": 254050,
+	"sha256": "397bf073f1dc9eb2e0d13c9e237d8ca6315bc05547fec30df99e7efc49ddf6ef",
+	"shard": "4p-50bb",
+	"terminals": 41373,
+	"version": "master-1/solver-v1"
+}
