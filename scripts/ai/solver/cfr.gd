@@ -100,8 +100,21 @@ func step() -> void:
 	else:
 		_update(-1)
 
-func _update(updating: int) -> void:
-	_evaluate(policy(false))
+## Train one seat against a frozen public-range solution. This lets an
+## out-of-sample private hand respond without influencing opponent behavior.
+func step_against(seat: int, fixed: Dictionary) -> bool:
+	var profile := policy(false)
+	for group in _sets.values():
+		if group.actor != seat:
+			if not fixed.has(group.key) or fixed[group.key].size() != group.actions.size():
+				return false
+			profile[group.key] = fixed[group.key]
+	iterations += 1
+	_update(seat, profile)
+	return true
+
+func _update(updating: int, profile: Dictionary = {}) -> void:
+	_evaluate(policy(false) if profile.is_empty() else profile)
 	var t := float(iterations)
 	var positive := pow(t, 1.5) / (pow(t, 1.5) + 1.0)
 	var discount := pow(t / (t + 1.0), 2.0)
