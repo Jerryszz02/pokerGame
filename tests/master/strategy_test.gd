@@ -18,6 +18,19 @@ class Missing extends Master:
 	func _init() -> void:
 		directory = "user://absent-master"
 
+## Deterministically interrupt a batch instead of racing a wall-clock timer.
+class Interrupted extends AiStrategyBudget:
+	var after := 1
+	var polls := 0
+
+	func should_stop() -> bool:
+		if _samples >= after:
+			polls += 1
+			if polls >= 4:
+				_reason = "time_budget"
+				return true
+		return super.should_stop()
+
 var failures := 0
 
 func _initialize() -> void:
@@ -35,6 +48,8 @@ func _initialize() -> void:
 	_check(choice.diagnostics.depth <= 4 and choice.diagnostics.samples == 4, "limits")
 	_check(_pick(game, Dynamic).analysis.dynamic, "dynamic size")
 	_check(_pick(game, Master, 1).analysis.worlds == 0, "insufficient search budget")
+	_interruption(game)
+	_secondary(game)
 	var other := 1 - game.current_player_index
 	game.players[other].hole_cards = []
 	game.players[other].personality = {"aggression": 1.0}
@@ -91,3 +106,26 @@ func _check(ok: bool, label: String) -> void:
 	if not ok:
 		failures += 1
 		push_error(label)
+
+func _interruption(game: PokerRound) -> void:
+	var seat := game.current_player_index
+	for after in [1, 2]:
+		var spec := {"time_ms": -1, "stats": {}, "max_samples": 4, "max_depth": 4,
+			"sample_seed": 971, "action_seed": 991}
+		var budget := Interrupted.new(game.get_legal_actions(seat), spec, null)
+		budget.after = after
+		Master.new().decide(AiTurnWorker.make_snapshot(game, seat), seat, budget)
+		var expected := _pick(game, Master, after)
+		_check(budget._reason == "time_budget" and budget._samples == after, "partial batch discarded")
+		_check(budget._last.analysis.worlds == after - 1, "only complete worlds")
+		_check(budget._last.action_type == expected.action_type and budget._last.amount == expected.amount,
+			"previous result survives")
+
+func _secondary(game: PokerRound) -> void:
+	var seat := game.current_player_index
+	var desc := Buckets.describe(game, seat)
+	var rows := {Buckets.pool_key(desc.key): PackedByteArray([0, 255, 0, 0, 0, 0, 0])}
+	var pooled := Policy.resolve(game, seat, rows, desc)
+	var prior := Policy.resolve(game, seat, {}, desc)
+	_check(pooled.source == "pool" and prior.source == "prior", "pool vs prior")
+	_check(pooled.weights[1] > prior.weights[1], "pool informs policy")
