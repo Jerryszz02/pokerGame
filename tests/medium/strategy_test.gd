@@ -19,6 +19,7 @@ func _init() -> void:
 	_budget_and_visibility()
 	_batches()
 	_made_cache()
+	_prepared_equity()
 	_style_round_trip()
 	_short_call()
 	_showdown()
@@ -218,3 +219,16 @@ func _made_cache() -> void:
 				var combo := [unseen[i], unseen[j]]
 				var strength := ActionEV.hand_strength(HandEvaluator.evaluate(combo + board))
 				_check(posterior._combo_strength(combo, board) == strength, "made cache preserves ranks")
+
+func _prepared_equity() -> void:
+	var hero: Array = StartingHandTable.class_combos("AA")[0]
+	var opponents := [StartingHandTable.class_combos("KK")[0], StartingHandTable.class_combos("QQ")[0]]
+	var worlds := []
+	for ranks in [[2, 4, 6, 8, 9], [2, 4, 6, 8, 13], [5, 6, 7, 8, 9]]:
+		var board := []
+		for i in ranks.size():
+			board.append(CardUtil.make_card(ranks[i], CardUtil.SUITS[2 + i % 2]))
+		worlds.append({"board": board, "opponents": opponents})
+	var prepared := ActionEV._prepare_worlds(hero, [], worlds, opponents.size())
+	_check(Policy._equity(prepared) == MonteCarlo.evaluate_worlds(hero, worlds).equity,
+		"reused win, loss and three-way split agree with direct evaluation")

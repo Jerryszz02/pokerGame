@@ -1,6 +1,6 @@
 extends RefCounted
 ## Offline medium candidate. The request owns both random streams and the work limit.
-const VERSION := "b2"
+const VERSION := "b3"
 const SAMPLES := 200
 const BATCH := 20
 const HISTORY := 10
@@ -146,9 +146,18 @@ func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrateg
 	var initial_state := budget.action_rng.state
 	while count < limit and not budget.should_stop():
 		var began := Time.get_ticks_usec()
-		if timed and count > 0 and began + RETURN_US + last_batch_us * 5 / 4 >= deadline:
-			break
 		var size := mini(BATCH, limit - count)
+		var usable := size
+		if timed and count > 0:
+			# Use the last complete batch to estimate how much still fits.
+			# A short final checkpoint sees the same prefix of worlds and
+			# responses as a full batch. The sampling order stays unchanged.
+			var remaining := deadline - began - RETURN_US
+			var estimate := maxi(1, last_batch_us * 5 / 4)
+			if remaining < estimate:
+				usable = mini(size, BATCH * remaining / estimate / PREVIEW * PREVIEW)
+				if usable < PREVIEW:
+					break
 		var worlds := MonteCarlo.sample_worlds(hero, board, ranges, size, budget.sample_rng)
 		sampling_us += Time.get_ticks_usec() - began
 		# Never let ActionEV replace an empty supplied batch with its own draw.
@@ -158,6 +167,9 @@ func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrateg
 			break
 		if budget.should_stop():
 			break
+		if usable < size:
+			worlds.resize(usable)
+			size = usable
 		# A timed prefix uses the exact same worlds and response rolls as
 		# the full first batch. Restore both streams before expanding it.
 		if timed and count == 0 and size > PREVIEW:
@@ -185,15 +197,46 @@ func _postflop(game: PokerRound, seat: int, style: Dictionary, budget: AiStrateg
 		count += size
 		if not _save(game, style, budget, initial_state, count, equity, recent.size(), scores):
 			break
+		if usable < BATCH:
+			break
 		last_batch_us = Time.get_ticks_usec() - began
 	return {}
 
 func _evaluate(game: PokerRound, seat: int, style: Dictionary, worlds: Array, budget: AiStrategyBudget) -> Dictionary:
 	var start := Time.get_ticks_usec()
-	var result := ActionEV.evaluate(game, seat, style, {
-		"worlds": worlds, "world_count": worlds.size(), "rng": budget.sample_rng})
+	var opponents := ActionEV._live_opponents(game, seat)
+	var prepared := ActionEV._prepare_worlds(game.players[seat].hole_cards, game.community_cards,
+		worlds, opponents.size())
+	var rolls := ActionEV._response_rolls(prepared.size(), opponents.size(), budget.sample_rng)
+	var pot := game.total_pot()
+	var legal := game.get_legal_actions(seat)
+	var scores := []
+	for move in ActionEV._build_candidates(game, seat, legal, pot, game.get_to_call(seat)):
+		scores.append(ActionEV._score_candidate(game, seat, move, worlds, prepared, opponents, rolls,
+			ActionEV.RESPONSE_HEURISTIC, budget.sample_rng, pot, maxf(1.0, game.big_blind), style))
+	var equity := _equity(prepared)
 	scoring_us += Time.get_ticks_usec() - start
-	return result
+	return {"world_count": prepared.size(), "equity": equity, "candidates": scores}
+
+# MonteCarlo.evaluate_worlds counts wins and split shares separately. Reuse
+# the HandEvaluator results already prepared by ActionEV for those same cards.
+static func _equity(prepared: Array) -> float:
+	var wins := 0.0
+	var shares := 0.0
+	for world in prepared:
+		var tied := 1
+		for rival in world.opponents:
+			var comparison := HandEvaluator.compare_results(rival, world.hero)
+			if comparison > 0:
+				tied = 0
+				break
+			if comparison == 0:
+				tied += 1
+		if tied == 1:
+			wins += 1.0
+		elif tied > 1:
+			shares += 1.0 / tied
+	return (wins + shares) / maxi(1, prepared.size())
 
 func _save(game: PokerRound, style: Dictionary, budget: AiStrategyBudget, initial_state: int,
 		count: int, equity: float, history: int, scores: Array) -> bool:

@@ -1,4 +1,4 @@
-# Offline medium candidate b2
+# Offline medium candidate b3
 
 Use the [offline contract](strategy-contract.md) at d413e65. The game keeps all four legacy strategies. This candidate has no menu mapping. Keep the seat at medium difficulty for the matching diagnostic profile. An empty profile uses the existing medium base style. Named presets and seeded per-seat draws use the same work limit. The caller owns assignment and keeps it fixed for the match.
 
@@ -31,17 +31,33 @@ Only board prefixes from the current isolated snapshot share the cache.
 With a deadline, save an initial ActionEV result for the first four worlds.
 Rewind the response RNG and score all twenty, including that prefix, once for
 the running average. Reset the action draw at every checkpoint. Leave 5 ms plus
-125% of the preceding batch time before starting another. The first expansion
-uses the cost projected from the four-world evaluation. An early return before
-a deadline can therefore have a complete result below 200 samples.
+125% of the preceding batch time before starting another full batch. The
+first expansion uses the cost projected from the four-world evaluation. When
+only a prefix fits, b3 samples the usual batch, then scores a multiple of four
+from its start. Every option sees all the same worlds. The last checkpoint
+can therefore have fewer than 200 samples. The candidate scores and action
+RNG follow the original ActionEV path. The equity diagnostic reuses the
+HandEvaluator results ActionEV prepared for those same worlds, counting wins
+and split shares separately to match MonteCarlo's operation order.
 
 The per-phase probe uses 15 deliberately busy 2/4/6-player positions, including
 a capped big blind. Without the made-hand cache, the two six-player river
 positions spent 301.6 and 301.9 ms just building ranges and completed no
-checkpoint. With the cache, that phase took 83.7 and 80.1 ms. Both completed
+checkpoint. With the cache in b2, that phase took 83.7 and 80.1 ms. Both completed
 100 samples in 258.1 and 263.1 ms overall. All 15 runs returned 100–200
 samples within 285 ms on this host. The probe is diagnostic and cannot
 establish the required tail quantiles.
+
+Two diagnostic b2 vs b1 batches of 120 hands per arm at 300 ms changed only
+four outcomes. b2 lost 3.03 and 7.38 BB/100 relative to b1. In three hands,
+b1 had no usable result and checked while b2 bet the river. On 12 fresh
+hidden deals per spot those bets earned −4.54, +0.48 and −10.60 BB relative
+to checking. The remaining flop size change broke even on the same probe.
+The b1 response model may overestimate fold equity in multiway pots. No
+action thresholds, preferred sizes or extra errors were introduced to
+recreate deadline-induced checks. The b3 fixed-work comparison across
+24 decisions (two deals at each street and 2, 4 and 6 seats) reproduced
+the b1 choice, estimates and both RNG states with 200 samples.
 
 ## Reproduction
 
