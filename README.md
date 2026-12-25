@@ -10,7 +10,7 @@ A free, single-player Texas Hold’em game for browsers, Windows and macOS. Desk
 
 **Single player · 1–5 AI opponents · Four difficulty levels · English / Simplified Chinese**
 
-**v1.4.0 is available on itch.io and GitHub** for browsers, Windows and macOS. The new three-hand tutorial takes beginners from following a coach to making their own decisions at the table, in English or Simplified Chinese. Opponent personalities, Hell difficulty, coaching, replay reviews and the player-style radar from v1.3.0 remain available. See the [release notes and verification](docs/releases/1.4.0.md).
+**[What’s new in v1.5.0](docs/releases/1.5.0-devlog.md)** — Try eight themed collections, earn points through daily and weekly tasks, and play the ten-hand Night Cup. The update also adds portrait play and shareable hand decisions.
 
 ![A river decision against five AI opponents, with fold, call, and all-in actions](docs/media/v1.0.0/river-decision.png)
 
@@ -41,14 +41,14 @@ A free, single-player Texas Hold’em game for browsers, Windows and macOS. Desk
 
 ## Download and take a seat
 
-Get the v1.4.0 desktop ZIP for your system from [itch.io](https://jerryszz02.itch.io/poker-game) or [GitHub Releases](https://github.com/Jerryszz02/pokerGame/releases/tag/v1.4.0), or play in your browser on itch.io. GitHub uses versioned filenames (`PokerGame-1.4.0-<target>.zip`); the itch.io channel filenames below stay the same. You do not need the Godot editor, .NET, or this source repository to play.
+Play v1.5.0 on [itch.io](https://jerryszz02.itch.io/poker-game) or download the desktop ZIP there. [GitHub Releases](https://github.com/Jerryszz02/pokerGame/releases/tag/v1.4.0) has the previous v1.4.0 packages. You do not need the Godot editor, .NET, or this source repository to play.
 
 | System | Download | Start playing |
 | --- | --- | --- |
-| Windows x64 | `poker-game-windows-x64.zip` (version 1.4.0) | Extract the whole ZIP, then open `PokerGame.exe`. |
-| macOS | `poker-game-macos-universal.zip` (version 1.4.0) | Extract the ZIP, then open `PokerGame.app`. |
+| Windows x64 | `poker-game-windows-x64.zip` (version 1.5.0) | Extract the whole ZIP, then open `PokerGame.exe`. |
+| macOS | `poker-game-macos-universal.zip` (version 1.5.0) | Extract the ZIP, then open `PokerGame.app`. |
 
-Use a display area of at least **1280 × 720** and a mouse. The macOS package contains Apple Silicon and Intel binaries; Intel Macs have not been separately validated. Windows builds are unsigned, and macOS builds are not Apple-notarized, so your system may show a first-launch security prompt. See the [release notes and validation](docs/releases/1.4.0.md) before opening the download.
+For desktop play we recommend **1280 × 720** or larger and a mouse. The macOS package contains Apple Silicon and Intel binaries; Intel Macs have not been separately validated. Windows builds are unsigned, and macOS builds are not Apple-notarized, so your system may show a first-launch security prompt. See the [player guide](docs/player-guide.md) for installation details.
 
 **A quick guide to the Chinese buttons:**
 
@@ -70,7 +70,7 @@ The game and this page include AI-generated artwork. Gameplay screenshots show t
 <details>
 <summary><strong>For developers: run from source</strong></summary>
 
-Tutorials, configurable stacks/blinds, saved replays and local statistics/achievements are included in v1.1.0. Version 1.3.0 adds local practice coaching, replay decision analysis, Hell difficulty and a descriptive six-axis player radar. Opening a replay automatically shows a local rule-based written review from the numerical analysis. An available owner-operated Cloudflare service can replace it with cloud prose; otherwise the local review remains usable offline. Players do not configure credentials; service setup is documented in the [runbook](docs/runbook.md#cloudflare-文字复盘服务). See the [coach/radar definitions and verification](docs/architecture.md#coach-and-player-style); the current v1.4.0 packages include these features and the three-hand tutorial. For current source and release boundaries, see the [status and documentation index](docs/planning/README.md).
+Tutorials, configurable stacks/blinds, saved replays and local statistics/achievements are included in v1.1.0. Version 1.3.0 adds local practice coaching, replay decision analysis, Hell difficulty and a descriptive six-axis player radar. Opening a replay automatically shows a local rule-based written review from the numerical analysis. An available owner-operated Cloudflare service can replace it with cloud prose; otherwise the local review remains usable offline. Players do not configure credentials; service setup is documented in the [runbook](docs/runbook.md#cloudflare-文字复盘服务). See the [coach/radar definitions and verification](docs/architecture.md#coach-and-player-style); the v1.5.0 packages include these features and the three-hand tutorial. For current source and release boundaries, see the [status and documentation index](docs/planning/README.md).
 
 Built with Godot 4 and GDScript. Release builds use **Godot 4.7.2 standard**, with no .NET requirement. On macOS/Linux:
 

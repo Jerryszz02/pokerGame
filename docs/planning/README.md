@@ -2,7 +2,11 @@
 
 项目为 Godot 4 + GDScript 单人德州扑克练习游戏。桌面可离线运行，规则、对手 AI、本地教练和规则文字复盘均在本地完成；联网时，回放会自动请求 Cloudflare 服务补充文字解读。
 
-## 当前状态（2026-10-18 同步）
+## v1.5.0
+
+[本次 itch.io 更新](../releases/1.5.0-devlog.md)包含八大主题收藏、任务与十手夜场、竖屏布局和手牌分享。GitHub Releases 的 v1.4.0 记录保留在下方。
+
+## 历史状态（2026-10-18 同步）
 
 本次请求：每周同步活跃项目文档。工作模式：状态同步；规范项目目录为 `/Users/jerryszz/Desktop/Projects/pokerGame`。本次从独立副本核对远端默认分支、PR #34/#35 合并记录、项目配置及宣传片交付清单；没有重新运行游戏、渲染视频或验证公开渠道。10 月 12 日的版本与用户验收记录继续作为带日期的历史证据。
 
@@ -33,7 +37,7 @@ AI 已有 169 类翻前范围、当手公开行动推断、加权 Monte Carlo �
 | [../promo-review/README.md](../promo-review/README.md) | 四条宣传片交付、最终轮次、审核与未发布/试听边界。 |
 | [../architecture.md](../architecture.md) | 当前规则、AI、持久化、教练和六维画像机制。 |
 | [../runbook.md](../runbook.md) | 本地检查、语言音频、Cloudflare 运维、构建与网络边界。 |
-| [../releases/1.4.0.md](../releases/1.4.0.md) | 当前版本的构建来源、公开渠道、Devlog 和验证限制。 |
+| [../releases/1.4.0.md](../releases/1.4.0.md) | v1.4.0 的构建来源、公开渠道、Devlog 和验证限制。 |
 | [../releases/2026-10-12-owner-acceptance.md](../releases/2026-10-12-owner-acceptance.md) | 本次用户完整实测反馈及证据边界。 |
 | [../itchio-release.md](../itchio-release.md) | Web 构建、浏览器存储与 itch.io 发布验收表。 |
 | [prd.md](prd.md) | 原型/首发需求基线，保留原始产品约束与决策背景。 |

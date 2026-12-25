@@ -13,7 +13,7 @@ Prepared on 2026-09-18 for the original unpublished draft. The [public Devlog](h
 - Original draft delivery: [1668455](https://itch.io/dashboard/post/1668455/edit). The owner preview displayed **DRAFT**, all six feature sections and eight images. That preparation task did not publish or schedule the post. The later public page was verified during this documentation sync.
 - At draft preparation, native Chrome uploads were blocked by a disabled Open button in the macOS file picker and a browser request-header policy error. The body therefore embeds original screenshots from immutable public GitHub commit `8e10c4b5c92c7a349c1d1eae31c29abf77697277`; all eight were then verified byte-for-byte against local SHA-256. The cover was subsequently corrected in review, with its separate upload still pending at draft handoff. The current public page has cover-image metadata and retains all eight hosted screenshot references; this pass did not revalidate the uploaded cover against the local file.
 - [Copy-ready platform HTML](../../releases/1.3.0-devlog-itch.html) includes these hosted image URLs. The themed local preview uses local image paths.
-- v1.3.0 packages have been built and uploaded; see [release delivery](../../releases/1.3.0.md). The cover uses the version without an availability slogan. Future Devlogs still follow the unpublished-draft handoff required by [AGENTS.md](../../../AGENTS.md#devlog-requirements).
+- v1.3.0 packages have been built and uploaded; see [release delivery](../../releases/1.3.0.md). The cover uses the version without an availability slogan. For the current publication workflow, see [AGENTS.md](../../../AGENTS.md#devlog-requirements).
 
 ## Difference from v1.2.0
 
