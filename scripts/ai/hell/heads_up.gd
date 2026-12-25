@@ -33,17 +33,19 @@ static func draw_public(game: PokerRound, seats: Array, rng: RandomNumberGenerat
 		runouts.append(cards)
 	return {"ranges": ranges, "boards": runouts}
 
-static func solve(game: PokerRound, seats: Array, budget: AiStrategyBudget, boards: int) -> Dictionary:
-	var public := draw_public(game, seats, budget.sample_rng, boards)
-	# With disjoint opposing pairs at least one always survives two hero
-	# blockers. Reject a fully blocked board sample before spending any work.
-	var own: Array = game.players[seats[0]].hole_cards
-	var supported := false
-	for runout in public.boards:
-		if not runout.has(own[0]) and not runout.has(own[1]):
-			supported = true
-	if not supported:
-		return {"error": "blocked_runout"}
+## A quick estimate can use the very same legal probe deals before the
+## reference tree is complete. Keep the public sample unmodified.
+static func probe_worlds(game: PokerRound, seats: Array, public: Dictionary) -> Array:
+	var worlds := []
+	for opponent in public.ranges[1]:
+		var holes := {seats[0]: game.players[seats[0]].hole_cards, seats[1]: opponent.cards}
+		for board in public.boards:
+			var world := ActionTree.world(game, holes, board)
+			if world != null:
+				worlds.append(world)
+	return worlds
+
+static func solve(game: PokerRound, seats: Array, budget: AiStrategyBudget, public: Dictionary) -> Dictionary:
 	var river := game.stage == "river"
 	# Reserve space for both the input tree and its compiled nodes. Limit
 	# long histories by their serialized visible-key size as well as node count.

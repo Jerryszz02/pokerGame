@@ -49,10 +49,21 @@ func _heads_up(game: PokerRound, seats: Array, budget: AiStrategyBudget) -> void
 	var cap := mini(MAX_WORLDS, budget.max_samples)
 	while cap - completed >= 9 and not budget.should_stop():
 		var boards := 2 if game.stage != "river" and cap - completed >= 18 and (batches > 0 or cap < 27) else 1
-		var batch := HeadsUp.solve(game, seats, budget, boards)
+		var public := HeadsUp.draw_public(game, seats, budget.sample_rng, boards)
+		var worlds := HeadsUp.probe_worlds(game, seats, public)
+		if worlds.is_empty():
+			if completed == 0:
+				rollouts(game, seats[0], budget, "blocked_runout")
+			return
+		# Keep the same action draw for provisional and solved frequencies.
+		# The provisional worlds are a subset of the solve, counted only once.
+		var draw := budget.action_rng.randf()
+		if completed == 0:
+			rollouts(game, seats[0], budget, "pending_solve", worlds, draw)
+			if budget.should_stop():
+				return
+		var batch := HeadsUp.solve(game, seats, budget, public)
 		if batch.has("error"):
-			if completed == 0 and batch.error == "blocked_runout" and not budget.should_stop():
-				rollouts(game, seats[0], budget, batch.error)
 			return
 		if totals.is_empty():
 			totals.resize(batch.moves.size())
@@ -71,22 +82,25 @@ func _heads_up(game: PokerRound, seats: Array, budget: AiStrategyBudget) -> void
 			"batches": batches, "iterations": batches * HeadsUp.ITERATIONS,
 			"response_steps": batches * HeadsUp.RESPONSE_STEPS, "probe_worlds": probes,
 			"nodes": nodes, "cutoffs": cutoffs, "leaves": leaves,
-			"cutoff_rate": float(cutoffs) / leaves, "solver_version": ActionTree.VERSION})
+			"cutoff_rate": float(cutoffs) / leaves, "solver_version": ActionTree.VERSION}, draw)
 		if not budget.checkpoint(choice, completed, batch.depth):
 			return
 
-func rollouts(game: PokerRound, seat: int, budget: AiStrategyBudget, reason: String) -> void:
-	var moves := ActionTree.actions(game, [0.5, 1.0], false)
+func rollouts(game: PokerRound, seat: int, budget: AiStrategyBudget, reason: String,
+		probes: Array = [], draw: float = -1.0) -> void:
+	var pending := not probes.is_empty()
+	var moves := ActionTree.actions(game, [0.5] if pending else [0.5, 1.0], pending and game.stage == "river")
 	var totals := []
 	totals.resize(moves.size())
 	totals.fill(0.0)
 	var cutoffs := 0
 	var deepest := 1
 	var limit := mini(6, budget.max_depth) - 1
-	for k in mini(MAX_WORLDS, budget.max_samples):
+	var count := probes.size() if pending else mini(MAX_WORLDS, budget.max_samples)
+	for k in count:
 		if budget.should_stop():
 			return
-		var world := Rollout.sample(game, seat, budget.sample_rng)
+		var world: PokerRound = probes[k] if pending else Rollout.sample(game, seat, budget.sample_rng)
 		for i in moves.size():
 			if world == null or budget.should_stop():
 				return
@@ -109,14 +123,16 @@ func rollouts(game: PokerRound, seat: int, budget: AiStrategyBudget, reason: Str
 		for i in probs.size():
 			probs[i] /= sum
 		var choice := choose(moves, probs, budget, {"mode": "paired_rollout", "reason": reason,
-			"cutoff_rate": float(cutoffs) / ((k + 1) * moves.size()), "cutoffs": cutoffs})
+			"cutoff_rate": float(cutoffs) / ((k + 1) * moves.size()), "cutoffs": cutoffs}, draw)
 		if not reason.is_empty():
 			choice.fallback_strategy = "hell_rollout"
 		if not budget.checkpoint(choice, k + 1, deepest):
 			return
 
-static func choose(moves: Array, probs: Array, budget: AiStrategyBudget, analysis: Dictionary) -> Dictionary:
-	var draw := budget.action_rng.randf()
+static func choose(moves: Array, probs: Array, budget: AiStrategyBudget, analysis: Dictionary,
+		draw: float = -1.0) -> Dictionary:
+	if draw < 0.0:
+		draw = budget.action_rng.randf()
 	var index := 0
 	while index + 1 < probs.size() and draw >= probs[index]:
 		draw -= probs[index]

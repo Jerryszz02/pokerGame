@@ -64,16 +64,34 @@ func test_decision(seats: int, street: String) -> void:
 		rng.seed = 3
 		check(before == HeadsUp.draw_public(game, [seat, 1 - seat], rng, 2), "reference independent of actual hero hand")
 
+class FirstBatchBudget:
+	extends AiStrategyBudget
+	var saved := {}
+	func checkpoint(choice: Dictionary, samples: int, depth: int) -> bool:
+		if not super.checkpoint(choice, samples, depth):
+			return false
+		saved = choice
+		_reason = "time_budget"
+		return true
+
 func test_limits() -> void:
 	var game := Fixture.position(2, "river")
 	for result in [decide(game, 0), decide(game, 27, 4, 0), decide(game, 27, 0)]:
 		check(result.diagnostics.fallback_strategy == "check_fold" and result.action_type == "fold", "no budget")
 	var small := decide(game, 3, 1)
 	check(small.diagnostics.fallback_strategy == "hell_rollout" and small.diagnostics.samples == 3, "small budget")
+	var seat := game.current_player_index
+	var early := FirstBatchBudget.new(game.get_legal_actions(seat), {
+		"time_ms": -1, "sample_seed": 821, "action_seed": 991,
+		"max_samples": 27, "max_depth": 4, "stats": {}}, null)
+	Hell.new().decide(AiTurnWorker.make_snapshot(game, seat), seat, early)
+	check(early.saved.fallback_strategy == "hell_rollout" and early.saved.analysis.reason == "pending_solve",
+		"checkpoint before tree expansion")
+	check(early.saved.analysis.actions == ActionTree.actions(game, [0.5]), "same root menu")
 	var timed := decide(game, 64, 4, 60)
 	print("60ms cap ", timed.diagnostics)
 	check(timed.diagnostics.stop_reason in ["complete", "sample_budget", "time_budget"], "time stop")
-	if timed.diagnostics.samples > 0:
+	if timed.analysis.get("mode") == "range_cfr_plus":
 		var replay := decide(game, timed.analysis.batches * 9, 4)
 		check(replay.analysis == timed.analysis and replay.action_type == timed.action_type, "last full batch")
 
