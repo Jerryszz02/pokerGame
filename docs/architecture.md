@@ -47,6 +47,8 @@ Betting invariant: a short all-in below the minimum raise changes the amount to 
 
 ## AI Layer
 
+The [offline strategy contract](ai/strategy-contract.md) defines candidate injection, fixed legacy comparisons, search budgets and worker ownership for local tests.
+
 `scripts/ai/` contains local heuristic strategies and bounded simulations. There is no trained neural network, CFR solver or cross-session opponent learning. Regression coverage is described in [the test plan](planning/test-plan.md#算法与教练回归).
 
 - `starting_hand_table.gd` represents all 169 preflop classes and supplies heuristic opening, continuing and reraising frequencies conditioned on position, players, prior raises, price in big blinds, effective stack and own style. The old `score()`/`label()` API remains compatible; neither the score nor the strength ordering is calibrated equity.
