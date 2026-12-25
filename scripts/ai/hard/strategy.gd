@@ -1,7 +1,7 @@
 extends RefCounted
 ## Offline candidate. A fresh instance and fresh model are used per decision.
 
-const VERSION := "c1-probes"
+const VERSION := "c4"
 const Model := preload("res://scripts/ai/hard/table_model.gd")
 const Preflop := preload("res://scripts/ai/hard/preflop.gd")
 const Rollout := preload("res://scripts/ai/hard/rollout.gd")
@@ -12,6 +12,7 @@ var multistep := true
 var enumerate_river := true
 var adapt := true
 var discount_risk := true
+var passive_lines := true
 
 var _moves := []
 var _worlds := []
@@ -32,6 +33,9 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	_roll = budget.action_rng.randf()
 	if game.stage == "preflop":
 		return Preflop.decide(game, seat, style, _reads, _roll)
+	if passive_lines:
+		for i in _opponents:
+			_reads[i].passive = Model.passive_probability(game, i, _reads[i])
 	var ranges := Model.build_ranges(game, seat, _opponents, _reads, budget)
 	if ranges.is_empty():
 		return {}

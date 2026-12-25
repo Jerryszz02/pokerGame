@@ -26,6 +26,12 @@ func _init() -> void:
 	var direct := Checks.decision(deep)
 	if direct.analysis.cold_calls != 1 or direct.analysis.aggressors != 2 or direct.analysis.exposure >= 0.1:
 		errors += 1
+	var neutral := Hard.Model.tendencies({})
+	var caller_p := Hard.Model.passive_probability(deep, deep.public_action_history.back().actor, neutral)
+	var aggressor_p := Hard.Model.passive_probability(deep, deep.public_action_history.front().actor, neutral)
+	var untouched := Hard.Model.passive_probability(deep, deep.current_player_index, neutral)
+	if caller_p <= untouched or untouched <= 0 or aggressor_p != 0:
+		errors += 1
 	holdout(deep, "cold-call")
 	var short := Checks.table([2000, 2000, 85])
 	if not short.apply_action("raise", 70) or not short.apply_action("call") or not short.apply_action("all_in"):

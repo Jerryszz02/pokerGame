@@ -92,7 +92,20 @@ func score(root: PokerRound, opponents: Array, world: Dictionary, move: Dictiona
 		if depth < mini(budget.max_depth, REPLY_LIMIT) and (multistep or stage == root.stage):
 			var draw: float = world.draws[depth * players.size() + actor]
 			var street := stage
-			var response := _respond(actor, reads, draw, world.features, multistep)
+			# The first uniform for each seat also chooses a persistent
+			# response model for this world, shared across all root moves.
+			# Rescale the remaining interval so the ordinary model still gets
+			# a uniform draw conditional on having been selected.
+			var passive := float(reads.get(actor, {}).get("passive", 0.0))
+			var response := ""
+			if world.draws[actor] < passive:
+				response = "call" if get_to_call(actor) > 0 else "check"
+				if not apply_action(response):
+					return {}
+			else:
+				if depth == 0:
+					draw = (draw - passive) / (1.0 - passive)
+				response = _respond(actor, reads, draw, world.features, multistep)
 			if response.is_empty():
 				return {}
 			if actor == hero:

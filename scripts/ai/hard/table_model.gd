@@ -18,6 +18,22 @@ static func tendencies(counts: Dictionary) -> Dictionary:
 		"aggression": clampf(0.48 * shifts.reraise + 0.24 * shifts.continuation_bet, -0.12, 0.12)
 	}
 
+# A seat may call through several streets even when the ordinary response
+# model predicts a fold. Update the odds of this passive line only with
+# visible action. A raise makes a pure check/call line implausible.
+static func passive_probability(game: PokerRound, seat: int, trend: Dictionary) -> float:
+	var odds := 0.12 - 0.35 * float(trend.pressure)
+	for obs in game.public_action_history:
+		if obs.actor != seat:
+			continue
+		if obs.get("increased_current_bet", false):
+			return 0.0
+		if obs.action == "check":
+			odds *= 1.15
+		elif obs.paid > 0:
+			odds *= 1.7
+	return minf(0.75, odds / (1.0 + odds))
+
 static func contestable(game: PokerRound, seat: int) -> Dictionary:
 	var actor: Dictionary = game.players[seat]
 	var cost := mini(game.get_to_call(seat), actor.stack)
