@@ -19,7 +19,8 @@ func _initialize() -> void:
 	test_side_pot()
 	test_table()
 	test_prices()
-	test_continuations()
+	test_unsupported_jam()
+	test_multiway_reply()
 	for seats in [2, 4]:
 		for street in ["preflop", "flop", "turn", "river"]:
 			test_decision(seats, street)
@@ -95,7 +96,7 @@ func test_limits() -> void:
 	print("60ms cap ", timed.diagnostics)
 	check(timed.diagnostics.stop_reason in ["complete", "sample_budget", "time_budget"], "time stop")
 	if timed.analysis.get("mode") == "range_cfr_plus":
-		var replay := decide(game, timed.analysis.planned, 4)
+		var replay := decide(game, timed.analysis.batches * 9, 4)
 		check(replay.analysis == timed.analysis and replay.action_type == timed.action_type, "last full batch")
 
 func test_table() -> void:
@@ -143,27 +144,6 @@ func test_prices() -> void:
 	short.players[bb].stack = 80
 	var price := Preflop._price(short, bb)
 	check(price.cost == 80 and price.pot == 200, "exclude unmatched chips")
-
-func test_continuations() -> void:
-	var game := Fixture.position(2, "flop")
-	var actor := game.current_player_index
-	var holes := {actor: [CardUtil.make_card(14, "S"), CardUtil.make_card(14, "H")],
-		1 - actor: [CardUtil.make_card(13, "S"), CardUtil.make_card(13, "H")]}
-	game.community_cards = [CardUtil.make_card(14, "C"), CardUtil.make_card(13, "C"), CardUtil.make_card(7, "D")]
-	var runout := [CardUtil.make_card(2, "C"), CardUtil.make_card(9, "D")]
-	var values := []
-	for active in [false, true]:
-		var world := ActionTree.world(game, holes, runout)
-		var result := Rollout.finish(game, world, actor, 2, 3, Callable(), active)
-		var raises := 0
-		for event in world.public_action_history.slice(game.public_action_history.size()):
-			raises += int(event.increased_current_bet)
-		check(raises == (2 if active else 1), "one extra reraise before cutoff")
-		check(result.cutoff and result.depth == 3 and world.stage == "hand_over", "fixed continuation")
-		var net := ActionTree.payoffs(game, world)
-		check(net[0] + net[1] == 0, "tail conservation")
-		values.append(result.value)
-	check(values[1] > values[0], "top set gains on a called extra raise")
 
 func test_future() -> void:
 	var game := Fixture.position(2, "turn")
@@ -221,3 +201,59 @@ func play(seats: int) -> void:
 		chips += p.stack
 	check(game.stage == "hand_over" and chips == seats * 1000, "complete %d seats" % seats)
 	print("hand ", seats, "p ", count, " decisions")
+
+func test_unsupported_jam() -> void:
+	var game := Fixture.position(2, "turn")
+	while game.stage == "turn":
+		check(game.apply_action("check"), "check to river")
+	game.community_cards = [CardUtil.make_card(2, "C"), CardUtil.make_card(4, "D"),
+		CardUtil.make_card(7, "C"), CardUtil.make_card(9, "H"), CardUtil.make_card(11, "D")]
+	var actor := game.current_player_index
+	var seats := [actor, 1 - actor]
+	var kings := [CardUtil.make_card(13, "S"), CardUtil.make_card(13, "H")]
+	for rank in [8, 14]:
+		var hand := [CardUtil.make_card(rank, "S"), CardUtil.make_card(rank, "H")]
+		var ranges := [[{"cards": hand, "weight": 1.0}], [{"cards": kings, "weight": 1.0}]]
+		var tree := Subgame.new().build(game, seats, ranges, [[]], {"shove": true})
+		var root: Dictionary = tree.children[0]
+		var jam: Dictionary = root.children.back()
+		var probs := [0.0, 0.0, 1.0]
+		var before := probs.duplicate()
+		var moments := HeadsUp.jam_payoffs(game, seats, tree, {jam.key: [1.0, 0.0]})
+		var data := HeadsUp.stress_jam(moments, probs, 0, 0.85)
+		check(data.predicted_call == 0.0 and is_equal_approx(data.additional_mix, 0.95), "one sampled fold")
+		check((data.stressed_gain > 0.0) == (rank == 14), "value versus unsupported bluff")
+		check(probs == (before if rank == 14 else [1.0, 0.0, 0.0]), "preserve value jam and total mass")
+		if rank == 8:
+			var mixed := [0.2, 0.3, 0.5]
+			var keep := HeadsUp.stress_jam(moments, mixed, 0, 0.35)
+			check(keep.draw > mixed[0] and keep.draw < 1.0, "retain sampled half-pot bet")
+			var facing := [0.2, 0.1, 0.4, 0.3]
+			var reassign := HeadsUp.stress_jam(moments, facing, 1, 0.95)
+			check(reassign.draw > 0.2 and reassign.draw < 0.6 and is_equal_approx(facing[1], 0.4),
+				"unsupported shove returns to call, preserving fold and raise")
+
+func test_multiway_reply() -> void:
+	# Three flopped sets. A forced call at the cutoff misses a profitable
+	# reraise. Both continuations settle the same private cards and runout.
+	var game := Fixture.position(3, "flop")
+	var actor := game.current_player_index
+	var holes := {}
+	for i in 3:
+		var rank: int = [14, 13, 7][i]
+		holes[(actor + i) % 3] = [CardUtil.make_card(rank, "S"), CardUtil.make_card(rank, "H")]
+	game.community_cards = [CardUtil.make_card(14, "C"), CardUtil.make_card(13, "C"), CardUtil.make_card(7, "D")]
+	var runout := [CardUtil.make_card(2, "C"), CardUtil.make_card(9, "D")]
+	var values := []
+	for limit in [0, 3]:
+		var world := ActionTree.world(game, holes, runout)
+		var result := Rollout.finish(game, world, actor, 2, limit)
+		var raises := 0
+		for event in world.public_action_history.slice(game.public_action_history.size()):
+			raises += int(event.increased_current_bet)
+		check(raises == int(limit > 0), "one legal reraise before cutoff")
+		check(result.cutoff and result.depth == limit and world.stage == "hand_over", "fixed continuation")
+		var net := ActionTree.payoffs(game, world)
+		check(net[0] + net[1] + net[2] == 0, "multiway tail conservation")
+		values.append(result.value)
+	check(values[1] - values[0] == 220, "two callers pay the extra half pot")

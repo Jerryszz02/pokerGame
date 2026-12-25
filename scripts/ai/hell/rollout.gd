@@ -55,22 +55,20 @@ static func reply(game: PokerRound, mode: int, can_bet: bool) -> Dictionary:
 		return moves.back()
 	return passive
 
-## Sample one fixed continuation per world. The pressure policy can
-## reraise once, then resolve remaining bets by price without branching.
-## The heads-up leaf estimator retains its original passive tail.
+## At most one pressure bet. After the modeled reply depth, call/check to
+## settlement. These forced actions do not add any search plies.
 static func finish(root: PokerRound, game: PokerRound, seat: int, mode: int, limit: int,
-		stop: Callable = Callable(), continue_policy: bool = false) -> Dictionary:
+		stop: Callable = Callable()) -> Dictionary:
 	var count := 0
-	var raises := 0
+	var can_bet := true
 	var cutoff := false
 	while game.stage != "hand_over":
 		if count >= 64 or (stop.is_valid() and stop.call()):
 			return {}
 		cutoff = cutoff or count >= limit
-		var policy := mode if not cutoff or continue_policy else 0
-		var move := reply(game, policy, raises < (2 if continue_policy else 1) and not cutoff)
+		var move := reply(game, 0 if cutoff else mode, can_bet)
 		if move.action_type == "raise":
-			raises += 1
+			can_bet = false
 		if not game.apply_action(move.action_type, move.amount):
 			return {}
 		count += 1

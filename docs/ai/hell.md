@@ -1,4 +1,4 @@
-# Offline Hell candidate d2 and solver-v1
+# Offline Hell candidate d3 and solver-v1
 
 Use Godot 4.7.2, one local CPU worker and the [offline contract](strategy-contract.md).
 The player-facing policies, coach, saves and difficulty selection are unchanged.
@@ -105,8 +105,9 @@ CFR+ had the smallest average gap at both budgets and is used below.
 
 The four-combo river fixture has three legal pairings of relative weight
 2, 1, 1. With a 40-chip pot, half-pot sizing and one bet, independent plan
-enumeration agreed with the solver. CFR+ after 500 rounds gave a gap of
-**0.0002231 pots**. Other checks cover the minimum raise, capped all-in
+enumeration agreed with the solver. At 500 rounds the average-strategy gaps were
+**0.007706 pots** for CFR, **0.0002231** for CFR+ and **0.001033** for DCFR.
+Other checks cover the minimum raise, capped all-in
 calls, split pots, unmatched refunds and card removal. On the turn,
 checking down AA against KK on 2♣ 4♦ 7♣ 9♥ wins on 42 of 44 rivers.
 The exact tree gives 20 × 40 / 44 chips and keeps future cards hidden.
@@ -150,9 +151,7 @@ and evaluation use the same fixture. This is a cost experiment only.
   A regression checks the cold decision with Q9o facing 64.5 BB after
   four raises. The old lookup treated all wagers above 8 BB alike.
 - **Range CFR+.** Each batch draws two first-seat and three second-seat
-  reference hands from a deck excluding only the board. At river pots of
-  at least 6 BB, pool up to nine opposing hands per solve, subject to the
-  same total work budget. Public aggression
+  reference hands from a deck excluding only the board. Public aggression
   tilts combination weights. One or two shared sampled runouts branch
   through the production engine. Solve the entire sampled cross product
   for 24 iterations. Freeze the opponent's average, then run 12 one-sided
@@ -165,22 +164,30 @@ and evaluation use the same fixture. This is a cost experiment only.
   The actual hand cannot steer opponent training. The small disjoint samples approximate
   a much larger range and can miss rare hands. River allows a half-pot
   bet, reraise and jam, up to four plies. Earlier streets use half-pot
-  sizing, one raise per street and up to three plies. Turns with at least
-  12 BB in the pot use up to four plies. Cutoffs average
+  sizing, one raise per street and up to three plies. Cutoffs average
   check/call, selective and pressure continuations to real settlement.
+- **River overbets.** For an effective shove larger than the pot after a
+  call, collect the terminal payoff of folding to the shove, calling it
+  and checking down or calling the current bet. Reuse the sampled probe
+  tree and the opponent's frozen response. Pool complete batches before
+  applying a stress test. The effective count is (sum of weights)² divided
+  by the sum of squared weights. For n independent observations, a call
+  rate of 1 − 0.05^(1/n) would have a 5% chance of producing no calls.
+  Use this rate to mix in additional calls. It is a sensitivity parameter,
+  not a confidence bound on an opponent's behavior. If the stressed
+  incremental value falls below zero, move all-in mass to the passive
+  action. Preserve the mapping of every other action draw. This check
+  leaves preflop, multiway play, other streets and shallower bets alone.
 - **Paired rollout.** Multiway play samples each live opponent with a
   bounded rejection sampler tilted by observed aggression. Compare
   legal passive and half/full-pot actions in the same world, rotating
-  through three fixed policies. Before the depth cutoff the pressure
-  continuation allows two raises. Afterward it can only call, check or
-  fold using the same price model. Subtract 0.75 times the standard error
-  of each aggressive action's paired gain over a passive move, then use a
-  softmax with temperature max(1 chip, 8% of pot). This is a heuristic for
-  noisy choices. The
+  through three fixed policies, with at most one pressure bet. Search
+  depth is at most six. Thereafter check/call to settlement. Choose by
+  softmax of mean chips with temperature max(1 chip, 8% of pot). The
   side-pot fixture checks net +110, +20, −10, −120 with a folded blind.
   No multiplayer equilibrium bound follows from the two-player tests.
 - **Limits.** Up to 64 complete worlds per decision. A solve batch needs
-  room for 9 to 27 worlds including probes. Stop when fewer than 9 remain.
+  room for 9 or 18 worlds including probes. Stop when fewer than 9 remain.
   Each solve reserves at most 1,024 tree nodes and uses an 8 MiB sizing
   estimate adjusted for visible-key length. This is a node-based allocation
   guard. Actual process memory can vary. The P0 deadline is cooperative. Overruns
@@ -191,12 +198,13 @@ and evaluation use the same fixture. This is a cost experiment only.
   policy is available in this branch. No lower tier is silently loaded.
   Candidate style tuning is disabled. RNG streams stay per decision.
 
-## d2 development comparisons
+## Development comparisons
 
 The preflop-only control overlays the d2 preflop script and its JSON table
-on `f5f1dc8`. The full version also changes heads-up sampling, turn depth and
-multiway replies. The no-solve control runs the full version with
-`use_solver()` returning false. Reuse the same frozen runner and independent
+on `f5f1dc8`. The d2 experiment at `2907e2a` changed heads-up sampling,
+turn depth and multiway replies. All three changes were removed together.
+Each no-solve control changes only `use_solver()` to return false for
+the version being tested. Reuse the same frozen runner and independent
 local project copies. Run seeds 45251 and 45252 separately.
 
 ```sh
@@ -210,6 +218,29 @@ deals and verify that the independent caller control replays exactly.
 These stress and smoke runs do not measure the required default table
 or the full individual matrix. Keep d1 available as the baseline until
 both development batches and the subsequent screening support replacement.
+
+| Development difference, BB/100 | 45251 | 45252 |
+| --- | ---: | ---: |
+| Preflop change minus d1 | +219.30 | +265.04 |
+| d2 minus d1 | +168.54 | +106.45 |
+| d2 minus preflop change | −50.76 | −158.58 |
+| d2 minus d2 without solving | +13.37 | −186.80 |
+
+The preflop-only changes reduced folds after committing over one BB from
+32 to 19 hands in the first batch and from 29 to 19 in the second.
+Both 95% intervals for the preflop change span zero. Removing the pressure
+pool changes the respective means to +327.37 and −383.00. Each batch
+contains only five independent deals per cell. The development lead is
+uncertain and does not establish an adjacent-tier advantage.
+
+In the preflop-only traces, d3 changed two decisions in the first batch
+and eight in the second, each from a river overbet shove to a check.
+At each changed decision, 96 new opponent holdings drawn uniformly from
+the remaining deck gave average gains of 54.78, 24.44 and 44.33 BB **per
+affected hand** against the three continuation policies. Nine shoves
+already trailed checkdown in the pooled payoff estimate. The additional
+call stress flipped the sign of one. These are selected positions from
+the same development runs. They cannot predict population performance.
 
 ## Historical d1 development comparisons
 
