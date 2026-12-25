@@ -20,13 +20,17 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	var hit: bool = row.source == "primary"
 	var opts := Policy.options(game)
 	var weights := Policy.project(opts, row.weights)
+	if mode == "prior":
+		weights = Policy.project(opts, Policy.prior(game, seat))
+		hit = false
+		row.source = "prior"
 	var trigger := Search.critical(game, desc, weights)
 	var draw := budget.action_rng.randf()
 	var info := {"mode": mode, "shard": shard, "format": Table.FORMAT, "hit": hit, "source": row.source,
 		"reason": "" if hit else "primary_miss", "trigger": trigger, "off_tree": desc.off_tree,
 		"worlds": 0, "cuts": 0, "dynamic": false}
 	var base := _choice(opts.actions, weights, draw, info)
-	if mode == "table" or trigger.is_empty() or budget.max_depth < 1 or budget.max_samples < 2:
+	if mode in ["table", "prior"] or trigger.is_empty() or budget.max_depth < 1 or budget.max_samples < 2:
 		return base
 	# P0 needs a strictly positive first checkpoint. Reserve one policy sample
 	# for the baseline. Further samples are complete paired rollout worlds.
@@ -44,6 +48,8 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	var totals := []
 	totals.resize(weights.size())
 	totals.fill(0.0)
+	var squares := totals.duplicate()
+	var passive: int = opts.slots.find(1)
 	for n in range(1, budget.max_samples):
 		if budget.should_stop():
 			break
@@ -51,13 +57,15 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 		if values.is_empty():
 			break
 		for i in values.size():
-			totals[i] += values[i]
+			var delta := float(values[i] - values[passive])
+			totals[i] += delta
+			squares[i] += delta * delta
 		info.worlds = n
 		info.cuts = search.cuts
 		info.pending_search = false
 		if hit:
 			info.reason = ""
-		var refined := Search.blend(weights, totals, n, game.total_pot())
+		var refined := Search.blend(weights, totals, squares, n, game.total_pot())
 		var result := _choice(opts.actions, refined, draw, info)
 		if not budget.checkpoint(result, n + 1, search.depth):
 			break

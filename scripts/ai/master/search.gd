@@ -1,18 +1,22 @@
 extends RefCounted
-## A world is complete only after all root actions have faced all three
-## continuation models. Share the same deal and continuation draws throughout.
+## Use a common sampled world and response model for all root actions.
+## Finish every leaf through PokerRound, including folds and split pots.
 const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 const Policy := preload("res://scripts/ai/master/policy.gd")
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 
 var depth := 0
 var cuts := 0
+var worlds := 0
 
 static func critical(game: PokerRound, desc: Dictionary, weights: Array) -> String:
 	if desc.off_tree:
 		return "off_tree"
 	if desc.raises >= 2:
 		return "reraise"
+	for p in game.players:
+		if p.status == TableState.STATUS_ALL_IN:
+			return "side_pot"
 	if game.total_pot() >= game.big_blind * 12:
 		return "large_pot"
 	var ranked := weights.duplicate()
@@ -37,15 +41,39 @@ static func sample(game: PokerRound, seat: int, rng: RandomNumberGenerator) -> P
 	for i in game.players.size():
 		if i != seat and game.players[i].status in ["active", "all_in"]:
 			live.append(i)
-	var required := live.size() * 2 + 5 - game.community_cards.size()
+	# Propose disjoint pairs, prefer hands consistent with public aggression,
+	# and return all unused cards before dealing to the next seat.
+	for actor in live:
+		var evidence := []
+		for event in game.public_action_history:
+			if event.actor == actor and event.increased_current_bet:
+				evidence.append(event)
+		var proposals := 1 if evidence.is_empty() else 5
+		var mass := []
+		for i in proposals:
+			_draw(deck, i * 2, rng)
+			_draw(deck, i * 2 + 1, rng)
+			var possible := deck.slice(2 * i, 2 * i + 2)
+			var weight := 1.0
+			for event in evidence:
+				var strength := Policy.hand_strength(possible, event.board_before)
+				var size := float(event.paid) / maxi(1, event.pot_before)
+				weight *= 0.10 + pow(strength, 1.5 + minf(size, 2.0))
+			mass.append(weight)
+		var k := 2 * Policy.choose(Policy.normalize(mass), rng.randf())
+		holes[actor] = deck.slice(k, k + 2)
+		deck.remove_at(k + 1)
+		deck.remove_at(k)
+	var required := 5 - game.community_cards.size()
 	for i in required:
-		var j := rng.randi_range(i, deck.size() - 1)
-		var swap: Dictionary = deck[j]
-		deck[j] = deck[i]
-		deck[i] = swap
-	for i in live.size():
-		holes[live[i]] = deck.slice(2 * i, 2 * i + 2)
-	return ActionTree.world(game, holes, deck.slice(2 * live.size(), required))
+		_draw(deck, i, rng)
+	return ActionTree.world(game, holes, deck.slice(0, required))
+
+static func _draw(deck: Array, i: int, rng: RandomNumberGenerator) -> void:
+	var j := rng.randi_range(i, deck.size() - 1)
+	var card: Dictionary = deck[j]
+	deck[j] = deck[i]
+	deck[i] = card
 
 func batch(game: PokerRound, seat: int, actions: Array, rows: Dictionary, budget: AiStrategyBudget) -> Array:
 	var root := sample(game, seat, budget.sample_rng)
@@ -56,34 +84,41 @@ func batch(game: PokerRound, seat: int, actions: Array, rows: Dictionary, budget
 	for i in limit:
 		draws.append(budget.sample_rng.randf())
 	var values := []
+	var model: int = [0, -1, 1][worlds % 3]
 	for action in actions:
-		var ev := 0.0
-		for model in [0, -1, 1]:
+		if budget.should_stop():
+			return []
+		var node := ActionTree.child(root, action)
+		if node == null:
+			return []
+		var steps := 1
+		while node.stage != "hand_over" and steps < limit:
 			if budget.should_stop():
 				return []
-			var node := ActionTree.child(root, action)
-			if node == null:
+			var actor := node.current_player_index
+			var next := _response(node, actor, rows, draws[steps], model if actor != seat else 0)
+			if not node.apply_action(next.action_type, next.amount):
 				return []
-			var steps := 1
-			while node.stage != "hand_over" and steps < limit:
-				if budget.should_stop():
-					return []
-				var actor := node.current_player_index
-				var next := _response(node, actor, rows, draws[steps], model if actor != seat else 0)
-				if not node.apply_action(next.action_type, next.amount):
-					return []
-				steps += 1
-			depth = maxi(depth, steps)
-			if node.stage == "hand_over":
-				ev += ActionTree.payoffs(root, node)[seat]
-			else:
-				cuts += 1
-				var equity := 0.0
-				if node.players[seat].status != "folded":
-					equity = pow(Policy.estimate(node, seat), node.active_player_count() - 1)
-				ev += equity * node.total_pot() - node.players[seat].total_bet
-		values.append(ev / 3.0)
+			steps += 1
+		depth = maxi(depth, steps)
+		if node.stage != "hand_over":
+			cuts += 1
+			if not checkdown(node, budget):
+				return []
+		var payoff := ActionTree.payoffs(root, node)
+		if payoff.size() != game.players.size() or payoff.reduce(func(a, b): return a + b, 0) != 0:
+			return []
+		values.append(payoff[seat])
+	worlds += 1
 	return values
+
+static func checkdown(node: PokerRound, budget: AiStrategyBudget) -> bool:
+	while node.stage != "hand_over":
+		if budget.should_stop():
+			return false
+		if not node.apply_action("call" if node.get_to_call(node.current_player_index) else "check"):
+			return false
+	return true
 
 static func _response(game: PokerRound, seat: int, rows: Dictionary, draw: float, model: int) -> Dictionary:
 	var options := Policy.options(game)
@@ -96,13 +131,23 @@ static func _response(game: PokerRound, seat: int, rows: Dictionary, draw: float
 		Policy.normalize(weights)
 	return options.actions[Policy.choose(weights, draw)]
 
-static func blend(base: Array, totals: Array, worlds: int, pot: int) -> Array:
+# Compare each action with the passive action on the very same worlds.
+# High-variance thin raises need more support than a cheap call.
+static func blend(base: Array, totals: Array, squares: Array, worlds_seen: int, pot: int) -> Array:
 	var improved := []
-	var best := float(totals.max())
-	for value in totals:
-		improved.append(exp((value - best) / (worlds * maxi(1, pot) * 0.3)))
+	var scores := []
+	var scale := maxi(1, pot)
+	for i in totals.size():
+		var avg := float(totals[i]) / worlds_seen
+		var variance := maxf(0.0, squares[i] / worlds_seen - avg * avg)
+		var uncertainty := sqrt(variance / maxi(1, worlds_seen - 1))
+		scores.append(avg - 0.6 * uncertainty)
+	var best := float(scores.max())
+	for i in scores.size():
+		# A small positive floor keeps off-grid actions available to the search.
+		improved.append((0.02 + sqrt(base[i])) * exp((scores[i] - best) / (scale * 0.12)))
 	Policy.normalize(improved)
-	var fraction := minf(0.8, float(worlds) / (worlds + 4))
+	var fraction := float(worlds_seen) / (worlds_seen + 2)
 	for i in improved.size():
 		improved[i] = lerpf(base[i], improved[i], fraction)
 	return improved

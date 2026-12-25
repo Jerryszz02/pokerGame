@@ -4,6 +4,7 @@ const Master := preload("res://scripts/ai/master/strategy.gd")
 const Policy := preload("res://scripts/ai/master/policy.gd")
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 const Table := preload("res://scripts/ai/master/table.gd")
+const Search := preload("res://scripts/ai/master/search.gd")
 const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 
 class Pure extends Master:
@@ -48,6 +49,7 @@ func _initialize() -> void:
 	_check(choice.diagnostics.depth <= 4 and choice.diagnostics.samples == 4, "limits")
 	_check(_pick(game, Dynamic).analysis.dynamic, "dynamic size")
 	_check(_pick(game, Master, 1).analysis.worlds == 0, "insufficient search budget")
+	_checkdown()
 	_interruption(game)
 	_secondary(game)
 	var other := 1 - game.current_player_index
@@ -129,3 +131,35 @@ func _secondary(game: PokerRound) -> void:
 	var prior := Policy.resolve(game, seat, {}, desc)
 	_check(pooled.source == "pool" and prior.source == "prior", "pool vs prior")
 	_check(pooled.weights[1] > prior.weights[1], "pool informs policy")
+
+func _checkdown() -> void:
+	var game := PokerRound.new()
+	game.shuffle_rng.seed = 118
+	for stack in [300, 500, 900, 100]:
+		game.initial_stack = stack
+		game.players.append(game._make_player(game.players.size(), "seat", false, "simple", {}))
+	game.start_next_hand()
+	_check(game.apply_action("all_in"), "first all-in")
+	_check(game.apply_action("all_in"), "second all-in")
+	var seat := game.current_player_index
+	var snapshot := AiTurnWorker.make_snapshot(game, seat)
+	var spec := {"time_ms": -1, "stats": {}, "max_samples": 10, "max_depth": 1,
+		"sample_seed": 219, "action_seed": 99}
+	var budget := AiStrategyBudget.new(game.get_legal_actions(seat), spec, null)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = spec.sample_seed
+	var root := Search.sample(snapshot, seat, rng)
+	var actions: Array = Policy.options(game).actions
+	var search := Search.new()
+	var values := search.batch(snapshot, seat, actions, {}, budget)
+	_check(seat == 1 and search.cuts > 0, "depth-limited multiway side pot")
+	_check(values.size() == actions.size(), "side pot complete")
+	for index in actions.size():
+		var leaf := ActionTree.child(root, actions[index])
+		while leaf.stage != "hand_over":
+			var passive := "call" if leaf.get_to_call(leaf.current_player_index) else "check"
+			if not leaf.apply_action(passive):
+				_check(false, "independent passive settlement")
+				return
+		_check(values[index] == leaf.players[seat].stack - 500, "real settlement includes all side pots")
+		_check(leaf.players.reduce(func(a, p): return a + p.stack, 0) == 1800, "side pot net zero")

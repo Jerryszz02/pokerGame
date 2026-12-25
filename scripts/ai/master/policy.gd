@@ -59,18 +59,35 @@ static func choose(weights: Array, draw: float) -> int:
 ## prior used on misses, and keep it separate from primary coverage.
 static func resolve(game: PokerRound, seat: int, rows: Dictionary, desc: Dictionary) -> Dictionary:
 	var exact := Table.lookup(rows, desc.keys)
-	if not exact.is_empty():
-		return {"weights": exact, "source": "primary"}
 	var weights := prior(game, seat)
+	if not exact.is_empty():
+		# A primary row may have just two visits. Keep a contextual anchor
+		# for large commitments, especially at high stack-to-pot ratios.
+		for i in weights.size():
+			weights[i] = lerpf(weights[i], exact[i], 0.30)
+		return {"weights": weights, "source": "primary"}
 	var coarse := Table.lookup(rows, {Buckets.pool_key(desc.key): 1.0})
 	if coarse.is_empty():
 		return {"weights": weights, "source": "prior"}
 	for i in weights.size():
-		weights[i] = lerpf(weights[i], coarse[i], 0.35)
+		weights[i] = lerpf(weights[i], coarse[i], 0.10)
 	return {"weights": weights, "source": "pool"}
 
 static func prior(game: PokerRound, seat: int) -> Array:
-	var strength := estimate(game, seat)
+	if game.stage == "preflop":
+		var hole: Array = game.players[seat].hole_cards
+		var context := StartingHandTable.context_from_game(game, seat)
+		var frequencies := StartingHandTable.action_frequencies(hole, context)
+		var opening: bool = context.raises_before == 0
+		var enter := float(frequencies.open_frequency if opening else frequencies.continue_frequency)
+		var aggressive := enter * 0.65 if opening else float(frequencies.reraise_frequency)
+		if not game.get_to_call(seat):
+			enter = 1.0
+		var short: bool = context.effective_stack_bb <= 12
+		var shove := aggressive * (0.40 if short else 0.005)
+		var bet := aggressive - shove
+		return [1.0 - enter, enter - aggressive, 0.08 * bet, 0.50 * bet, 0.38 * bet, 0.04 * bet, shove]
+	var strength := hand_strength(game.players[seat].hole_cards, game.community_cards)
 	var price := mini(game.players[seat].stack, game.get_to_call(seat))
 	var odds := float(price) / maxi(1, game.total_pot() + price)
 	var pressure := clampf((strength - odds - 0.2) * 2.0, 0.0, 1.0)
@@ -78,9 +95,8 @@ static func prior(game: PokerRound, seat: int) -> Array:
 	var bet := (1.0 - fold) * (0.04 + 0.64 * pressure)
 	return [fold, 1.0 - fold - bet, bet * 0.32, bet * 0.43, bet * 0.17, bet * 0.06, bet * 0.02]
 
-static func estimate(game: PokerRound, seat: int) -> float:
-	var hole: Array = game.players[seat].hole_cards
-	if game.community_cards.is_empty():
+static func hand_strength(hole: Array, board: Array) -> float:
+	if board.is_empty():
 		return StartingHandTable.class_strength(StartingHandTable.class_key(hole))
-	var hand := HandEvaluator.evaluate(hole + game.community_cards)
+	var hand := HandEvaluator.evaluate(hole + board)
 	return clampf(0.08 + 0.16 * hand.rank_value + 0.016 * hand.tiebreakers[0], 0.05, 0.98)
