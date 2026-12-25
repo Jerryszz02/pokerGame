@@ -54,7 +54,8 @@ static func evaluate(game, player_index: int, opts: Dictionary = {}) -> Dictiona
 	var max_worlds := clampi(_int_opt(opts, "max_worlds", DEFAULT_WORLDS), 1, MAX_WORLDS)
 	var max_depth := clampi(_int_opt(opts, "max_depth", DEFAULT_DEPTH), 1, MAX_DEPTH)
 	var time_budget := clampi(_int_opt(opts, "time_budget_ms", DEFAULT_TIME_BUDGET_MS), 1, 60000)
-	var deadline := start_ms + time_budget
+	# Offline fixed-work comparisons still obey MAX_WORLDS, MAX_DEPTH and cancellation.
+	var deadline := 0x7fffffffffffffff if opts.get("fixed_work", false) else start_ms + time_budget
 	var rng := _rng_for(opts)
 
 	var explicit_worlds: Variant = opts.get("worlds", [])

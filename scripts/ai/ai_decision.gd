@@ -11,7 +11,24 @@ extends RefCounted
 ## {action_type, amount, decision_label} plus optional `analysis` diagnostics;
 ## the EV comparison is a heuristic, not a proven best action.
 
+## Only offline callers opt in. No candidate registry or menu mapping.
+static func decide_offline(game: PokerRound, player_index: int, strategy: RefCounted, cancellation: CoachCancellation = null) -> Dictionary:
+	var job := prepare_offline(game, player_index, strategy, cancellation)
+	return job.call() if job.is_valid() else {}
+
+static func prepare_offline(game: PokerRound, seat: int, strategy: RefCounted, token: CoachCancellation) -> Callable:
+	if game == null or seat != game.current_player_index or game.get_legal_actions(seat).actions.is_empty():
+		return Callable()
+	if strategy == null or not strategy.has_method("prepare"):
+		return Callable()
+	# Exported builds have no dependency on the test-only strategy classes.
+	var snapshot := AiTurnWorker.make_snapshot(game, seat)
+	return strategy.call("prepare", snapshot, seat, game.difficulty, token)
+
 static func decide(game: PokerRound, player_index: int, rng_override: RandomNumberGenerator = null) -> Dictionary:
+	return _decide(game, player_index, rng_override)
+
+static func _decide(game: PokerRound, player_index: int, rng_override: RandomNumberGenerator, search_options: Dictionary = {}) -> Dictionary:
 	if player_index < 0 or player_index >= game.players.size():
 		return _decision(TableState.ACTION_CHECK, 0, "无可用行动")
 	var player: Dictionary = game.players[player_index]
@@ -34,7 +51,7 @@ static func decide(game: PokerRound, player_index: int, rng_override: RandomNumb
 	var chosen: Dictionary
 	if str(profile.get("difficulty", "medium")) == "hell":
 		# Hell searches every street; simple/medium/hard branches stay untouched.
-		chosen = _decide_hell(game, player_index, legal, profile, rng, analysis)
+		chosen = _decide_hell(game, player_index, legal, profile, rng, analysis, search_options)
 	elif game.stage == TableState.STAGE_PREFLOP:
 		chosen = _decide_preflop(game, player_index, legal, profile, rng, analysis)
 	elif str(profile.get("difficulty", "medium")) == "simple":
@@ -205,13 +222,15 @@ static func _decide_ev_postflop(game: PokerRound, player_index: int, legal: Dict
 ## Hell runs the bounded FiniteSearch rollouts on every street and then reuses
 ## the existing personality/noise candidate selection over the close options.
 ## Insufficient evidence falls back to a safe legal action.
-static func _decide_hell(game: PokerRound, player_index: int, legal: Dictionary, profile: Dictionary, rng: RandomNumberGenerator, analysis: Dictionary) -> Dictionary:
-	var result := FiniteSearch.evaluate(game, player_index, {
+static func _decide_hell(game: PokerRound, player_index: int, legal: Dictionary, profile: Dictionary, rng: RandomNumberGenerator, analysis: Dictionary, search_options: Dictionary) -> Dictionary:
+	var options := {
 		"rng": rng,
 		"max_worlds": 16,
 		"max_depth": 8,
 		"time_budget_ms": 600
-	})
+	}
+	options.merge(search_options, true)
+	var result := FiniteSearch.evaluate(game, player_index, options)
 	analysis["finite_search"] = {
 		"available": bool(result.get("available", false)),
 		"reason": str(result.get("reason", "")),
@@ -222,6 +241,8 @@ static func _decide_hell(game: PokerRound, player_index: int, legal: Dictionary,
 		"equity": result.get("equity", null),
 		"candidates": result.get("candidates", [])
 	}
+	if not search_options.is_empty():
+		analysis.finite_search["timed_out"] = bool(result.get("timed_out", false))
 	return _resolve_hell(game, legal, result, profile, rng)
 
 ## Resolve a finite-search result into a legal decision. A missing, exhausted or

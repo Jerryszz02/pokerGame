@@ -48,6 +48,7 @@ def main():
         ('practice_ui_probe.gd', 'Practice UI probes passed.'),
         ('test_ai_strategy.gd', 'AI strategy tests passed.'),
         ('test_ai_observations.gd', 'AI observation tests passed.'),
+        ('ai_foundation_test.gd', 'AI foundation tests passed.'),
         ('coach_core_test.gd', 'Coach core tests passed.'),
         ('coach_product_test.gd', 'Coach product tests passed.'),
         ('deepseek_review_test.gd', 'DeepSeek review tests passed.'),
