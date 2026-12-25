@@ -1,0 +1,85 @@
+# Offline medium candidate b1
+
+Use the [offline contract](strategy-contract.md) at d413e65. The game keeps all four legacy strategies. This candidate has no menu mapping. Keep the seat at medium difficulty for the matching diagnostic profile. An empty profile uses the existing medium base style. Named presets and seeded per-seat draws use the same work limit. The caller owns assignment and keeps it fixed for the match.
+
+```gdscript
+const Policy := preload("res://scripts/ai/medium/strategy.gd")
+
+func choose(game: PokerRound, sample_seed: int, action_seed: int) -> Dictionary:
+    var request := AiStrategy.candidate("medium", Policy.VERSION, Policy,
+        sample_seed, action_seed, Policy.SAMPLES, 1)
+    return AiDecision.decide_offline(game, game.current_player_index, request)
+```
+
+Apply the choice through `PokerRound.apply_action()` and reject an empty or illegal result.
+
+- Before the flop, the 169-class table supplies position, live count, effective stack and previous raises. One draw determines participation and aggression. Open to 2.5 BB (2 BB through 15 BB effective), then target 3× a raise or 2.4× after multiple raises within legal limits. Repeated raises and larger commitments reduce speculative calls. AA and KK always continue.
+- Later streets infer clockwise opponent ranges from the last ten public actions of this hand. Each 20-world Monte Carlo batch feeds every legal ActionEV option, with identical targets deduplicated by ActionEV. EV includes eligible pot layers and incremental cost. The model allows one fold/call response and then checks down. It can overvalue overbets when actual opponents re-raise.
+- Complete batches, including a smaller final batch, contribute by world count. Each checkpoint reuses the same action RNG starting state for category and size selection within 0.20 BB of the estimated best. The request controls the sample limit up to 400, independently of style. Depth zero after the flop gives check/fold. Deadlines are cooperative. A range update or a batch can run past the deadline, and P0 discards late results.
+
+## Reproduction
+
+Run after a headless editor import using Godot 4.7.2 with an isolated home. No player data is needed.
+
+```sh
+export HOME="$(mktemp -d)"
+godot --headless --path . --import
+godot --headless --path . -s tests/medium/strategy_test.gd
+godot --headless --path . -s tests/medium/calibrate.gd
+for style in balanced default; do
+  for pair in 'medium hard' 'b medium' 'b hard'; do
+    godot --headless --path . -s tests/medium/paired.gd -- "${pair% *}" "${pair#* }" "$style" 48
+  done
+done
+godot --headless --path . -s tests/medium/paired.gd -- b simple default 48
+godot --headless --path . -s tests/ai_foundation_test.gd
+godot --headless --path . -s tests/test_runner.gd
+```
+
+On 256 fixed action seeds, 87s folded 67 times first to act six-handed, 10 times on the button after three folds and 7 times heads-up on the button. KQo folded 67 times facing one raise and 170 times facing two. Heads-up KQo raised 240 times as TightAggressive and 129 as CallingStation. Seed 910 reached showdown with the candidate acting on all four streets against a passive seat.
+
+## Calibration
+
+Godot 4.7.2, Apple M5 Max, concurrent local work. Two deals (81031 and 81129), two and four seats, flop through river, four sampling seeds per position. SD is the mean within-position sample standard deviation of the highest estimated EV. Gap is the average difference between the reference best and the selected action, using three independent 400-world reference draws per position with the ten-action model. Each trial replays 16 action seeds. These measure model stability, with no guarantee of real winnings.
+
+| Worlds | History | Margin (BB) | SD (BB) | Gap (BB) | Mean / p95 ms |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 120 | 10 | 0.20 | 0.5261 | 0.1507 | 280 / 583 |
+| **200** | **10** | **0.20** | **0.4332** | **0.1056** | **372 / 623** |
+| 320 | 10 | 0.20 | 0.4013 | 0.0366 | 522 / 845 |
+| 200 | 4 | 0.20 | 0.4081 | 0.0901 | 361 / 614 |
+| 200 | 20 | 0.20 | 0.4447 | 0.1159 | 381 / 708 |
+
+The 200-world default captures most of the observed SD reduction. 320 had the smallest reference gap but cost another 150 ms on average. Four observations scored slightly better on these small tables but can omit seats in a single six-player round. Ten retains that coverage and twenty added cost with little support in these short histories. At 200/10 the gaps for margins 0, 0.20 and 0.39 were 0.0920, 0.1056 and 0.1091 BB. They selected a lower estimated EV in 0, 243 and 299 of 768 draws. The middle margin keeps preset variation while limiting estimated cost. These are provisional engineering choices.
+
+## Same-deal comparisons
+
+Each row uses the same 48 deals (351000–351047), both seat assignments, 1,000 chips and 10/20 blinds reset per hand. `b` is the candidate. Other names are legacy. Default hard draws a named preset per seat from a separate seeded stream. Simple always keeps its original empty profile. Intervals resample 48 whole seat pairs with replacement 20,000 times (Python Random seed 81707, percentile ranks 500 and 19,500). The samples are too small to rank the strategies.
+
+| Left vs right | Style | Left BB/100 | Exploratory 95% interval |
+| --- | --- | ---: | ---: |
+| medium vs hard | Balanced | −135.57 | −348.49 to 50.05 |
+| medium vs hard | Default | −142.76 | −427.24 to 141.51 |
+| b vs simple | Default | +34.74 | −42.71 to 102.86 |
+| b vs medium | Default | +200.47 | −140.78 to 551.51 |
+| b vs hard | Default | +120.94 | −105.78 to 369.53 |
+| b vs medium | Balanced | +293.02 | −9.43 to 612.92 |
+| b vs hard | Balanced | +170.21 | −77.97 to 439.48 |
+
+Legacy baselines in the first two rows. Opens count first-action raises from 48 opportunities each. Calls, folds and raises span all streets. Shoves are the subset of raises exhausting the stack, including raises to the maximum. Time is the mean per postflop decision.
+
+| Style / level | Actions | Opens | Calls | Folds | Raises | Median raise to (BB) | Shoves | ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Balanced medium | 155 | 34 | 30 | 37 | 84 | 3.5 | 17 | 143 |
+| Balanced hard | 157 | 34 | 31 | 40 | 82 | 3.5 | 13 | 311 |
+| Default medium | 154 | 30 | 38 | 38 | 75 | 3.5 | 18 | 141 |
+| Default hard | 155 | 36 | 30 | 35 | 84 | 3.5 | 15 | 305 |
+
+The separate development harness at 61eaf83 was overlaid in a disposable checkout only. Against legacy simple seats, each arm ran five rotated groups per cell (2/4/6 seats × 10/50/100/200 BB), 240 hands per arm. Balanced hero, 200 samples, depth 1, one worker. The raw means and equal-cell paired differences use different weights. Intervals resample whole groups within cells. All 960 hands conserved chips with zero fallbacks. Both comparisons remain inconclusive.
+
+| Seed | Control | Raw b / control BB/100 | Equal-cell difference (95% interval) |
+| --- | --- | ---: | ---: |
+| 11 | legacy medium | −15.25 / −72.58 | +53.61 (−25.62 to 140.13) |
+| 2981 | legacy simple | +35.42 / 0.00 | +12.29 (−116.79 to 142.00) |
+
+No held-out strength evaluation or player-facing integration is included.
