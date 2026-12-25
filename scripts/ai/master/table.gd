@@ -47,7 +47,25 @@ static func read(path: String, kind: String, shard: String) -> Dictionary:
 	if not record is Dictionary or record.get("version") != FORMAT or record.get("kind") != kind \
 			or record.get("shard") != shard or not record.get("data") is Dictionary:
 		return {"error": "incompatible"}
+	if kind == "runtime":
+		if record.data.is_empty():
+			return {"error": "empty"}
+		for key in record.data:
+			if not key is String or not valid_row(record.data[key]):
+				return {"error": "probabilities"}
 	return {"data": record.data, "raw_bytes": size, "bytes": packed.size() + HEADER}
+
+static func valid_row(row: Variant) -> bool:
+	if not row is PackedByteArray:
+		return false
+	if row.size() == WIDTH:
+		return row[0] + row[1] + row[2] + row[3] + row[4] + row[5] + row[6] == 255
+	if row.size() == 2 * WIDTH:
+		var total := 0
+		for i in WIDTH:
+			total += row.decode_u16(i * 2)
+		return total == 65535
+	return false
 
 static func _digest(packed: PackedByteArray, size: int) -> PackedByteArray:
 	var hash_context := HashingContext.new()

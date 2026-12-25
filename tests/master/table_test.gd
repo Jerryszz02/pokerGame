@@ -35,6 +35,9 @@ func _initialize() -> void:
 	corrupt.store_8(255 - int(FileAccess.get_file_as_bytes(path)[10]))
 	corrupt.close()
 	_check(Table.read(path, "runtime", "2p").error == "checksum", "corruption")
+	_check(Table.write(path, "runtime", "2p", {"a": PackedByteArray([255, 4, 0, 0, 0, 0, 0])}) == OK,
+		"malformed payload with valid checksum")
+	_check(Table.read(path, "runtime", "2p").error == "probabilities", "reject malformed shard")
 	var old := var_to_bytes({"version": "old", "kind": "runtime", "shard": "2p", "data": rows})
 	var compressed := old.compress(FileAccess.COMPRESSION_ZSTD)
 	var file := FileAccess.open(path, FileAccess.WRITE)
