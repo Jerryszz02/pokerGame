@@ -57,7 +57,8 @@ static func choose(weights: Array, draw: float) -> int:
 
 ## A secondary row is less specific. Shrink it towards the same deterministic
 ## prior used on misses, and keep it separate from primary coverage.
-static func resolve(game: PokerRound, seat: int, rows: Dictionary, desc: Dictionary) -> Dictionary:
+static func resolve(game: PokerRound, seat: int, rows: Dictionary, desc: Dictionary,
+		use_pool: bool = true) -> Dictionary:
 	var exact := Table.lookup(rows, desc.keys)
 	var weights := prior(game, seat)
 	if not exact.is_empty():
@@ -66,6 +67,8 @@ static func resolve(game: PokerRound, seat: int, rows: Dictionary, desc: Diction
 		for i in weights.size():
 			weights[i] = lerpf(weights[i], exact[i], 0.30)
 		return {"weights": weights, "source": "primary"}
+	if not use_pool:
+		return {"weights": weights, "source": "prior"}
 	var coarse := Table.lookup(rows, {Buckets.pool_key(desc.key): 1.0})
 	if coarse.is_empty():
 		return {"weights": weights, "source": "prior"}

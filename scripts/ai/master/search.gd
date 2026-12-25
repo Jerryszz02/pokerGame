@@ -5,6 +5,7 @@ const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 const Policy := preload("res://scripts/ai/master/policy.gd")
 const Buckets := preload("res://scripts/ai/master/buckets.gd")
 
+var use_pool := true
 var depth := 0
 var cuts := 0
 var worlds := 0
@@ -120,9 +121,9 @@ static func checkdown(node: PokerRound, budget: AiStrategyBudget) -> bool:
 			return false
 	return true
 
-static func _response(game: PokerRound, seat: int, rows: Dictionary, draw: float, model: int) -> Dictionary:
+func _response(game: PokerRound, seat: int, rows: Dictionary, draw: float, model: int) -> Dictionary:
 	var options := Policy.options(game)
-	var row := Policy.resolve(game, seat, rows, Buckets.describe(game, seat))
+	var row := Policy.resolve(game, seat, rows, Buckets.describe(game, seat), use_pool)
 	var weights := Policy.project(options, row.weights)
 	if model != 0:
 		for i in weights.size():

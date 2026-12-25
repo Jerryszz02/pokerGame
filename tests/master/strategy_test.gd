@@ -129,6 +129,7 @@ func _secondary(game: PokerRound) -> void:
 	var rows := {Buckets.pool_key(desc.key): PackedByteArray([0, 255, 0, 0, 0, 0, 0])}
 	var pooled := Policy.resolve(game, seat, rows, desc)
 	var prior := Policy.resolve(game, seat, {}, desc)
+	_check(Policy.resolve(game, seat, rows, desc, false) == prior, "pool can be disabled")
 	_check(pooled.source == "pool" and prior.source == "prior", "pool vs prior")
 	_check(pooled.weights[1] > prior.weights[1], "pool informs policy")
 

@@ -6,6 +6,7 @@ const Buckets := preload("res://scripts/ai/master/buckets.gd")
 const Search := preload("res://scripts/ai/master/search.gd")
 
 var mode := "search"
+var use_pool := true
 var directory := "res://tests/fixtures/master"
 
 func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary:
@@ -16,7 +17,7 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 			"decision_label": "master unavailable", "analysis": {"reason": file.error, "shard": shard},
 			"fallback_strategy": "check_fold"}
 	var desc := Buckets.describe(game, seat)
-	var row := Policy.resolve(game, seat, file.data, desc)
+	var row := Policy.resolve(game, seat, file.data, desc, use_pool)
 	var hit: bool = row.source == "primary"
 	var opts := Policy.options(game)
 	var weights := Policy.project(opts, row.weights)
@@ -26,7 +27,8 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 		row.source = "prior"
 	var trigger := Search.critical(game, desc, weights)
 	var draw := budget.action_rng.randf()
-	var info := {"mode": mode, "shard": shard, "format": Table.FORMAT, "hit": hit, "source": row.source,
+	var info := {"mode": mode, "use_pool": use_pool, "shard": shard, "format": Table.FORMAT,
+		"hit": hit, "source": row.source,
 		"reason": "" if hit else "primary_miss", "trigger": trigger, "off_tree": desc.off_tree,
 		"worlds": 0, "cuts": 0, "dynamic": false}
 	var base := _choice(opts.actions, weights, draw, info)
@@ -41,6 +43,7 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	if not budget.checkpoint(base, 1, 0):
 		return {}
 	var search := Search.new()
+	search.use_pool = use_pool
 	if mode == "dynamic":
 		var count: int = weights.size()
 		Search.refine(game, opts.actions, weights)
