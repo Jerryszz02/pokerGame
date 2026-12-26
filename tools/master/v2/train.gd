@@ -36,7 +36,7 @@ func _initialize() -> void:
 				quit(3)
 				return
 	var packed := Exporter.pack(trainer.state.entries)
-	if Table.write(out + ".bin", Library.FORMAT, trainer.shard, packed.data) != OK \
+	if Library.write(out + ".bin", trainer.shard, packed.data) != OK \
 			or Library.read(args[1], trainer.shard) != packed.data or packed.metrics.max_tv > 0.0001:
 		printerr("Bad export")
 		quit(1)
