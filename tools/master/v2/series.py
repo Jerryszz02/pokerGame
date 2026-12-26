@@ -33,7 +33,8 @@ def train(task):
     out.mkdir(parents=True, exist_ok=True)
     dest = out / (shard + ".json")
     count = factor * target(n, d)
-    if dest.exists():
+    saved = out / (shard + ".checkpoint")
+    if dest.exists() and saved.exists():
         data = json.loads(dest.read_text())
         if data["iterations"] != count or sha(out / (shard + ".bin")) != data["sha256"]:
             raise ValueError("Changed export " + str(dest))
@@ -53,7 +54,11 @@ def train(task):
     data = json.loads(dest.read_text())
     src = directory / (shard + "." + str(data["slot"]))
     # Keep the exact state at all four levels even after rotating saves.
-    shutil.copyfile(src, out / (shard + ".checkpoint"))
+    tmp = saved.with_suffix(".partial")
+    shutil.copyfile(src, tmp)
+    if sha(src) != sha(tmp):
+        raise ValueError("Incomplete milestone " + str(tmp))
+    tmp.replace(saved)
     print(seed, factor, shard, count, data["updates"], round(time.monotonic()-start, 2), flush=True)
 
 
@@ -68,6 +73,10 @@ if __name__ == "__main__":
     args.out.mkdir(parents=True, exist_ok=True)
     files = [*Path(__file__).parent.glob("*.gd"), ROOT / "scripts/ai/master_v2/state.gd",
              ROOT / "scripts/ai/master_v2/library.gd", Path(__file__)]
+    for folder in ("scripts/game", "scripts/ai/master", "scripts/ai/solver"):
+        files.extend((ROOT / folder).glob("*.gd"))
+    files.extend(ROOT / p for p in ("tools/master/trainer.gd", "tools/master/pack.gd",
+                                    "scripts/ai/starting_hand_table.gd"))
     versions = {str(p.relative_to(ROOT)): sha(p) for p in files}
     versions["engine"] = subprocess.check_output([args.godot, "--version"], text=True).strip()
     versions["archive"] = "e97362d01f5024182056d8ece76819795b58850d"
