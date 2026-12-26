@@ -18,7 +18,7 @@ from strength_report import analyze, audit, markdown, require
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = ("Balanced", "LooseAggressive", "TightAggressive", "CallingStation", "Rock", "random", "default")
 LEGACY = ("legacy_simple", "legacy_medium", "legacy_hard", "legacy_hell")
-CANDIDATES = ("medium", "hard", "hell", "master")
+CANDIDATES = ("medium", "hard", "hell", "master", "master_v2")
 POLICIES = LEGACY + CANDIDATES + ("weak", "caller", "pressure")
 
 
