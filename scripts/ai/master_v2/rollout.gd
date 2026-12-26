@@ -11,13 +11,14 @@ static func response(node: PokerRound, data: Dictionary, draw: float) -> Diction
 	return opts.actions[Policy.choose(Policy.project(opts, row.weights), draw)]
 
 static func run(game: PokerRound, seat: int, budget: AiStrategyBudget, data: Dictionary,
-		opts: Dictionary, weights: Array, draw: float, meta: Dictionary) -> void:
+		opts: Dictionary, weights: Array, draw: float, meta: Dictionary, cap: int) -> void:
 	var totals := []
 	totals.resize(weights.size())
 	totals.fill(0.0)
 	var squares := totals.duplicate()
 	var depth := 0
-	for count in range(1, budget.max_samples):
+	meta.solver = "rollout"
+	for count in range(1, mini(budget.max_samples, cap)):
 		if budget.should_stop():
 			return
 		var root := Search.sample(game, seat, budget.sample_rng)

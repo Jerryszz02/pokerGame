@@ -21,7 +21,7 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	var row := Library.resolve(game, seat, data, mode == "fixed")
 	var opts := Policy.options(game)
 	var weights := Policy.project(opts, row.weights)
-	var local_mode := mode in ["local", "local_only", "passive", "pricing", "guard"]
+	var local_mode := mode in ["local", "local_only", "passive", "pricing", "guard", "hybrid"]
 	var jam: int = opts.slots.find(6)
 	# Sparse rows learned too many deep open shoves. Keep these as solver
 	# proposals, with the passive move as the fallback pending confirmation.
@@ -36,13 +36,17 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	var choice: Dictionary = opts.actions[Policy.choose(weights, draw)].duplicate()
 	choice.decision_label = "M2 base"
 	choice.analysis = meta
-	if mode in ["search", "both"] and budget.max_depth > 0 and budget.max_samples > 1:
+	var critical: bool = Terminal.closes(game, seat) or row.desc.raises >= 2
+	for player in game.players:
+		critical = critical or player.status == "all_in"
+	var rollout: bool = mode in ["search", "both"] or (mode == "hybrid" and not critical)
+	if rollout and budget.max_depth > 0 and budget.max_samples > 1:
 		meta.trigger = Rollout.Search.critical(game, row.desc, weights)
 		if not meta.trigger.is_empty():
 			if budget.checkpoint(choice, 1, 0):
-				Rollout.run(game, seat, budget, data, opts, weights, draw, meta)
+				Rollout.run(game, seat, budget, data, opts, weights, draw, meta, 13 if mode == "hybrid" else budget.max_samples)
 			return {}
-	if mode in ["local", "local_only", "passive", "pricing"] and budget.max_depth > 0 and budget.max_samples >= 9:
+	if mode in ["local", "local_only", "passive", "pricing", "hybrid"] and budget.max_depth > 0 and budget.max_samples >= 9:
 		var closing := Terminal.closes(game, seat)
 		meta.trigger = "all_in" if closing else Rollout.Search.critical(game, row.desc, weights)
 		if not closing and (mode == "pricing" or meta.trigger.is_empty() or (game.stage == "preflop" and row.desc.raises < 2)):
