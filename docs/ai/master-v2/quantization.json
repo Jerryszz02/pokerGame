@@ -1,0 +1,482 @@
+{
+  "1539287-1": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 7.33441718702571e-06,
+    "streets": {
+      "flop": {
+        "ess": 1331,
+        "exposure_bb": 0.00664623850070727,
+        "pool": 302,
+        "primary": 31,
+        "prior": 193,
+        "se_sum": 196.312576398792
+      },
+      "preflop": {
+        "ess": 62261,
+        "exposure_bb": 0.17177336677339,
+        "pool": 191,
+        "primary": 801,
+        "prior": 117,
+        "se_sum": 254.525638641136
+      },
+      "river": {
+        "ess": 92,
+        "exposure_bb": 0.00051660052451132,
+        "pool": 49,
+        "primary": 0,
+        "prior": 280,
+        "se_sum": 159.49036258641
+      },
+      "turn": {
+        "ess": 462,
+        "exposure_bb": 0.00213703530374996,
+        "pool": 170,
+        "primary": 0,
+        "prior": 241,
+        "se_sum": 178.662981193276
+      }
+    }
+  },
+  "1539287-4": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 8.25811659735387e-06,
+    "streets": {
+      "flop": {
+        "ess": 2216,
+        "exposure_bb": 0.0117296628590861,
+        "pool": 355,
+        "primary": 82,
+        "prior": 90,
+        "se_sum": 166.505149715021
+      },
+      "preflop": {
+        "ess": 244151,
+        "exposure_bb": 0.228267005859797,
+        "pool": 159,
+        "primary": 913,
+        "prior": 36,
+        "se_sum": 186.587790521365
+      },
+      "river": {
+        "ess": 359,
+        "exposure_bb": 0.00167093997391073,
+        "pool": 110,
+        "primary": 1,
+        "prior": 213,
+        "se_sum": 143.461093948785
+      },
+      "turn": {
+        "ess": 936,
+        "exposure_bb": 0.0041868984657938,
+        "pool": 235,
+        "primary": 6,
+        "prior": 165,
+        "se_sum": 155.67349289809
+      }
+    }
+  },
+  "1539287-16": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 9.45958406806634e-06,
+    "streets": {
+      "flop": {
+        "ess": 3663,
+        "exposure_bb": 0.0186068325311467,
+        "pool": 331,
+        "primary": 144,
+        "prior": 43,
+        "se_sum": 140.796627297143
+      },
+      "preflop": {
+        "ess": 964983,
+        "exposure_bb": 0.268387497701025,
+        "pool": 148,
+        "primary": 945,
+        "prior": 16,
+        "se_sum": 148.843015131258
+      },
+      "river": {
+        "ess": 798,
+        "exposure_bb": 0.00305419054053696,
+        "pool": 172,
+        "primary": 8,
+        "prior": 141,
+        "se_sum": 125.323252486397
+      },
+      "turn": {
+        "ess": 1654,
+        "exposure_bb": 0.00790525121735268,
+        "pool": 266,
+        "primary": 29,
+        "prior": 110,
+        "se_sum": 136.048056714047
+      }
+    }
+  },
+  "1539287-64": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 7.95485082666402e-06,
+    "streets": {
+      "flop": {
+        "ess": 4678,
+        "exposure_bb": 0.0262189524503592,
+        "pool": 271,
+        "primary": 215,
+        "prior": 27,
+        "se_sum": 130.827644175276
+      },
+      "preflop": {
+        "ess": 3844091,
+        "exposure_bb": 0.307203199290832,
+        "pool": 103,
+        "primary": 1000,
+        "prior": 3,
+        "se_sum": 110.884845851688
+      },
+      "river": {
+        "ess": 1167,
+        "exposure_bb": 0.00501335881833469,
+        "pool": 201,
+        "primary": 25,
+        "prior": 90,
+        "se_sum": 110.085821887305
+      },
+      "turn": {
+        "ess": 2005,
+        "exposure_bb": 0.0108453639033986,
+        "pool": 258,
+        "primary": 73,
+        "prior": 68,
+        "se_sum": 124.997117628565
+      }
+    }
+  },
+  "5820953-1": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 7.5313182927696e-06,
+    "streets": {
+      "flop": {
+        "ess": 1461,
+        "exposure_bb": 0.00624326290044692,
+        "pool": 300,
+        "primary": 38,
+        "prior": 194,
+        "se_sum": 197.139643267718
+      },
+      "preflop": {
+        "ess": 62489,
+        "exposure_bb": 0.182332082706691,
+        "pool": 189,
+        "primary": 808,
+        "prior": 109,
+        "se_sum": 253.951258830327
+      },
+      "river": {
+        "ess": 130,
+        "exposure_bb": 0.000590279067273043,
+        "pool": 62,
+        "primary": 0,
+        "prior": 274,
+        "se_sum": 160.358111531128
+      },
+      "turn": {
+        "ess": 427,
+        "exposure_bb": 0.00167348985331118,
+        "pool": 144,
+        "primary": 1,
+        "prior": 272,
+        "se_sum": 184.490406043709
+      }
+    }
+  },
+  "5820953-4": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 7.63408578875052e-06,
+    "streets": {
+      "flop": {
+        "ess": 2288,
+        "exposure_bb": 0.012547347555527,
+        "pool": 335,
+        "primary": 85,
+        "prior": 112,
+        "se_sum": 169.993717770544
+      },
+      "preflop": {
+        "ess": 243181,
+        "exposure_bb": 0.225966803134954,
+        "pool": 155,
+        "primary": 903,
+        "prior": 49,
+        "se_sum": 186.59987590792
+      },
+      "river": {
+        "ess": 334,
+        "exposure_bb": 0.0014816284951856,
+        "pool": 127,
+        "primary": 0,
+        "prior": 211,
+        "se_sum": 149.979156355044
+      },
+      "turn": {
+        "ess": 934,
+        "exposure_bb": 0.00391699131284964,
+        "pool": 229,
+        "primary": 8,
+        "prior": 182,
+        "se_sum": 161.971211208945
+      }
+    }
+  },
+  "5820953-16": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 9.27497739645899e-06,
+    "streets": {
+      "flop": {
+        "ess": 3607,
+        "exposure_bb": 0.0193721092709755,
+        "pool": 311,
+        "primary": 164,
+        "prior": 53,
+        "se_sum": 147.479134642811
+      },
+      "preflop": {
+        "ess": 967810,
+        "exposure_bb": 0.300429892228605,
+        "pool": 119,
+        "primary": 974,
+        "prior": 19,
+        "se_sum": 138.306813887845
+      },
+      "river": {
+        "ess": 789,
+        "exposure_bb": 0.00352963012464065,
+        "pool": 170,
+        "primary": 8,
+        "prior": 153,
+        "se_sum": 128.796897609206
+      },
+      "turn": {
+        "ess": 1805,
+        "exposure_bb": 0.00749306344556391,
+        "pool": 259,
+        "primary": 30,
+        "prior": 119,
+        "se_sum": 135.338159065386
+      }
+    }
+  },
+  "5820953-64": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 9.01430729810353e-06,
+    "streets": {
+      "flop": {
+        "ess": 4527,
+        "exposure_bb": 0.0296976205532174,
+        "pool": 251,
+        "primary": 235,
+        "prior": 27,
+        "se_sum": 133.701274466014
+      },
+      "preflop": {
+        "ess": 3836916,
+        "exposure_bb": 0.330046944013387,
+        "pool": 99,
+        "primary": 1005,
+        "prior": 3,
+        "se_sum": 112.130912072568
+      },
+      "river": {
+        "ess": 1161,
+        "exposure_bb": 0.00606520872825623,
+        "pool": 210,
+        "primary": 22,
+        "prior": 88,
+        "se_sum": 111.284035550949
+      },
+      "turn": {
+        "ess": 2115,
+        "exposure_bb": 0.010619944763308,
+        "pool": 246,
+        "primary": 85,
+        "prior": 71,
+        "se_sum": 127.166308178974
+      }
+    }
+  },
+  "8376911-1": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 7.37213754930339e-06,
+    "streets": {
+      "flop": {
+        "ess": 1654,
+        "exposure_bb": 0.00666027386196478,
+        "pool": 326,
+        "primary": 27,
+        "prior": 190,
+        "se_sum": 198.117981450252
+      },
+      "preflop": {
+        "ess": 62138,
+        "exposure_bb": 0.170833235961883,
+        "pool": 180,
+        "primary": 803,
+        "prior": 123,
+        "se_sum": 254.464037318663
+      },
+      "river": {
+        "ess": 122,
+        "exposure_bb": 0.000474359791282461,
+        "pool": 53,
+        "primary": 1,
+        "prior": 285,
+        "se_sum": 161.522515174347
+      },
+      "turn": {
+        "ess": 509,
+        "exposure_bb": 0.00218454572098039,
+        "pool": 173,
+        "primary": 0,
+        "prior": 253,
+        "se_sum": 183.034248040132
+      }
+    }
+  },
+  "8376911-4": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 6.9646577393191e-06,
+    "streets": {
+      "flop": {
+        "ess": 2583,
+        "exposure_bb": 0.0113992294343493,
+        "pool": 336,
+        "primary": 81,
+        "prior": 112,
+        "se_sum": 169.11786454894
+      },
+      "preflop": {
+        "ess": 244598,
+        "exposure_bb": 0.21815779585061,
+        "pool": 158,
+        "primary": 914,
+        "prior": 38,
+        "se_sum": 183.957899472798
+      },
+      "river": {
+        "ess": 389,
+        "exposure_bb": 0.00190907117276081,
+        "pool": 114,
+        "primary": 3,
+        "prior": 215,
+        "se_sum": 144.21098844663
+      },
+      "turn": {
+        "ess": 1047,
+        "exposure_bb": 0.00455124019527906,
+        "pool": 236,
+        "primary": 8,
+        "prior": 170,
+        "se_sum": 156.709099869198
+      }
+    }
+  },
+  "8376911-16": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 7.73677398730041e-06,
+    "streets": {
+      "flop": {
+        "ess": 3118,
+        "exposure_bb": 0.0214107483897807,
+        "pool": 309,
+        "primary": 165,
+        "prior": 56,
+        "se_sum": 153.907059695335
+      },
+      "preflop": {
+        "ess": 968198,
+        "exposure_bb": 0.272500847318116,
+        "pool": 118,
+        "primary": 968,
+        "prior": 21,
+        "se_sum": 148.599261233615
+      },
+      "river": {
+        "ess": 681,
+        "exposure_bb": 0.00280140541934234,
+        "pool": 158,
+        "primary": 10,
+        "prior": 157,
+        "se_sum": 129.785306884303
+      },
+      "turn": {
+        "ess": 1803,
+        "exposure_bb": 0.008046848456894,
+        "pool": 273,
+        "primary": 36,
+        "prior": 104,
+        "se_sum": 135.734343175858
+      }
+    }
+  },
+  "8376911-64": {
+    "changes": 0,
+    "delta_bb": 0.0,
+    "hands": 960,
+    "max_tv": 9.39954882243042e-06,
+    "streets": {
+      "flop": {
+        "ess": 4047,
+        "exposure_bb": 0.0282261849458374,
+        "pool": 254,
+        "primary": 232,
+        "prior": 20,
+        "se_sum": 132.00366446357
+      },
+      "preflop": {
+        "ess": 3845173,
+        "exposure_bb": 0.323299085558156,
+        "pool": 100,
+        "primary": 996,
+        "prior": 10,
+        "se_sum": 115.298013015727
+      },
+      "river": {
+        "ess": 1085,
+        "exposure_bb": 0.00533049318694952,
+        "pool": 190,
+        "primary": 22,
+        "prior": 94,
+        "se_sum": 107.033132747366
+      },
+      "turn": {
+        "ess": 2015,
+        "exposure_bb": 0.0102852843106995,
+        "pool": 255,
+        "primary": 75,
+        "prior": 59,
+        "se_sum": 121.591222403327
+      }
+    }
+  }
+}

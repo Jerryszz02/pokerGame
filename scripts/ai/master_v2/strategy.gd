@@ -8,7 +8,7 @@ const Local := preload("res://scripts/ai/master_v2/local.gd")
 const Terminal := preload("res://scripts/ai/master_v2/terminal.gd")
 const Ranges := preload("res://scripts/ai/master_v2/ranges.gd")
 
-var mode := "local"
+var mode := "both"
 var directory := Library.DEFAULT
 
 func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary:
