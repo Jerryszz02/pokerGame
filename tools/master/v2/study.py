@@ -68,9 +68,9 @@ def screen(root, mode, seed, factor, work=5, clock=-1, cohort="screen"):
                        "--workers", "2" if clock == -1 else "1",
                        "--budget", f"{M2}={work},4", "--clock", f"{M2}={clock}"])
     config, jobs = st.plan(args)
-    tables = {} if mode in ("prior", "search") else {
+    tables = {} if mode in ("prior", "search", "local_only") else {
         p.name: sha(p) for p in sorted(directory.glob("*.bin"))}
-    require(len(tables) == (0 if mode in ("prior", "search") else 20), "Incomplete library")
+    require(len(tables) == (0 if mode in ("prior", "search", "local_only") else 20), "Incomplete library")
     config["study"] = dict(directory=str(directory), mode=mode, tables=tables)
     manifest = st.build_manifest(args, config, jobs)
     manifest["variant"] = sha(ROOT / "tests/master_v2/variant.gd")
