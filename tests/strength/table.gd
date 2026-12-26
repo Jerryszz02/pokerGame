@@ -31,6 +31,10 @@ var _group := ""
 
 func configure(options: Dictionary) -> void:
 	config = options
+	if config.has("study"):
+		OS.set_environment("POKER_STUDY_MODE", config.study.mode)
+		OS.set_environment("POKER_STUDY_LIBRARY", config.study.directory)
+		policies["master_v2"] = load("res://tests/master_v2/variant.gd")
 	for id in config.versions:
 		if not id.begins_with("legacy_") and not policies.has(id):
 			var path := "res://scripts/ai/%s/strategy.gd" % id
@@ -158,8 +162,8 @@ func play_hand(game: PokerRound, job: Dictionary, ids: Array, rotation: int, sta
 			info[key] = str(info[key])
 		row.diagnostics = info
 		var meta: Dictionary = choice.get("analysis", {})
-		for key in ["source", "hit", "mode", "shard", "pending_search", "worlds", "cuts"]:
-			if meta.has(key) and typeof(meta[key]) in [TYPE_INT, TYPE_STRING, TYPE_BOOL]:
+		for key in ["source", "hit", "mode", "shard", "pending_search", "worlds", "cuts", "ess", "blend", "off_tree", "exact", "se_bb", "ev_bb", "solver", "review", "trigger"]:
+			if meta.has(key) and typeof(meta[key]) in [TYPE_INT, TYPE_STRING, TYPE_BOOL, TYPE_FLOAT]:
 				row[key] = meta[key]
 		if choice.decision_label == "master unavailable":
 			error = "Missing or corrupt master table"
