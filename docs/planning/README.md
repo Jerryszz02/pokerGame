@@ -2,6 +2,13 @@
 
 项目为 Godot 4 + GDScript 单人德州扑克练习游戏。桌面可离线运行，规则、对手 AI、本地教练和规则文字复盘均在本地完成；联网时，回放会自动请求 Cloudflare 服务补充文字解读。
 
+## 大师优先的策略开发规划（2026-12-26）
+
+本次在仓库根目录 `.` 核对旧版并新增[两批七阶段开发计划](master-strategy.md)。**旧版归档已验证，详细计划待确认，算法实现未开始。** 计划获确认后先连续完成阶段 1–5，交付大师候选与对照报告。阶段 6–7 的向下分级与独立盲验另批执行。正式游戏仍有四档难度。
+
+- [旧版源码](https://github.com/Jerryszz02/pokerGame/tree/strategy-archive-v1)固定于 `e97362d`。核对了[正式决策](../../scripts/ai/ai_decision.gd)、[离线契约](../ai/strategy-contract.md)、[策略表](../../tests/fixtures/master/)与[评测标准](../ai/strength.md)。归档统计与恢复检查见[测试计划](test-plan.md#旧版策略恢复核验)。
+- 本次同步规划索引、技术设计与测试计划的入口。使用 plan-project-docs 的 `python3 scripts/audit_planning_docs.py --root <项目根目录>` 核对索引和本地链接，另用 `git diff --cached --check` 检查格式。没有退役文档。保留原始产品和发布范围，不变更根 README、游戏、导出或线上版本。运行行为以对应提交源码和[架构说明](../architecture.md)为准。
+
 ## v1.5.0
 
 [本次 itch.io 更新](../releases/1.5.0-devlog.md)包含八大主题收藏、任务与十手夜场、竖屏布局和手牌分享。GitHub Releases 的 v1.4.0 记录保留在下方。
@@ -40,6 +47,7 @@ AI 已有 169 类翻前范围、当手公开行动推断、加权 Monte Carlo �
 | [../releases/1.4.0.md](../releases/1.4.0.md) | v1.4.0 的构建来源、公开渠道、Devlog 和验证限制。 |
 | [../releases/2026-10-12-owner-acceptance.md](../releases/2026-10-12-owner-acceptance.md) | 本次用户完整实测反馈及证据边界。 |
 | [../itchio-release.md](../itchio-release.md) | Web 构建、浏览器存储与 itch.io 发布验收表。 |
+| [master-strategy.md](master-strategy.md) | 旧版归档、统一训练与求解、阶段 1–5 的交付条件和阶段 6–7 的分级验收。 |
 | [prd.md](prd.md) | 原型/首发需求基线，保留原始产品约束与决策背景。 |
 | [technical-design.md](technical-design.md) | 原型技术约束；规则/AI/UI 分层仍生效。 |
 | [test-plan.md](test-plan.md) | 核心、练习、语言、教练及云端服务的回归入口。 |
