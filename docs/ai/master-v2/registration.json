@@ -1,0 +1,753 @@
+{
+  "source": "e8c4cf5ea70107675e51b2a4bccdab3fa76ce4bcd9a376274e0f8669b53e6f70",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "controller": "9be30e190e56a47036b6376047e3dd6dbc8a3c537d3eb74370994cb99b859e61",
+  "tables": {
+    "6p-50bb.bin": "afff6da19bce8bf2bff1b3fc2d0bccad41cc8dd6af9c9bfaee6d83a0e816913c",
+    "3p-100bb.bin": "04c966c5c61ecced1d959bd70cded58022368be77525512e1bd774eab27ccac8",
+    "6p-100bb.bin": "1e6b1ea4a602ed17dbba72ced110de92b1d328acad72f88cdb9b549af09f54f0",
+    "4p-200bb.bin": "bbe79bb90523133b11a6a3329748bce5ac20ff20c0bb20f1faee766766766f66",
+    "3p-200bb.bin": "aa38d87afb35b06dc29c110c7056f3af2ca937e839c68ea2d975a95a97d2a6e2",
+    "4p-100bb.bin": "8b4964ee80035085248c6401f7dd622e8d84027871fca7af6890462737c07ecc",
+    "6p-200bb.bin": "3ef321b6a74fc71644a07c3fa3c9983a83dda3447c57423833a7b829758e2297",
+    "6p-10bb.bin": "fefd0c9a3ea5574526d48f7b250a4583381e9d870244b92686895fc99d99ed84",
+    "5p-200bb.bin": "f7a1a01f770b4d9c04dfd4045b0bdd57cc9b523c0128fc4b794185d294935878",
+    "3p-10bb.bin": "98f1a5c53949dc7b0d90014d117a19300a3d50662bd31cb61019c67773a0c3e8",
+    "4p-50bb.bin": "b0684c482072c2557417fed39672f68d4f2fdf7a3ed901b31a92a5f22cddbe88",
+    "2p-50bb.bin": "aef269db544d9c9e01ae7efdea55d8505104391a8b5c765a5f9299804a867136",
+    "5p-10bb.bin": "e9712f03bc98ac1a75eb7642d78b5f7ca5dc2a7271793909a4df70e0eca0f71f",
+    "2p-100bb.bin": "645105d6998d152df764b4c602d82390e592d6f31e060a949ec8138f8df1aa8a",
+    "5p-100bb.bin": "819c7895bd5dcd12f25937cd020a84a6806c60a58a030ce2129c8eaf7cd87241",
+    "2p-10bb.bin": "adea419d2158d6d8d8750c929785c332905258f3a48d9d5ff2c458df93bea580",
+    "5p-50bb.bin": "47b28aff5938ab44db49d26606e19b5e8fc2336070036ea003cce26252d4ba2e",
+    "2p-200bb.bin": "963cd149772b9b365bff4777edc386d80f89f65ec67a694d68ca2bf7d3f44a7b",
+    "3p-50bb.bin": "a7682e380986ddc9dfa9bcd52496f4e08c90cbf11c10f2d8b9f9f153151cf367",
+    "4p-10bb.bin": "1108840e15e8266bbd6ac16ef40b5220b4ff322e93f93e9a44fbc94c711394c1"
+  },
+  "archive": "e97362d01f5024182056d8ece76819795b58850d",
+  "alpha": 0.003125,
+  "weights": "equal batch, equal scenario, whole rotation per observation",
+  "stopping": "all registered deals or invalid; no interim scoring or extension",
+  "primary": "fixed M2 minus C4 individual, negative fixed-player difference at table",
+  "reversal": "one new cohort of 3 groups per cell if the aggregate fixed 95% CI is below zero",
+  "commit": "feb51ab134ebcca04b333e94e9313dae853c233a",
+  "lock": "a4c46efd4d7e6d2531a216cb2b34ff331fefef28da24befa84c2a83d4be56d34",
+  "pilot": "13e85c9e10dd8054dd9ff8f6dc59097ef208c741d34b5845ddb73b4ca089d7f7",
+  "training": {
+    "archive": "e97362d01f5024182056d8ece76819795b58850d",
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "scripts/ai/master_v2/library.gd": "26b13e64d10625f761969973cce2ce10e3078fd80f079edd90f6d231ef34bb15",
+    "scripts/ai/master_v2/state.gd": "f9bdd8bdfd2ba861db2338d5d697ef561130d8ef2286862cc49312c5b8afc783",
+    "tools/master/v2/deal.gd": "977d7d4b6333f27f5d76d6c9e7b9ec92cae7527ee84c4384250c606419c090a7",
+    "tools/master/v2/export.gd": "aa046090b1cebe3122db19bd02f1c2a4ba415f8dd1d67e8f679d78d57ca886ba",
+    "tools/master/v2/series.py": "a4c81df63aee11292bc5a2959299c907c1930c70b177595c0275d7ed05367210",
+    "tools/master/v2/train.gd": "92d8e35b9d78ab70dc68eeb9b2a2f019e1ce8b273d3d90111a2f4ad04e03059c",
+    "tools/master/v2/trainer.gd": "6ecf84f1cb25cabc83dce75407394504b362ae916031a208fd2d6b9eb654b251"
+  },
+  "initial_training": {
+    "archive": "e97362d01f5024182056d8ece76819795b58850d",
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "scripts/ai/master_v2/library.gd": "4692649de0fcf04e8194bfae139456f7a36f8cc83df35597ce1b95a7d153425f",
+    "scripts/ai/master_v2/state.gd": "f9bdd8bdfd2ba861db2338d5d697ef561130d8ef2286862cc49312c5b8afc783",
+    "tools/master/v2/deal.gd": "977d7d4b6333f27f5d76d6c9e7b9ec92cae7527ee84c4384250c606419c090a7",
+    "tools/master/v2/export.gd": "aa046090b1cebe3122db19bd02f1c2a4ba415f8dd1d67e8f679d78d57ca886ba",
+    "tools/master/v2/series.py": "a4c81df63aee11292bc5a2959299c907c1930c70b177595c0275d7ed05367210",
+    "tools/master/v2/train.gd": "a2388ad236a3ecbbac6dc06b7363a3adb4996ac48c51ee8c94908c73e3d8ec84",
+    "tools/master/v2/trainer.gd": "6ecf84f1cb25cabc83dce75407394504b362ae916031a208fd2d6b9eb654b251"
+  },
+  "parts": [
+    {
+      "name": "individual-0",
+      "workers": 2,
+      "groups": 720,
+      "rotations_per_arm": 2880,
+      "config": {
+        "matrix": "individual",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ],
+          "medium": [
+            200,
+            1
+          ],
+          "hell": [
+            27,
+            4
+          ],
+          "master": [
+            27,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard",
+          "legacy_simple",
+          "legacy_medium",
+          "legacy_hard",
+          "legacy_hell",
+          "medium",
+          "hell",
+          "master"
+        ],
+        "versions": {
+          "caller": "fixture-v1",
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_hard": "c8ab037",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27",
+          "legacy_simple": "c8ab037",
+          "legacy_hell": "c8ab037",
+          "medium": "fd9561ef941cee2b",
+          "hell": "11ffc2b9d7ec6f45",
+          "master": "85c94960ba69a62f"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "table-0",
+      "workers": 2,
+      "groups": 90,
+      "rotations_per_arm": 360,
+      "config": {
+        "matrix": "table",
+        "table": true,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ],
+          "medium": [
+            200,
+            1
+          ],
+          "hell": [
+            27,
+            4
+          ],
+          "master": [
+            27,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard",
+          "legacy_simple",
+          "legacy_medium",
+          "legacy_hard",
+          "legacy_hell",
+          "medium",
+          "hell",
+          "master"
+        ],
+        "versions": {
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27",
+          "legacy_simple": "c8ab037",
+          "legacy_hard": "c8ab037",
+          "legacy_hell": "c8ab037",
+          "medium": "fd9561ef941cee2b",
+          "hell": "11ffc2b9d7ec6f45",
+          "master": "85c94960ba69a62f"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "actual-individual-0",
+      "workers": 1,
+      "groups": 144,
+      "rotations_per_arm": 576,
+      "config": {
+        "matrix": "individual",
+        "table": false,
+        "clocks": {
+          "master_v2": 1200,
+          "hard": 600
+        },
+        "timed": true,
+        "reuse": false,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "caller": "fixture-v1",
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_hard": "c8ab037",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "actual-table-0",
+      "workers": 1,
+      "groups": 18,
+      "rotations_per_arm": 72,
+      "config": {
+        "matrix": "table",
+        "table": true,
+        "clocks": {
+          "master_v2": 1200,
+          "hard": 600
+        },
+        "timed": true,
+        "reuse": false,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "equal-individual-0",
+      "workers": 1,
+      "groups": 72,
+      "rotations_per_arm": 288,
+      "config": {
+        "matrix": "individual",
+        "table": false,
+        "clocks": {
+          "master_v2": 900,
+          "hard": 900
+        },
+        "timed": true,
+        "reuse": false,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "caller": "fixture-v1",
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_hard": "c8ab037",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "equal-table-0",
+      "workers": 1,
+      "groups": 9,
+      "rotations_per_arm": 36,
+      "config": {
+        "matrix": "table",
+        "table": true,
+        "clocks": {
+          "master_v2": 900,
+          "hard": 900
+        },
+        "timed": true,
+        "reuse": false,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-hard-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "hard": "05b6dd49e3c1f93a",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-legacy_simple-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "legacy_simple"
+        ],
+        "versions": {
+          "legacy_simple": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-legacy_medium-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "legacy_medium"
+        ],
+        "versions": {
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-legacy_hard-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "legacy_hard"
+        ],
+        "versions": {
+          "legacy_hard": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-legacy_hell-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "legacy_hell"
+        ],
+        "versions": {
+          "legacy_hell": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-medium-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "medium": [
+            200,
+            1
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "medium"
+        ],
+        "versions": {
+          "master_v2": "a5caebd3da804c27",
+          "medium": "fd9561ef941cee2b"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-hell-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hell": [
+            27,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hell"
+        ],
+        "versions": {
+          "hell": "11ffc2b9d7ec6f45",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "duel-master-0",
+      "workers": 2,
+      "groups": 8,
+      "rotations_per_arm": 16,
+      "config": {
+        "matrix": "duel",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "master": [
+            27,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "master"
+        ],
+        "versions": {
+          "master": "85c94960ba69a62f",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "stress-0",
+      "workers": 2,
+      "groups": 48,
+      "rotations_per_arm": 192,
+      "config": {
+        "matrix": "stress",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "caller": "fixture-v1",
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_hard": "c8ab037",
+          "legacy_medium": "c8ab037",
+          "legacy_simple": "c8ab037",
+          "master_v2": "a5caebd3da804c27",
+          "pressure": "fixture-v1"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "reset",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "match-0",
+      "workers": 2,
+      "groups": 2,
+      "rotations_per_arm": 8,
+      "config": {
+        "matrix": "custom",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_medium": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "match",
+        "hero_style": "Balanced"
+      }
+    },
+    {
+      "name": "night-0",
+      "workers": 2,
+      "groups": 2,
+      "rotations_per_arm": 8,
+      "config": {
+        "matrix": "custom",
+        "table": false,
+        "clocks": {},
+        "timed": false,
+        "reuse": true,
+        "budgets": {
+          "master_v2": [
+            13,
+            4
+          ],
+          "hard": [
+            32,
+            4
+          ]
+        },
+        "arms": [
+          "master_v2",
+          "hard"
+        ],
+        "versions": {
+          "hard": "05b6dd49e3c1f93a",
+          "legacy_hard": "c8ab037",
+          "master_v2": "a5caebd3da804c27"
+        },
+        "samples": 64,
+        "depth": 4,
+        "time_ms": -1,
+        "counts": true,
+        "mode": "night",
+        "hero_style": "Balanced"
+      }
+    }
+  ]
+}

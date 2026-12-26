@@ -24,6 +24,7 @@ done
 python3 tools/master/v2/study.py "$out"
 python3 tools/master/v2/solver_study.py "$out"
 python3 tools/master/v2/confirm.py "$out"
+python3 tools/master/v2/confirm.py "$out"
 ```
 
 训练可先加 `--through 1` 做容量检查。再次运行同一命令并提高目标可续训。训练的并发单位是独立的种子与桌型，每个进程只写自己的分片。每 24,576 手牌、达到目标或四小时上限后原子切换保存槽。两个槽有独立的尺寸和校验摘要。恢复时优先选择同种子、同版本、同配置下迭代数最高的完整槽。控制器自动续下一段，保留每档的独立副本。不同代码版本要使用不同目录。不要在计时对战期间运行训练或另一场评测。

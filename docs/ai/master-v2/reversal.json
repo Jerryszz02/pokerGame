@@ -1,0 +1,307 @@
+{
+  "pilot": false,
+  "samples": 13,
+  "source": "e8c4cf5ea70107675e51b2a4bccdab3fa76ce4bcd9a376274e0f8669b53e6f70",
+  "lock": "b1755cbb6f9456710ab99026b4acf9ac67d28866afc7f8911491b3b0455cfa0b",
+  "estimates": {
+    "reverse-individual/hard": {
+      "mean": -68.74421296296292,
+      "ci95": [
+        -499.5050636574072,
+        359.50564236111103
+      ],
+      "cells": {
+        "2p-50bb-s0": -83.33333333333333,
+        "2p-50bb-s1": 959.1666666666666,
+        "2p-50bb-s2": -912.5,
+        "2p-50bb-s3": -589.1666666666666,
+        "2p-100bb-s0": -2124.1666666666665,
+        "2p-100bb-s1": -208.33333333333334,
+        "2p-100bb-s2": 1825.0,
+        "2p-100bb-s3": -4908.333333333333,
+        "4p-50bb-s0": -395.4166666666667,
+        "4p-50bb-s1": 1719.1666666666667,
+        "4p-50bb-s2": -1117.0833333333333,
+        "4p-50bb-s3": -9.16666666666651,
+        "4p-100bb-s0": 1548.75,
+        "4p-100bb-s1": 581.6666666666666,
+        "4p-100bb-s2": 1453.75,
+        "4p-100bb-s3": -2357.9166666666665,
+        "6p-50bb-s0": 232.22222222222226,
+        "6p-50bb-s1": -527.7777777777778,
+        "6p-50bb-s2": -1532.7777777777778,
+        "6p-50bb-s3": -532.4999999999998,
+        "6p-100bb-s0": 320.5555555555557,
+        "6p-100bb-s1": 133.61111111111117,
+        "6p-100bb-s2": -51.66666666666663,
+        "6p-100bb-s3": 4926.388888888889
+      }
+    },
+    "reverse-individual/hell": {
+      "mean": 174.42708333333331,
+      "ci95": [
+        -168.279369212963,
+        513.7909432870367
+      ],
+      "cells": {
+        "2p-50bb-s0": 175.0,
+        "2p-50bb-s1": -872.5,
+        "2p-50bb-s2": -295.0,
+        "2p-50bb-s3": -476.6666666666666,
+        "2p-100bb-s0": -2132.5,
+        "2p-100bb-s1": 1450.0,
+        "2p-100bb-s2": -527.5,
+        "2p-100bb-s3": -1633.3333333333333,
+        "4p-50bb-s0": -948.75,
+        "4p-50bb-s1": 645.8333333333334,
+        "4p-50bb-s2": -635.0,
+        "4p-50bb-s3": 1122.0833333333335,
+        "4p-100bb-s0": 1247.0833333333333,
+        "4p-100bb-s1": 1607.5,
+        "4p-100bb-s2": 3032.0833333333335,
+        "4p-100bb-s3": -182.91666666666666,
+        "6p-50bb-s0": 87.49999999999993,
+        "6p-50bb-s1": -466.66666666666674,
+        "6p-50bb-s2": -764.4444444444445,
+        "6p-50bb-s3": 2395.5555555555557,
+        "6p-100bb-s0": -1661.6666666666665,
+        "6p-100bb-s1": -1166.3888888888891,
+        "6p-100bb-s2": -39.16666666666664,
+        "6p-100bb-s3": 4226.11111111111
+      }
+    }
+  },
+  "groups": {
+    "reverse-individual": 72
+  },
+  "seconds": {
+    "reverse-individual": 248.28751500000004
+  },
+  "scores": {
+    "reverse-individual/master_v2": 589.3807870370371,
+    "reverse-individual/hard": 658.125,
+    "reverse-individual/hell": 414.9537037037037
+  },
+  "events": {
+    "reverse-individual/master_v2": {
+      "decisions": 560,
+      "reraise_spots": 70,
+      "unexpected": 74,
+      "rollout": 310,
+      "pending": 0,
+      "source/primary": 184,
+      "fallback/none": 560,
+      "source/prior": 175,
+      "source/pool": 201,
+      "base": 250,
+      "shove": 49,
+      "shove_net_bb": 2045.6,
+      "shove_loss_bb": -1350.0,
+      "call_off": 27,
+      "call_off_net_bb": 592.75,
+      "call_off_loss_bb": -950.0
+    },
+    "reverse-individual/hard": {
+      "decisions": 484,
+      "reraise_spots": 47,
+      "unexpected": 0,
+      "base": 484,
+      "pending": 0,
+      "source/unspecified": 484,
+      "fallback/none": 484,
+      "shove": 20,
+      "shove_net_bb": 2006.05,
+      "shove_loss_bb": -350.0,
+      "call_off": 13,
+      "call_off_net_bb": 182.45,
+      "call_off_loss_bb": -450.0
+    },
+    "reverse-individual/hell": {
+      "decisions": 552,
+      "reraise_spots": 67,
+      "unexpected": 0,
+      "base": 552,
+      "pending": 0,
+      "source/unspecified": 552,
+      "fallback/none": 543,
+      "fallback/hell_rollout": 9,
+      "call_off": 39,
+      "call_off_net_bb": 459.15,
+      "call_off_loss_bb": -1300.0,
+      "shove": 6,
+      "shove_net_bb": 170.8,
+      "shove_loss_bb": -100.0
+    }
+  },
+  "worst": {
+    "reverse-individual/hell/call_off": {
+      "net": -100.0,
+      "part": "reverse-individual-0",
+      "group": "g0000017",
+      "rotation": 1,
+      "hand": 1,
+      "seat": 0,
+      "street": "flop",
+      "action": "call",
+      "paid": 1954,
+      "pot": 2046,
+      "board": [
+        {
+          "rank": 7,
+          "suit": "C"
+        },
+        {
+          "rank": 11,
+          "suit": "S"
+        },
+        {
+          "rank": 13,
+          "suit": "H"
+        }
+      ],
+      "source": null,
+      "solver": null
+    },
+    "reverse-individual/master_v2/shove": {
+      "net": -100.0,
+      "part": "reverse-individual-0",
+      "group": "g0000021",
+      "rotation": 0,
+      "hand": 1,
+      "seat": 0,
+      "street": "preflop",
+      "action": "all_in",
+      "paid": 1990,
+      "pot": 30,
+      "board": [],
+      "source": "primary",
+      "solver": "rollout"
+    },
+    "reverse-individual/master_v2/call_off": {
+      "net": -100.0,
+      "part": "reverse-individual-0",
+      "group": "g0000013",
+      "rotation": 0,
+      "hand": 1,
+      "seat": 0,
+      "street": "flop",
+      "action": "call",
+      "paid": 1953,
+      "pot": 2047,
+      "board": [
+        {
+          "rank": 12,
+          "suit": "S"
+        },
+        {
+          "rank": 4,
+          "suit": "D"
+        },
+        {
+          "rank": 12,
+          "suit": "D"
+        }
+      ],
+      "source": "prior",
+      "solver": "rollout"
+    },
+    "reverse-individual/hard/call_off": {
+      "net": -100.0,
+      "part": "reverse-individual-0",
+      "group": "g0000017",
+      "rotation": 1,
+      "hand": 1,
+      "seat": 0,
+      "street": "flop",
+      "action": "call",
+      "paid": 1980,
+      "pot": 2020,
+      "board": [
+        {
+          "rank": 7,
+          "suit": "C"
+        },
+        {
+          "rank": 11,
+          "suit": "S"
+        },
+        {
+          "rank": 13,
+          "suit": "H"
+        }
+      ],
+      "source": null,
+      "solver": null
+    },
+    "reverse-individual/hard/shove": {
+      "net": -100.0,
+      "part": "reverse-individual-0",
+      "group": "g0000022",
+      "rotation": 1,
+      "hand": 1,
+      "seat": 0,
+      "street": "turn",
+      "action": "all_in",
+      "paid": 1945,
+      "pot": 110,
+      "board": [
+        {
+          "rank": 7,
+          "suit": "H"
+        },
+        {
+          "rank": 5,
+          "suit": "C"
+        },
+        {
+          "rank": 2,
+          "suit": "D"
+        },
+        {
+          "rank": 5,
+          "suit": "S"
+        }
+      ],
+      "source": null,
+      "solver": null
+    },
+    "reverse-individual/hell/shove": {
+      "net": -100.0,
+      "part": "reverse-individual-0",
+      "group": "g0000022",
+      "rotation": 1,
+      "hand": 1,
+      "seat": 0,
+      "street": "river",
+      "action": "all_in",
+      "paid": 1920,
+      "pot": 160,
+      "board": [
+        {
+          "rank": 7,
+          "suit": "H"
+        },
+        {
+          "rank": 5,
+          "suit": "C"
+        },
+        {
+          "rank": 2,
+          "suit": "D"
+        },
+        {
+          "rank": 5,
+          "suit": "S"
+        },
+        {
+          "rank": 14,
+          "suit": "D"
+        }
+      ],
+      "source": null,
+      "solver": null
+    }
+  },
+  "sessions": {},
+  "timing": {}
+}
