@@ -4,6 +4,8 @@ const Policy := preload("res://scripts/ai/master/policy.gd")
 const State := preload("res://scripts/ai/master_v2/state.gd")
 const Library := preload("res://scripts/ai/master_v2/library.gd")
 
+const Rollout := preload("res://scripts/ai/master_v2/rollout.gd")
+
 var mode := "table"
 var directory := Library.DEFAULT
 
@@ -23,4 +25,10 @@ func decide(game: PokerRound, seat: int, budget: AiStrategyBudget) -> Dictionary
 	var choice: Dictionary = opts.actions[Policy.choose(weights, draw)].duplicate()
 	choice.decision_label = "M2 base"
 	choice.analysis = meta
+	if mode in ["search", "both"] and budget.max_depth > 0 and budget.max_samples > 1:
+		meta.trigger = Rollout.Search.critical(game, row.desc, weights)
+		if not meta.trigger.is_empty():
+			if budget.checkpoint(choice, 1, 0):
+				Rollout.run(game, seat, budget, data, opts, weights, draw, meta)
+			return {}
 	return choice
