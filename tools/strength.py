@@ -213,7 +213,7 @@ def run_worker(a, config, jobs, index, limit_ms):
 
 def fingerprint():
     digest = hashlib.sha256()
-    for folder in ("scripts", "tests/strength", "tests/fixtures/master"):
+    for folder in ("scripts", "tests/strength", "tests/fixtures/master", "tests/fixtures/master_v2"):
         for path in sorted((ROOT / folder).rglob("*")):
             if path.is_file() and path.suffix != ".uid":
                 digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0")
