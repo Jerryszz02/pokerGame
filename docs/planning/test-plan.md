@@ -186,6 +186,15 @@ Windows/macOS 构建和自检进入 `.github/workflows/desktop.yml`；CI 是否�
 
 `tests/localization_test.gd`、`tests/localization_ui_probe.gd`、`tests/audio_test.gd` 和 `tests/profile_save_debounce_test.gd` 已接入 `tools/verify.py`，覆盖翻译模板参数、语言切换/持久化、旧记录展示、音频资源与独立音量及保存防抖。导出后的资源检查与浏览器实际播放仍单独验证，命令和听感边界见 [Runbook](../runbook.md#中英文与音频)。
 
+## 旧版策略恢复核验
+
+2026-12-26 从 [strategy-archive-v1](https://github.com/Jerryszz02/pokerGame/archive/refs/tags/strategy-archive-v1.zip) 下载并解压源码。逐文件核对 `e97362d` 的 798 个跟踪文件及 10 份大师运行表各自的 SHA-256 清单。以下检查在该副本、独立用户目录和 Godot 4.7.2 下通过。
+
+- 先运行 `"$GODOT" --headless --path . --import`。随后以 `"$GODOT" --headless --path . -s tests/<入口>.gd` 执行 `ai_foundation_test`、`strength_test`、`medium/strategy_test`、`hard/checks`、`solver_test`、`hell_test`、`master/training_test`、`master/table_test`、`master/strategy_test` 和 `test_runner`。
+- 导出 `GODOT` 指向同一引擎，运行 `python3 tools/test_strength.py -v`，13 项通过。复跑环境与职责见[评测手册](../ai/strength.md)。
+
+此次验证旧版可恢复且回归通过。新大师的强度和五档排序仍需按[两批开发计划](master-strategy.md)分别验收，没有改动正式难度。
+
 ## 算法与教练回归
 
 Godot 回归与本机服务测试已接入 `tools/verify.py`；Worker 使用独立的 `Coach Worker checks` CI。测试使用隔离数据和固定种子/提供方响应，验证实现边界；线上服务、听感和跨平台体验仍独立验收。
