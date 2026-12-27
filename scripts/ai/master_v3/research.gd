@@ -60,6 +60,8 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	if options.get("late_only",false):
 		advanced = advanced and g.active_player_count()==2 and g.stage in ["turn","river"]
 	solver.streets = mini(4,budget.max_depth) if advanced else 1
+	if options.get("realize",false) and preload("res://scripts/ai/master_v3/continuation.gd").needs_turn(g,s):
+		solver.streets = mini(2,budget.max_depth)
 	var sizes := [0.0,0.35,0.55,0.72,1.0,1.45] if advanced else [0.0,0.55,1.0]
 	solver.solve(g,budget,Search.ActionTree.actions(g,sizes))
 	return {}
