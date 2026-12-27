@@ -52,8 +52,13 @@ func hidden(g: PokerRound, point: Dictionary, i: int, job: Dictionary) -> Dictio
 	return {"tag":tag,"same":true,"decision":str(a).sha256_text()}
 
 func loss(g: PokerRound, point: Dictionary, job: Dictionary) -> Dictionary:
-	var moves := Search.ActionTree.actions(g,[0.0,0.35,0.55,0.72,1.0,1.45])
+	var moves := Search.ActionTree.actions(g,[0.0,1.0/3,0.35,0.55,2.0/3,0.72,1.0,1.45,1.5])
 	var actions := {}
+	if g.stage == "preflop":
+		var base := M3.Pre.decide(g,g.current_player_index,PersonalityProfiles.normalize_profile({}),{},0.0)
+		var move := {"action_type":base.action_type,"amount":base.amount}
+		if not moves.has(move):
+			moves.append(move)
 	for id in ["hard","master_v2"]:
 		var a: Dictionary = point[id]
 		a.amount = int(a.amount)
