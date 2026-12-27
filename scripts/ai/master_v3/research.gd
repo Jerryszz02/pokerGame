@@ -56,6 +56,8 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	var solver: Search = preload("res://scripts/ai/master_v3/paired.gd").new() if options.get("pooled",false) else Search.new()
 	if options.get("integrate",false) and g.stage == "river":
 		solver = preload("res://scripts/ai/master_v3/river.gd").new()
+	if options.get("allocation",false):
+		solver.work_limit = preload("res://scripts/ai/master_v3/allocation.gd").limit(g,s,budget.max_samples)
 	solver.ranges = model
 	solver.verify = options.get("verify",true)
 	var advanced: bool = options.get("deep",false)

@@ -4,7 +4,7 @@ const ActionTree := preload("res://scripts/ai/solver/action_tree.gd")
 var verify := true
 var streets := 1
 var ranges = null
-var values := []
+var work_limit := 0
 var worlds := 0
 
 static func cost(g: PokerRound, a: Dictionary) -> int:
@@ -67,7 +67,7 @@ func publish(rows: Array, budget: AiStrategyBudget, checked: bool) -> bool:
 	return budget.checkpoint(pick,worlds+1,streets)
 
 func solve(g: PokerRound, budget: AiStrategyBudget, moves: Array) -> void:
-	var limit := budget.max_samples - 1
+	var limit := (mini(work_limit,budget.max_samples) if work_limit>0 else budget.max_samples) - 1
 	if limit < 4:
 		return
 	var review := RandomNumberGenerator.new()
