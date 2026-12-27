@@ -8,7 +8,7 @@
 
 桌上最多坐五名 AI 对手。你可以稳一点，等好牌再出手；也可以加注施压，看看谁愿意跟到底。至于全下之后会发生什么，得等牌翻开才知道。
 
-**[去 itch.io 游玩或下载](https://jerryszz02.itch.io/poker-game)** · **[GitHub 下载](https://github.com/Jerryszz02/pokerGame/releases/latest)**
+**[去 itch.io 游玩或下载 v1.5.0](https://jerryszz02.itch.io/poker-game)** · **[去 GitHub 下载 v1.4.0](https://github.com/Jerryszz02/pokerGame/releases/tag/v1.4.0)**
 
 **单人离线 · 1 至 5 名 AI 对手 · 四档难度 · 中英文界面**
 
