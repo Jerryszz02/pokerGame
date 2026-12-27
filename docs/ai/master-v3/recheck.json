@@ -1,0 +1,175 @@
+{
+  "cells": {
+    "recheck-counter/4/50/legacy_hard/Balanced": {
+      "hard": [
+        -51.0,
+        -769.27,
+        667.27
+      ],
+      "master_v2": [
+        -240.25,
+        -1129.634,
+        649.134
+      ]
+    },
+    "recheck-counter/4/50/legacy_hard/CallingStation": {
+      "hard": [
+        -225.375,
+        -695.624,
+        244.874
+      ],
+      "master_v2": [
+        -244.125,
+        -1146.836,
+        658.586
+      ]
+    },
+    "recheck-counter/4/50/legacy_medium/TightAggressive": {
+      "hard": [
+        -231.25,
+        -745.079,
+        282.579
+      ],
+      "master_v2": [
+        90.625,
+        -460.372,
+        641.622
+      ]
+    },
+    "recheck-equal/6/50/legacy_medium/all": {
+      "hard": [
+        -188.417,
+        -525.198,
+        148.364
+      ]
+    },
+    "recheck-single/4/50/legacy_hard/all": {
+      "hard": [
+        196.5,
+        -435.866,
+        828.866
+      ],
+      "master_v2": [
+        135.875,
+        -524.289,
+        796.039
+      ]
+    },
+    "recheck-single/4/50/legacy_medium/all": {
+      "hard": [
+        274.625,
+        -350.76,
+        900.01
+      ],
+      "master_v2": [
+        -58.875,
+        -936.859,
+        819.109
+      ]
+    },
+    "recheck-single/4/50/medium/all": {
+      "hard": [
+        -40.625,
+        -548.956,
+        467.706
+      ],
+      "master_v2": [
+        25.875,
+        -688.88,
+        740.63
+      ]
+    },
+    "recheck-single/6/100/medium/all": {
+      "hard": [
+        408.083,
+        -99.154,
+        915.321
+      ],
+      "master_v2": [
+        494.583,
+        -920.768,
+        1909.935
+      ]
+    },
+    "recheck-stress/4/200/legacy_medium/all": {
+      "hard": [
+        -315.25,
+        -1369.061,
+        738.561
+      ]
+    },
+    "recheck-table/4/50/legacy_hard/Balanced": {
+      "hard": [
+        312.625,
+        -107.427,
+        732.677
+      ],
+      "master_v2": [
+        594.25,
+        -438.231,
+        1626.731
+      ]
+    },
+    "recheck-table/4/50/legacy_hard/CallingStation": {
+      "hard": [
+        569.75,
+        -76.739,
+        1216.239
+      ],
+      "master_v2": [
+        652.875,
+        -167.79,
+        1473.54
+      ]
+    },
+    "recheck-table/4/50/legacy_hard/Rock": {
+      "hard": [
+        -1.75,
+        -350.166,
+        346.666
+      ],
+      "master_v2": [
+        -59.75,
+        -1074.504,
+        955.004
+      ]
+    },
+    "recheck-table/4/50/legacy_medium/Balanced": {
+      "hard": [
+        -381.375,
+        -842.528,
+        79.778
+      ],
+      "master_v2": [
+        -395.875,
+        -1167.641,
+        375.891
+      ]
+    },
+    "recheck-table/4/50/legacy_medium/CallingStation": {
+      "hard": [
+        107.75,
+        -509.964,
+        725.464
+      ],
+      "master_v2": [
+        238.0,
+        -725.272,
+        1201.272
+      ]
+    },
+    "recheck-table/4/50/legacy_medium/Rock": {
+      "hard": [
+        -41.0,
+        -318.707,
+        236.707
+      ],
+      "master_v2": [
+        -26.625,
+        -789.439,
+        736.189
+      ]
+    }
+  },
+  "seconds": 651.409
+}

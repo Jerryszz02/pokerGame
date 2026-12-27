@@ -1,0 +1,70 @@
+{
+  "original": {
+    "alpha": 0.0010416666666666667,
+    "estimated_jsonl_mib": 303.3,
+    "groups": {
+      "duel": 87904,
+      "equal": 103440,
+      "free": 494,
+      "night": 988,
+      "single": 312960,
+      "table": 312096
+    },
+    "hours": {
+      "duel": 14.74,
+      "equal": 113.12,
+      "free": 5.34,
+      "night": 4.47,
+      "single": 449.75,
+      "table": 274.34
+    },
+    "per_batch_per_cell": {
+      "duel": 21976,
+      "equal": 1293,
+      "free": 247,
+      "held": 3410,
+      "m2": 3912,
+      "night": 494,
+      "single": 1264,
+      "table": 26008
+    },
+    "shared_single": 3912,
+    "single_hands_three_arms": 3755520,
+    "table_hands_three_arms": 3745152,
+    "total_hours": 861.76
+  },
+  "standard": {
+    "alpha": 0.0010416666666666667,
+    "estimated_jsonl_mib": 77.3,
+    "groups": {
+      "duel": 21976,
+      "equal": 25920,
+      "free": 494,
+      "night": 988,
+      "single": 78240,
+      "table": 78024
+    },
+    "hours": {
+      "duel": 3.69,
+      "equal": 28.35,
+      "free": 5.34,
+      "night": 4.47,
+      "single": 112.44,
+      "table": 68.58
+    },
+    "per_batch_per_cell": {
+      "duel": 5494,
+      "equal": 324,
+      "free": 247,
+      "held": 853,
+      "m2": 978,
+      "night": 494,
+      "single": 316,
+      "table": 6502
+    },
+    "shared_single": 978,
+    "single_hands_three_arms": 938880,
+    "table_hands_three_arms": 936288,
+    "total_hours": 222.87
+  }
+}
