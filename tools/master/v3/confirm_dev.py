@@ -4,12 +4,11 @@ Does not implement registration or issue a formal challenge score.
 import argparse
 from collections import defaultdict
 import json
-import math
 from pathlib import Path
 import statistics as st
 
 from batch import run
-from report import read, arena
+from report import read, arena, interval
 from study import design
 
 
@@ -22,7 +21,9 @@ def summarize(rows):
         cell = (n,bb,pool,style if split.endswith("table") else "all")
         groups[split,cell].append(row["scores"])
     starts = sorted(set(split for split,_ in groups))
-    if len(starts)!=2 or len({len(x) for x in groups.values()})!=1:
+    if (len(starts)!=2 or len({len(x) for x in groups.values()})!=1 or
+        {k for b,k in groups if b==starts[0]} != {k for b,k in groups if b==starts[1]} or
+        len({r["stream"] for r in rows})!=len(rows)):
         raise ValueError("Require equally sized complete development batches")
     result = {"groups":len(rows),"timing":arena(rows)["candidate"]}
     for other in rows[0]["scores"]:
@@ -43,7 +44,8 @@ def summarize(rows):
         result[other] = {"mean":st.mean(batch),"batch":batch,
              "ci95":np.quantile(total/len(groups),[.025,.975]).tolist(),
              "by_pool":{k:st.mean(v) for k,v in by_pool.items()},
-             "cells":{k:{"mean":st.mean(v),"sd":st.stdev(v),"n":len(v)} for k,v in cells.items()}}
+             "cells":{k:{"mean":st.mean(v),"sd":st.stdev(v),"n":len(v),
+                         "ci95":interval(v)[1:]} for k,v in cells.items()}}
     return result
 
 

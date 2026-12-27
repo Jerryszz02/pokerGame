@@ -2,7 +2,6 @@
 import argparse
 from collections import defaultdict
 import json
-import math
 from pathlib import Path
 import statistics as st
 
@@ -43,7 +42,9 @@ def probe(root,name,arm,count,deadline):
             for k in ("hard","candidate"):
                 data[kind][k] = {"win":st.mean(r["scores"][k] for r in selected),
                                 "hands":st.mean(h for r in selected for h in r["hands"][k]),
-                                "early":st.mean(h for r in selected for h in r["early"][k])}
+                                "early":st.mean(h for r in selected for h in r["early"][k]),
+                                "early_hands":sorted(h for r in selected for h,e in
+                                    zip(r["hands"][k],r["early"][k]) if e)}
     (root/name/"summary.json").write_text(json.dumps(data,indent=2)+"\n")
     print(data)
 

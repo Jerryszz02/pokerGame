@@ -57,7 +57,11 @@ func public_range() -> bool:
 		g.deck.cards.reverse()
 		for j in g.players.size():
 			if j != s:
+				var previous: Array = g.players[j].hole_cards
 				g.players[j].hole_cards = g.deck.draw(2)
+				g.deck.cards.append_array(previous)
+		if not Bank.Arena.valid_deck(g):
+			return false
 		var b := AiDecision.decide_offline(g,s,req)
 		a.diagnostics.erase("elapsed_us")
 		b.diagnostics.erase("elapsed_us")

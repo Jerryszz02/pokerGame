@@ -44,7 +44,7 @@ def run(folder, spec, deadline, chunk):
     def work(task):
         path, job = task
         stamp = path.with_suffix(".sha")
-        if path.exists() and stamp.exists():
+        if path.exists() and stamp.exists() and path.with_suffix(".seconds").exists():
             if digest(path) != stamp.read_text():
                 raise ValueError(f"Corrupt checkpoint {path}")
             return
