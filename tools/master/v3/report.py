@@ -37,9 +37,11 @@ def interval(values):
 
 def policy_value(row, ref, arm):
     mix = row.get("mixtures",{}).get(arm,[[row["actions"][arm],1]])
+    if any(int(j) != j or not 0 <= j < len(ref["values"]) or not 0 <= p <= 1 for j,p in mix):
+        raise ValueError("Invalid action index or probability")
     if abs(sum(p for _,p in mix)-1)>1e-7:
         raise ValueError("Invalid action distribution")
-    return sum(ref["values"][j]*p for j,p in mix)
+    return sum(ref["values"][int(j)]*p for j,p in mix)
 
 
 def loss(group):
