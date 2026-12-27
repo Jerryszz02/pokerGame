@@ -32,6 +32,16 @@ def run(folder, spec, deadline, chunk):
             if arm.get("table"):
                 inputs.add(Path(arm["table"]))
     lock = dict(inputs={str(p):digest(p) for p in inputs},spec=spec, chunk=chunk, sources={str(p.relative_to(ROOT)): digest(p) for p in sources})
+    runtime = os.getenv("M3_LAB")
+    if runtime:
+        binary = Path(runtime).resolve() / "Godot"
+        build = json.loads((binary.parent / "lab.json").read_text())
+        if timed and build["fixed_only"]:
+            raise ValueError("Timed runs require the original evaluator")
+        if digest(binary)!=build["binary"] or digest(binary.with_suffix(".pck"))!=build["pack"]:
+            raise ValueError("Changed lab runtime")
+        lock["sources"] = build["sources"]
+        lock["runtime"] = {k:v for k,v in build.items() if k!="sources"}
     if manifest.exists() and json.loads(manifest.read_text()) != lock:
         raise ValueError("Changed code or jobs. Use a new output directory")
     manifest.write_text(json.dumps(lock, sort_keys=True))
@@ -54,8 +64,12 @@ def run(folder, spec, deadline, chunk):
         temp = path.with_suffix(".tmp")
         cmd = [ENGINE, "--headless", "--path", str(ROOT), "-s", f"tools/master/v3/{entry}.gd",
                "--", json.dumps(job), str(temp)]
+        env = None
+        if runtime:
+            cmd = [str(binary), "--headless", "--", json.dumps(job), str(temp)]
+            env = dict(os.environ,M3_ENTRY=f"tools/master/v3/{entry}.gd")
         start = time.monotonic()
-        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        proc = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True, timeout=min(left, 900))
         if proc.returncode or "ERROR:" in proc.stdout or "PASS " not in proc.stdout:
             raise RuntimeError(proc.stdout[-2000:])
