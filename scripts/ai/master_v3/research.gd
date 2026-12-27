@@ -53,7 +53,7 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 		return base
 	if not budget.checkpoint(base,1,0):
 		return {}
-	var solver := Search.new()
+	var solver: Search = preload("res://scripts/ai/master_v3/paired.gd").new() if options.get("pooled",false) else Search.new()
 	solver.ranges = model
 	solver.verify = options.get("verify",true)
 	var advanced: bool = options.get("deep",false)
