@@ -20,6 +20,10 @@ func _initialize() -> void:
 func run_one(job: Dictionary, i: int) -> Dictionary:
 	if job.get("kind") == "bank":
 		return preload("res://tools/master/v3/bank.gd").sample(arena, job.split, i, job.get("stress",false))
+	for id in job.get("policies",{}):
+		arena.policies[id] = load(job.policies[id])
+		arena.config.versions[id] = "m3-" + id
+		arena.config.budgets[id] = [int(job.samples),4]
 	arena.config.table = job.get("table", false)
 	arena.config.time_ms = int(job.get("ms", -1))
 	arena.config.timed = arena.config.time_ms >= 0
