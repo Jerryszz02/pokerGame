@@ -6,7 +6,7 @@
 
 A free, single-player Texas Hold’em game for browsers, Windows and macOS. Desktop downloads work offline. Sit down with up to five AI opponents, read the table, and decide when to fold, call, or put your whole stack on the line.
 
-**[Play or download on itch.io](https://jerryszz02.itch.io/poker-game)** · **[Download on GitHub](https://github.com/Jerryszz02/pokerGame/releases/latest)**
+**[Play or download v1.5.0 on itch.io](https://jerryszz02.itch.io/poker-game)** · **[Download v1.4.0 on GitHub](https://github.com/Jerryszz02/pokerGame/releases/tag/v1.4.0)**
 
 **Single player · 1–5 AI opponents · Four difficulty levels · English / Simplified Chinese**
 
