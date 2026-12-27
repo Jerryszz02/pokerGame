@@ -26,6 +26,7 @@ func _initialize() -> void:
 	if job.has("bank"):
 		lines = FileAccess.get_file_as_string(job.bank).split("\n",false)
 		targets = FileAccess.get_file_as_string(job.reference).split("\n",false)
+	arena.config.reuse = true
 	arena.config.table = job.get("table",false)
 	arena.config.time_ms = int(job.get("ms",-1))
 	arena.config.timed = arena.config.time_ms >= 0

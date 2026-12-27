@@ -36,14 +36,25 @@ def forecast(root, name, count, deadline):
 def compare(root, name, arms, count, deadline, mode="single", ms=-1, controls=None, chunk=4):
     if controls is None:
         controls = ["hard"]
-    if mode == "points":
+    if mode in ("points","points4"):
         target = root/"reference.jsonl"
         if not target.exists():
             data,_ = read(root/"reference")
             target.write_text("".join(json.dumps(r)+"\n" for r in data))
+        bank = root/"points.jsonl"
+        if mode=="points4":
+            points = [json.loads(x) for x in bank.open()]
+            refs = [json.loads(x) for x in target.open()]
+            if len(points)!=len(refs):
+                raise ValueError("Inconsistent bank")
+            selected = [(x,r) for x,r in zip(points,refs) if x["n"]==4 and x["bb"]==50]
+            bank,target = root/"points4.jsonl",root/"reference4.jsonl"
+            for i,path in enumerate((bank,target)):
+                path.write_text("".join(json.dumps(pair[i])+"\n" for pair in selected))
+            count = len(selected)
         if count>sum(1 for _ in target.open()):
             raise ValueError("No duplicate points")
-        jobs = [dict(bank=str(root/"points.jsonl"),reference=str(target),count=count,arms=arms)]
+        jobs = [dict(bank=str(bank),reference=str(target),count=count,arms=arms)]
         chunk = 32
     else:
         jobs = []
@@ -66,7 +77,7 @@ def compare(root, name, arms, count, deadline, mode="single", ms=-1, controls=No
     for key,r in data.items():
         if not isinstance(r,dict):
             continue
-        if mode=="points":
+        if mode in ("points","points4"):
             print(name,key,{arm:r[arm]["pooled"] for arm in arms if arm in r})
         else:
             print(name,key,{arm:r[arm]["vs_hard"] for arm in arms})

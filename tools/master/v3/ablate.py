@@ -5,6 +5,7 @@ import json
 import statistics as st
 
 from trial import compare
+from report import read, loss
 from learn import SEEDS
 
 
@@ -40,15 +41,19 @@ def ablate(root, name, count, base, deadline):
             key = f"{method}-{seed}-{level}"
             arms[key] = dict(settings[key],search=True)
     review = compare(root,name+"-paired",arms,count,deadline)
-    points = compare(root,name+"-loss",arms,3191,deadline,"points")
+    compare(root,name+"-loss",arms,3191,deadline,"points4")
+    rows,_ = read(root/(name+"-loss"))
+    bank = {r["tag"]:r for r in map(json.loads,(root/"points.jsonl").open())}
+    high = loss([r for r in rows if r["high"] and bank[r["tag"]]["n"]==4 and bank[r["tag"]]["bb"]==50])
+    summary["high_points"] = high["n"]
     for method in ("path","external"):
         item = summary[method]
         keys = [k for k in arms if k.startswith(method)]
         keys.sort(key=lambda k:review["all"][k]["vs_search"][0])
         middle = keys[1]
         gain = [review["all"][k]["vs_search"][0] for k in keys]
-        before = points["high"]["search"]["pooled"][0]
-        after = points["high"][middle]["pooled"][0]
+        before = high["search"]["pooled"][0]
+        after = high[middle]["pooled"][0]
         item.update(median=middle,with_search=gain,before=before,after=after)
         item["eligible"] &= gain[1]>0 and before>0 and after<=.9*before
         if item["eligible"]:

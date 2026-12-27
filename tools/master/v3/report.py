@@ -19,6 +19,11 @@ def read(folder):
         seconds += float(p.with_suffix(".seconds").read_text())
     if len(rows) != sum(job["count"] for job in manifest["spec"]["jobs"]):
         raise ValueError("Incomplete batch")
+    for row in rows:
+        if "reference" in row:
+            row["actions"] = {k:int(v) for k,v in row["actions"].items()}
+            for ref in row["reference"]:
+                ref["best"] = int(ref["best"])
     return rows, round(seconds, 3)
 
 
@@ -28,6 +33,13 @@ def interval(values):
     m = st.mean(values)
     radius = 1.96 * st.stdev(values) / math.sqrt(len(values)) if len(values)>1 else None
     return [round(x,3) for x in ([m,m-radius,m+radius] if radius is not None else [m])]
+
+
+def policy_value(row, ref, arm):
+    mix = row.get("mixtures",{}).get(arm,[[row["actions"][arm],1]])
+    if abs(sum(p for _,p in mix)-1)>1e-7:
+        raise ValueError("Invalid action distribution")
+    return sum(ref["values"][j]*p for j,p in mix)
 
 
 def loss(group):
@@ -44,29 +56,30 @@ def loss(group):
             losses = []
             for ref in row["reference"]:
                 v = ref["values"]
-                regret = v[ref["best"]] - v[idx]
+                regret = v[ref["best"]] - policy_value(row, ref, arm)
                 scores[str(ref["bias"])].append(regret)
                 losses.append(regret)
             avg = st.mean(losses)
             scores["pooled"].append(avg)
-            if avg > 0:
-                best = max(range(len(row["moves"])),key=lambda j:st.mean(r["values"][j] for r in row["reference"]))
+            realized = st.mean(r["values"][r["best"]]-r["values"][idx] for r in row["reference"])
+            if realized > 0:
+                best = collections.Counter(r["best"] for r in row["reference"]).most_common(1)[0][0]
                 if best == idx:
                     continue
                 optimal = row["moves"][best]["action_type"]
                 category = {"all_in":"shove","raise":"size","fold":"fold"}.get(move,"call")
                 if move in ("call","check") and optimal in ("raise","all_in"):
                     category = "missed_raise"
-                errors[category].append(avg)
-                costly.append((round(avg,2),row["tag"],move,optimal))
+                errors[category].append(realized)
+                costly.append((round(realized,2),row["tag"],move,optimal))
         out[arm] = {k:interval(vals) for k,vals in scores.items()}
-        out[arm].update(errors={k:[len(v),round(sum(v),2)] for k,v in errors.items()},
+        out[arm].update(realized_errors={k:[len(v),round(sum(v),2)] for k,v in errors.items()},
                         worst=sorted(costly,reverse=True)[:3])
         for other in group[0]["actions"]:
             if arm == other:
                 continue
             out[arm]["vs_"+other] = interval([st.mean(
-                r["values"][row["actions"][arm]] - r["values"][row["actions"][other]]
+                policy_value(row,r,arm) - policy_value(row,r,other)
                 for r in row["reference"]) for row in group])
     return out
 

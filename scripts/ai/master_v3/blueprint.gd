@@ -32,9 +32,16 @@ static func keys(g: PokerRound, s: int, opts: Dictionary) -> Array:
 	var feature := "%d/%d/%s/%d/%s" % [ace,int(5*strength),draws,mini(heavy,3),str(opts.slots)]
 	return [d.key+"/"+feature, d.pool+"/"+str(ace)+"/"+draws, g.stage+"/"+texture+"/"+str(int(g.get_to_call(s)>0))]
 
-func distribution(g: PokerRound, s: int, opts: Dictionary) -> Array:
-	var p := Policy.project(opts,Policy.prior(g,s))
+func distribution(g: PokerRound, s: int, opts: Dictionary, base: Dictionary) -> Array:
+	var move := {"action_type":base.action_type,"amount":base.amount}
 	var names := keys(g,s,opts)
+	var p := []
+	p.resize(opts.actions.size())
+	p.fill(0.0)
+	if not opts.actions.has(move):
+		opts.actions.append(move)
+		p.append(0.0)
+	p[opts.actions.find(move)] = 1.0
 	for j in range(names.size()-1,-1,-1):
 		if not rows.has(names[j]):
 			continue
@@ -45,6 +52,8 @@ func distribution(g: PokerRound, s: int, opts: Dictionary) -> Array:
 		if target.max() <= 0:
 			continue
 		Policy.normalize(target)
+		if target.size()<p.size():
+			target.append(0.0)
 		var shrink: float = [0.7,0.35,0.16][j] * row.ess / (row.ess+24.0)
 		for k in p.size():
 			p[k] = lerpf(p[k],target[k],shrink)

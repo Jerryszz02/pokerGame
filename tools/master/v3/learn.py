@@ -31,7 +31,7 @@ def train(root, job, deadline):
     if stamp["digest"] != digest(out) or len(rows) != len(job["levels"]):
         raise ValueError("Invalid training record")
     for r in rows:
-        if not job["toy"] and digest(Path(str(stem)+f"-{r['level']}.bin")) != r["sha256"]:
+        if not job["toy"] and digest(Path(str(stem)+f"-{int(r['level'])}.bin")) != r["sha256"]:
             raise ValueError("Invalid weights")
     print(stem.name, rows[-1]["iterations"], round(stamp["cpu"],2), flush=True)
     return rows

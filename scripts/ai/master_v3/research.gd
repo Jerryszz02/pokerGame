@@ -30,12 +30,7 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	var draw := budget.action_rng.randf()
 	var base: Dictionary
 	var trained: bool = not options.get("table","").is_empty()
-	if trained:
-		var opts := Blueprint.State.options(g)
-		var p := library.distribution(g,s,opts)
-		base = opts.actions[Policy.choose(p,draw)].duplicate()
-		base.decision_label = "M3 learned"
-	elif g.stage == "preflop":
+	if g.stage == "preflop":
 		var reads := {}
 		if options.get("position",false):
 			for j in g.players.size():
@@ -46,6 +41,11 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 		var opts := Policy.options(g)
 		base = opts.actions[Policy.choose(Policy.project(opts,Policy.prior(g,s)),draw)].duplicate()
 		base.decision_label = "M3 base"
+	if trained and g.players.size() == 4 and g.players[s].stack+g.players[s].total_bet == 50*g.big_blind:
+		var opts := Blueprint.State.options(g)
+		var p := library.distribution(g,s,opts,base)
+		base = opts.actions[Policy.choose(p,budget.action_rng.randf())].duplicate()
+		base.decision_label = "M3 learned"
 	var call := g.get_to_call(s)
 	if not options.get("search",true) or budget.max_depth == 0:
 		return base
