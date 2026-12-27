@@ -23,7 +23,15 @@ def run(folder, spec, deadline, chunk):
     manifest = folder / "manifest.json"
     sources = [*ROOT.glob("scripts/**/*.gd"), ROOT / "tests/strength/table.gd",
                *ROOT.glob("tools/master/v3/*.gd"), *ROOT.glob("tests/fixtures/master_v2/*")]
-    lock = dict(spec=spec, chunk=chunk, sources={str(p.relative_to(ROOT)): digest(p) for p in sources})
+    inputs = set()
+    for j in spec["jobs"]:
+        for key in ("reference", "bank"):
+            if j.get(key):
+                inputs.add(Path(j[key]))
+        for arm in j.get("arms", {}).values():
+            if arm.get("table"):
+                inputs.add(Path(arm["table"]))
+    lock = dict(inputs={str(p):digest(p) for p in inputs},spec=spec, chunk=chunk, sources={str(p.relative_to(ROOT)): digest(p) for p in sources})
     if manifest.exists() and json.loads(manifest.read_text()) != lock:
         raise ValueError("Changed code or jobs. Use a new output directory")
     manifest.write_text(json.dumps(lock, sort_keys=True))
@@ -58,10 +66,14 @@ def run(folder, spec, deadline, chunk):
         stamp.write_text(digest(path))
         path.with_suffix(".seconds").write_text(str(time.monotonic() - start))
 
-    with concurrent.futures.ThreadPoolExecutor(1 if timed else 2) as pool:
+    # Never keep running the rest of a failed experiment.
+    pool = concurrent.futures.ThreadPoolExecutor(1 if timed else 2)
+    try:
         for i, _ in enumerate(pool.map(work, tasks)):
             if (i+1) % 10 == 0 or i+1 == len(tasks):
                 print(f"{folder.name} {i+1}/{len(tasks)}", flush=True)
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 if __name__ == "__main__":
