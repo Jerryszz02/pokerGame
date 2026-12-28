@@ -9,6 +9,7 @@ from transitions import summarize as switches
 from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
 from select_dev import screen, rank
+from impact import account
 
 
 class Development(unittest.TestCase):
@@ -60,6 +61,22 @@ class Development(unittest.TestCase):
         hand["table"]=True
         with self.assertRaises(ValueError):
             describe([hand],"m","b")
+
+    def test_payoff_partition(self):
+        x=[0,"flop","check",0,0,60,1000,2,False]
+        y=[0,"flop","raise",25,0,60,1000,2,True]
+        rows=[dict(stream=f"dev-x-a/2/50/medium/Rock/{i}",table=False,
+                   trace={"a":[[v,[x]],[0,[]]],"b":[[0,[y]],[0,[]]]},
+                   scores={"a":v*2.5,"b":0}) for i,v in enumerate((1000,-400,20))]
+        result=account(rows,"a","b")["breakdown"]
+        self.assertEqual(result["swing/buy_in"]["hands"],1)
+        self.assertEqual(result["swing/20_to_buy_in"]["hands"],1)
+        self.assertAlmostEqual(sum(v["variance_share"] for k,v in result.items()
+                                  if k.startswith("swing/")),1,places=5)
+        self.assertEqual(result["action/flop/raise>check"],result["all"])
+        rows[0]["scores"]["a"]=0
+        with self.assertRaises(ValueError):
+            account(rows,"a","b")
 
     def test_search_promotion(self):
         def result(gains, loss=.89, worst=-5, table=1, ms=90):
