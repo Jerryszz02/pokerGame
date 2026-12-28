@@ -6,7 +6,7 @@ const Bank := Trainer.Bank
 func _initialize() -> void:
 	for external in [false,true]:
 		for toy in [false,true]:
-			if not replay(external,toy):
+			if not replay(external,toy,false) or not replay(external,toy,true):
 				printerr("Failed checkpoint replay ",external,toy)
 				quit(1)
 				return
@@ -17,9 +17,9 @@ func _initialize() -> void:
 	print("PASS sampled traversal replay, card removal and public model invariance")
 	quit()
 
-func replay(external: bool, toy: bool) -> bool:
-	var a := Trainer.new(76501,external,toy)
-	var b := Trainer.new(76501,external,toy)
+func replay(external: bool, toy: bool, centered: bool) -> bool:
+	var a := Trainer.new(76501,external,toy,centered)
+	var b := Trainer.new(76501,external,toy,centered)
 	for i in 48:
 		if not a.step():
 			return false

@@ -5,7 +5,7 @@ const Table := Trainer.Blueprint.Table
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var job: Dictionary = JSON.parse_string(args[0])
-	var trainer := Trainer.new(job.seed,job.external,job.toy)
+	var trainer := Trainer.new(job.seed,job.external,job.toy,job.get("centered",false))
 	var elapsed := 0
 	var stem: String = job.stem
 	var data := Table.read(stem+".save","checkpoint","train").get("data",{}) as Dictionary
@@ -35,7 +35,8 @@ func _initialize() -> void:
 					return
 				last = elapsed
 		var row := {"iterations":trainer.iterations,"terminals":trainer.terminals,"us":elapsed,
-			"peak":trainer.peak,"seed":job.seed,"external":job.external,"level":level}
+			"peak":trainer.peak,"seed":job.seed,"external":job.external,"level":level,
+			"peak_cf":trainer.peak_cf,"peak_mass":trainer.peak_mass,"centered":trainer.centered}
 		if job.toy:
 			row.gap = trainer.gap()
 		else:

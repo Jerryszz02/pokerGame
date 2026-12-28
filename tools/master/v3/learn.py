@@ -37,24 +37,26 @@ def train(root, job, deadline):
     return rows
 
 
-def study(root, deadline):
+def study(root, deadline, centered=False):
     root.mkdir(parents=True, exist_ok=True)
     files = [*ROOT.glob("scripts/**/*.gd"), *ROOT.glob("tools/master/v3/*.gd"),
              ROOT/"tests/solver/kuhn.gd", Path(__file__)]
     versions = {str(p.relative_to(ROOT)):digest(p) for p in files}
+    versions["centered"] = centered
     manifest = root / "manifest.json"
     if manifest.exists() and json.loads(manifest.read_text()) != versions:
         raise ValueError("Training sources changed")
     manifest.write_text(json.dumps(versions,sort_keys=True))
-    unit = train(root,dict(seed=551709,external=False,toy=False,levels=[1],unit_us=0),deadline)[0]["us"]
-    result = {"unit_us":unit}
+    # Preserve the initial measured unit across experiments.
+    unit = 515124 if centered else train(root,dict(seed=551709,external=False,toy=False,levels=[1],unit_us=0),deadline)[0]["us"]
+    result = {"unit_us":unit, "centered":centered}
     for toy in (True,False):
         name = "kuhn" if toy else "holdem"
         result[name] = []
         for seed in SEEDS:
             for external in (False,True):
                 result[name].extend(train(root,dict(seed=seed,external=external,toy=toy,
-                                        levels=[1,4,16],unit_us=unit),deadline))
+                                        levels=[1,4,16],unit_us=unit,centered=centered),deadline))
         (root/"curves.json").write_text(json.dumps(result,indent=2)+"\n")
 
 
@@ -62,5 +64,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("--deadline",type=float,required=True)
+    p.add_argument("--centered",action="store_true")
     args = p.parse_args()
-    study(args.root.resolve(),args.deadline)
+    study(args.root.resolve(),args.deadline,args.centered)

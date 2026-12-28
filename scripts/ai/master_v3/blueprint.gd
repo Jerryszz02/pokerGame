@@ -42,12 +42,24 @@ func distribution(g: PokerRound, s: int, opts: Dictionary, base: Dictionary) -> 
 		opts.actions.append(move)
 		p.append(0.0)
 	p[opts.actions.find(move)] = 1.0
+	return blend(names,opts.slots,p)
+
+## The final probability retains the response model at a simulated node.
+## No extra action is inserted in its legal menu.
+func responses(g: PokerRound, s: int, opts: Dictionary) -> Array:
+	var p := []
+	p.resize(opts.actions.size()+1)
+	p.fill(0.0)
+	p[-1] = 1.0
+	return blend(keys(g,s,opts),opts.slots,p)
+
+func blend(names: Array, slots: Array, p: Array) -> Array:
 	for j in range(names.size()-1,-1,-1):
 		if not rows.has(names[j]):
 			continue
 		var row: Dictionary = rows[names[j]]
 		var target := []
-		for slot in opts.slots:
+		for slot in slots:
 			target.append(row.p[slot])
 		if target.max() <= 0:
 			continue

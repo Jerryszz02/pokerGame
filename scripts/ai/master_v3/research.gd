@@ -41,7 +41,8 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 		var opts := Policy.options(g)
 		base = opts.actions[Policy.choose(Policy.project(opts,Policy.prior(g,s)),draw)].duplicate()
 		base.decision_label = "M3 base"
-	if trained and g.players.size() == 4 and g.players[s].stack+g.players[s].total_bet == 50*g.big_blind:
+	var supported: bool = trained and g.players.size() == 4 and g.players[s].stack+g.players[s].total_bet == 50*g.big_blind
+	if supported:
 		var opts := Blueprint.State.options(g)
 		var p := library.distribution(g,s,opts,base)
 		base = opts.actions[Policy.choose(p,budget.action_rng.randf())].duplicate()
@@ -54,6 +55,10 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	if not budget.checkpoint(base,1,0):
 		return {}
 	var solver: Search = preload("res://scripts/ai/master_v3/paired.gd").new() if options.get("pooled",false) else Search.new()
+	if supported and options.get("respond_from_table",false):
+		var learned := preload("res://scripts/ai/master_v3/learned_search.gd").new()
+		learned.table = library
+		solver = learned
 	if options.get("integrate",false) and g.stage == "river":
 		solver = preload("res://scripts/ai/master_v3/river.gd").new()
 	if options.get("allocation",false):

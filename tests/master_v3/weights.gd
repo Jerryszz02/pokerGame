@@ -4,14 +4,16 @@ extends SceneTree
 const Trainer := preload("res://tools/master/v3/trainer.gd")
 
 func _initialize() -> void:
-	var path := "res://docs/ai/master-v3/studies.json"
+	var args := OS.get_cmdline_user_args()
+	var path := args[1] if args.size()>1 else "res://docs/ai/master-v3/studies.json"
 	var studies: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	var dest := OS.get_cmdline_user_args()[0]
+	var curves: Dictionary = studies.get("learn/curves",studies)
+	var dest := args[0]
 	var current: Trainer
 	var n := 0
-	for r in studies["learn/curves"].holdem:
+	for r in curves.holdem:
 		if r.level==1:
-			current = Trainer.new(r.seed,r.external,false)
+			current = Trainer.new(r.seed,r.external,false,r.get("centered",false))
 		while current.iterations<int(r.iterations):
 			if not current.step():
 				quit(1)

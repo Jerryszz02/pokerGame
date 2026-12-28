@@ -18,12 +18,16 @@ var toy: bool
 var initial: int
 var hero: int
 var failed := false
+var centered := false
+var peak_cf := 0.0
+var peak_mass := 0.0
 
-func _init(seed_: int, external: bool, small: bool) -> void:
+func _init(seed_: int, external: bool, small: bool, use_baseline := false) -> void:
 	initial = seed_
 	sampling.seed = seed_ ^ 0x4213672
 	expand = external
 	toy = small
+	centered = use_baseline
 
 func step() -> bool:
 	hero = iterations % (2 if toy else 4)
@@ -42,6 +46,8 @@ func step() -> bool:
 			row.sum[slot] += u.mass * u.p[j]
 		row.square += u.mass*u.mass
 		row.mass += u.mass
+		peak_mass = maxf(peak_mass,u.mass)
+		peak_cf = maxf(peak_cf,u.cf)
 		peak = maxf(peak,maxf(u.mass,u.cf))
 	updates.clear()
 	iterations += 1
@@ -79,6 +85,12 @@ func walk(node, own: float, others: float, q: float) -> float:
 	var p := []
 	for slot in opts.slots:
 		p.append(maxf(0.0,row.regret[slot]))
+	if centered and not toy and p.max()<=0.0:
+		# Start unvisited public buckets at a card-dependent prior. Regret
+		# matching takes over as soon as any legal action has positive regret.
+		var prior := Blueprint.Policy.prior(node,s)
+		for j in p.size():
+			p[j] = prior[opts.slots[j]]
 	Blueprint.Policy.normalize(p)
 	var values := []
 	values.resize(p.size())
@@ -89,19 +101,35 @@ func walk(node, own: float, others: float, q: float) -> float:
 			values[j] = branch(node,j,opts,own*p[j],others,q)
 			ev += p[j]*values[j]
 	else:
-		# Tilt a quarter of proposals toward reaching later streets and
-		# nonstandard raises. Correct each sampled edge exactly once.
+		# Rotate the tilted block across updating seats. Opponents otherwise
+		# follow the current policy in the centered experiment.
+		var tilt := iterations%4==3
+		if centered:
+			tilt = (iterations / (2 if toy else 4))%4==3
 		var proposal := []
 		for j in p.size():
 			var extra := 1.0/p.size()
-			if not toy and iterations%4 == 3:
+			if not toy and tilt:
 				extra = 0.45*extra + (0.35 if opts.slots[j]==1 else 0.0) + (0.20 if j==p.size()-1 else 0.0)
-			proposal.append(lerpf(p[j],extra,0.40 if iterations%4 == 3 else 0.18))
+			var rate := 0.40 if tilt else 0.18
+			if centered and s!=hero:
+				rate = 0.12 if tilt else 0.0
+			proposal.append(lerpf(p[j],extra,rate))
 		var k := Blueprint.Policy.choose(proposal,sampling.randf())
 		var child := branch(node,k,opts,own*p[k] if s==hero else own,
 			others if s==hero else others*p[k],q*proposal[k])
-		values[k] = child/proposal[k]
-		ev = p[k]*values[k]
+		if centered:
+			# Fold payoff is known before the sampled action. Its residual on
+			# a fold is zero. E[b + I(j=k)*(v-b)/q(k)] = v for each action.
+			var baseline := 0.0 if toy else float(node.players[hero].stack-1000)/20.0
+			values.fill(baseline)
+			values[k] += (child-baseline)/proposal[k]
+			ev = baseline + p[k]*(values[k]-baseline)
+		else:
+			values[k] = child/proposal[k]
+			ev = p[k]*values[k]
+		if s==hero:
+			peak_cf = maxf(peak_cf,others/q/proposal[k])
 		peak = maxf(peak,others/q/proposal[k])
 	if s == hero:
 		updates.append({"key":key,"slots":opts.slots,"values":values,"p":p,"ev":ev,
@@ -137,14 +165,17 @@ func export_rows() -> Dictionary:
 
 func snapshot() -> Dictionary:
 	return {"rng":sampling.state,"entries":entries,"iterations":iterations,"terminals":terminals,
-		"peak":peak,"expand":expand,"toy":toy,"initial":initial}
+		"peak":peak,"expand":expand,"toy":toy,"initial":initial,"centered":centered,
+		"peak_cf":peak_cf,"peak_mass":peak_mass}
 
 func restore(data: Dictionary) -> bool:
-	if data.get("expand") != expand or data.get("toy") != toy or data.get("initial") != initial:
+	if data.get("expand") != expand or data.get("toy") != toy or data.get("initial") != initial or data.get("centered",false)!=centered:
 		return false
 	sampling.state = data.rng
 	iterations = data.iterations
 	entries = data.entries
 	terminals = data.terminals
 	peak = data.peak
+	peak_cf = data.get("peak_cf",0.0)
+	peak_mass = data.get("peak_mass",0.0)
 	return true
