@@ -9,6 +9,7 @@ const Opposition := preload("res://scripts/ai/master_v3/opposition.gd")
 const FreeFlop := preload("res://scripts/ai/master_v3/free_flop.gd")
 const Joint := preload("res://scripts/ai/master_v3/joint.gd")
 const Recourse := preload("res://scripts/ai/master_v3/recourse.gd")
+const Independent := preload("res://scripts/ai/master_v3/independent_seats.gd")
 static var settings := {}
 var flags: Dictionary
 
@@ -22,7 +23,7 @@ func _init() -> void:
 func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	if g.stage == "preflop" and g.get_to_call(s) < 6*g.big_blind and g.get_to_call(s) < g.players[s].stack:
 		return Entry.opening(g,s,budget.action_rng.randf(),flags.get("entry","original"))
-	if g.stage=="preflop" and (flags.has("commit") or flags.get("pairs")=="full" or flags.has("recourse")):
+	if g.stage=="preflop" and (flags.has("commit") or flags.get("pairs")=="full" or flags.has("recourse") or flags.has("pre_seats")):
 		var base := Entry.opening(g,s,budget.action_rng.randf(),"original")
 		if not budget.checkpoint(base,1,0):
 			return {}
@@ -46,7 +47,7 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 			return {}
 		var mixed: bool = flags.post=="mixed" or (flags.post in ["late","staged","reply"] and g.stage!="flop")
 		var solver: Search
-		if mixed:
+		if mixed and not flags.has("seats"):
 			var scenarios := Opposition.new()
 			if flags.has("recourse"):
 				var replies := Recourse.new()
@@ -69,7 +70,10 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	return super.decide(g,s,budget)
 
 func run_search(g: PokerRound, budget: AiStrategyBudget, solver: Search, varied: bool) -> void:
-	if flags.has("pairs"):
+	var key := "pre_seats" if g.stage=="preflop" else "seats"
+	if flags.has(key):
+		solver.ranges = Independent.new(g,budget.sample_rng.seed,flags[key]=="shared")
+	elif flags.has("pairs"):
 		var joint := Joint.new(g,{})
 		joint.projection = flags.pairs
 		var shifts := Opposition.SHIFTS if varied else [[0.0,0.0]]
