@@ -161,3 +161,35 @@ python3 "$V/series.py" "$R/choice" --deadline "$D" --arms "$TRIALS" --base r2 --
 python3 "$V/select_dev.py" "$R/choice" "$R/allstyles" --banks "{\"mixed\":\"$R/meas15\",\"individual\":\"$R/meas15\",\"adjacent\":\"$R/meas16\"}"
 python3 "$V/synthesis.py" "$R/choice-report.json" "$R/choice" --arms r2 mixed individual adjacent --controls hard r2
 ```
+
+## Selected offline replay
+
+The [development selection](master-v3/followup/selection.json) picked `m3-mixed` from round 9. The replay at `scripts/ai/master_v3/pinned.gd` is independent of development flags. Its preflop policy is unchanged from R2. On later streets, it divides each simulation batch across four public response assumptions. The independent second draw can cap a proposed commitment even after pooling the two estimates. The fixed replay uses 73 samples, depth cap 4 and no learned table. Neither this policy nor the R2 comparison is registered in the game.
+
+To rerun the timed development review, use the stock pack built with the pinned script present. Use a fresh parent directory to reproduce a previously completed experiment. Keep the exact basenames below, since they are part of the random streams. The [review record](master-v3/followup/development-review.json) contains the original engine and pack hashes, schedules, controls and number of complete rotations. The four known development opponents do not include the held-out strategies. Do not substitute these results into the formal challenge.
+
+```sh
+export M3_LAB="$R/runtime/stock"
+"$G47" --headless --path . --quit-after 10 -s tests/master_v3/pinned.gd
+mkdir -p "$R/verify"
+cp "$OUT/points.jsonl" "$R/verify/points.jsonl"
+python3 "$V/validate.py" "$R/verify" pinned --policy res://scripts/ai/master_v3/pinned.gd --samples 73 --deadline "$D"
+ARM='{"policy":"pinned","samples":73}'
+ARMS='{"candidate":{"policy":"pinned","samples":73}}'
+review_grid() {
+  local dir="$R/final-review-$1"
+  local mode="$1" ms="$2" single="$3" tables="$4"
+  shift 4
+  python3 "$V/series.py" "$dir" --deadline "$D" --arms "$ARMS" --controls "$@" --base candidate --mode grid --pools legacy_medium legacy_hard medium master --ms "$ms" --single "$single" --table "$tables" --chunk 5 &&
+  python3 "$V/synthesis.py" "$dir/report.json" "$dir" --arms candidate --controls "$@" &&
+  python3 "$V/impact.py" "$dir" "$dir/impact.json" &&
+  python3 "$V/review_dev.py" "$dir" "$mode"
+}
+review_grid single 1200 30 0 hard master_v2 &&
+review_grid table 1200 0 60 hard master_v2 &&
+python3 "$V/endurance.py" "$R" final-endurance --arm "$ARM" --count 30 --duel-count 240 --stress-count 15 --deadline "$D" &&
+review_grid equal 900 30 0 hard &&
+python3 "$V/budget.py" "$R" final- > "$R/final-budget.json"
+```
+
+The `validate.py` run uses separate search and action seeds at each time limit. In fixed-work mode it swaps hidden cards, reverses the undealt deck, changes opponent metadata, and compares the entire response except measured elapsed time. The 10,000 tests reuse the bank with independent random seeds. The bank contains more than one stress class, so 10,000 tests do not imply 10,000 distinct source hands.
