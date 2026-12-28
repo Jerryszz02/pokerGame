@@ -1,0 +1,906 @@
+{
+  "scope": "selected development errors",
+  "blocks": 32,
+  "worlds_per_block": 64,
+  "seconds": 122.64,
+  "manifest": "46e1828739256600adde6f5f7dec5d1140acb3118df331ac57b79308f68e4039",
+  "bank": "b93c0f1af002762a7b28be5843eddb3274d627b47c5e1af532e9a8faa5d70da9",
+  "cases": {
+    "natural/569": {
+      "street": "turn",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "all_in",
+          "amount": 0
+        },
+        {
+          "action_type": "raise",
+          "amount": 214
+        }
+      ],
+      "available": false,
+      "gaps": {
+        "full": [
+          2.148,
+          0.496,
+          3.799
+        ],
+        "neutral": [
+          -8.816,
+          -10.262,
+          -7.369
+        ],
+        "reference": [
+          3.816,
+          2.325,
+          5.307
+        ],
+        "reference_high": [
+          6.157,
+          4.688,
+          7.626
+        ],
+        "reference_low": [
+          0.757,
+          -0.142,
+          1.656
+        ],
+        "selected": [
+          -13.664,
+          -15.207,
+          -12.12
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          4.848,
+          3.402,
+          6.294
+        ],
+        "full-minus-neutral": [
+          10.963,
+          10.019,
+          11.907
+        ],
+        "reference-minus-full": [
+          1.669,
+          -0.645,
+          3.982
+        ]
+      }
+    },
+    "natural/628": {
+      "street": "flop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "check",
+          "amount": 0
+        },
+        {
+          "action_type": "raise",
+          "amount": 20
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          0.378,
+          -0.119,
+          0.874
+        ],
+        "neutral": [
+          0.598,
+          0.497,
+          0.699
+        ],
+        "reference": [
+          0.419,
+          -0.04,
+          0.879
+        ],
+        "reference_high": [
+          -0.506,
+          -0.981,
+          -0.032
+        ],
+        "reference_low": [
+          1.766,
+          1.358,
+          2.175
+        ],
+        "selected": [
+          0.184,
+          0.101,
+          0.267
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.414,
+          0.327,
+          0.5
+        ],
+        "full-minus-neutral": [
+          -0.22,
+          -0.675,
+          0.234
+        ],
+        "reference-minus-full": [
+          0.042,
+          -0.635,
+          0.719
+        ]
+      }
+    },
+    "natural/1005": {
+      "street": "flop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "raise",
+          "amount": 20
+        },
+        {
+          "action_type": "raise",
+          "amount": 40
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          0.522,
+          0.084,
+          0.96
+        ],
+        "neutral": [
+          0.008,
+          -0.032,
+          0.049
+        ],
+        "reference": [
+          0.44,
+          -0.134,
+          1.014
+        ],
+        "reference_high": [
+          0.709,
+          0.134,
+          1.285
+        ],
+        "reference_low": [
+          0.58,
+          0.194,
+          0.966
+        ],
+        "selected": [
+          -0.018,
+          -0.067,
+          0.031
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.026,
+          -0.019,
+          0.071
+        ],
+        "full-minus-neutral": [
+          0.514,
+          0.092,
+          0.935
+        ],
+        "reference-minus-full": [
+          -0.082,
+          -0.817,
+          0.653
+        ]
+      }
+    },
+    "natural/1314": {
+      "street": "river",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          -5.882,
+          -7.868,
+          -3.895
+        ],
+        "neutral": [
+          -5.882,
+          -7.868,
+          -3.895
+        ],
+        "reference": [
+          10.06,
+          8.495,
+          11.624
+        ],
+        "reference_high": [
+          10.06,
+          8.495,
+          11.624
+        ],
+        "reference_low": [
+          10.06,
+          8.495,
+          11.624
+        ],
+        "selected": [
+          -11.111,
+          -13.07,
+          -9.153
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          5.23,
+          4.175,
+          6.285
+        ],
+        "full-minus-neutral": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference-minus-full": [
+          15.941,
+          13.783,
+          18.099
+        ]
+      }
+    },
+    "natural/1594": {
+      "street": "preflop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          8.099,
+          6.516,
+          9.681
+        ],
+        "neutral": [
+          7.682,
+          6.29,
+          9.074
+        ],
+        "reference": [
+          6.003,
+          4.424,
+          7.582
+        ],
+        "reference_high": [
+          4.817,
+          2.826,
+          6.807
+        ],
+        "reference_low": [
+          9.585,
+          8.237,
+          10.933
+        ],
+        "selected": [
+          7.682,
+          6.29,
+          9.074
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "full-minus-neutral": [
+          0.416,
+          -0.51,
+          1.342
+        ],
+        "reference-minus-full": [
+          -2.096,
+          -4.239,
+          0.048
+        ]
+      }
+    },
+    "natural/2652": {
+      "street": "flop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "raise",
+          "amount": 20
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          5.286,
+          4.206,
+          6.365
+        ],
+        "neutral": [
+          3.483,
+          2.674,
+          4.292
+        ],
+        "reference": [
+          4.849,
+          3.596,
+          6.102
+        ],
+        "reference_high": [
+          2.782,
+          1.372,
+          4.192
+        ],
+        "reference_low": [
+          5.494,
+          4.556,
+          6.433
+        ],
+        "selected": [
+          0.27,
+          -0.849,
+          1.39
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          3.213,
+          2.159,
+          4.267
+        ],
+        "full-minus-neutral": [
+          1.803,
+          1.181,
+          2.425
+        ],
+        "reference-minus-full": [
+          -0.437,
+          -2.061,
+          1.187
+        ]
+      }
+    },
+    "natural/2709": {
+      "street": "preflop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "all_in",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          -5.975,
+          -9.418,
+          -2.532
+        ],
+        "neutral": [
+          -5.975,
+          -9.418,
+          -2.532
+        ],
+        "reference": [
+          2.04,
+          -1.129,
+          5.209
+        ],
+        "reference_high": [
+          12.556,
+          8.166,
+          16.945
+        ],
+        "reference_low": [
+          -8.649,
+          -11.149,
+          -6.149
+        ],
+        "selected": [
+          -5.975,
+          -9.418,
+          -2.532
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "full-minus-neutral": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference-minus-full": [
+          8.015,
+          4.036,
+          11.995
+        ]
+      }
+    },
+    "natural/2759": {
+      "street": "preflop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "raise",
+          "amount": 741
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          5.439,
+          2.618,
+          8.26
+        ],
+        "neutral": [
+          5.766,
+          3.381,
+          8.152
+        ],
+        "reference": [
+          8.119,
+          6.065,
+          10.172
+        ],
+        "reference_high": [
+          11.047,
+          8.704,
+          13.39
+        ],
+        "reference_low": [
+          7.192,
+          5.214,
+          9.169
+        ],
+        "selected": [
+          5.766,
+          3.381,
+          8.152
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "full-minus-neutral": [
+          -0.327,
+          -1.576,
+          0.921
+        ],
+        "reference-minus-full": [
+          2.68,
+          -1.105,
+          6.465
+        ]
+      }
+    },
+    "natural/2908": {
+      "street": "preflop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "raise",
+          "amount": 610
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          6.617,
+          4.131,
+          9.103
+        ],
+        "neutral": [
+          7.083,
+          4.981,
+          9.186
+        ],
+        "reference": [
+          8.369,
+          5.628,
+          11.11
+        ],
+        "reference_high": [
+          8.153,
+          3.911,
+          12.396
+        ],
+        "reference_low": [
+          7.238,
+          4.887,
+          9.589
+        ],
+        "selected": [
+          7.083,
+          4.981,
+          9.186
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "full-minus-neutral": [
+          -0.466,
+          -1.513,
+          0.58
+        ],
+        "reference-minus-full": [
+          1.752,
+          -2.368,
+          5.872
+        ]
+      }
+    },
+    "pressure-points/324": {
+      "street": "flop",
+      "source": "modal_289",
+      "moves": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          0.899,
+          -1.477,
+          3.276
+        ],
+        "neutral": [
+          0.899,
+          -1.477,
+          3.276
+        ],
+        "reference": [
+          12.296,
+          10.21,
+          14.381
+        ],
+        "reference_high": [
+          12.296,
+          10.21,
+          14.381
+        ],
+        "reference_low": [
+          12.296,
+          10.21,
+          14.381
+        ],
+        "selected": [
+          -1.627,
+          -4.177,
+          0.922
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          2.527,
+          1.704,
+          3.35
+        ],
+        "full-minus-neutral": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference-minus-full": [
+          11.396,
+          8.557,
+          14.235
+        ]
+      }
+    },
+    "pressure-points/398": {
+      "street": "flop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          8.687,
+          6.273,
+          11.1
+        ],
+        "neutral": [
+          -2.147,
+          -3.382,
+          -0.913
+        ],
+        "reference": [
+          14.532,
+          11.714,
+          17.349
+        ],
+        "reference_high": [
+          23.339,
+          19.927,
+          26.752
+        ],
+        "reference_low": [
+          6.003,
+          3.556,
+          8.45
+        ],
+        "selected": [
+          -6.191,
+          -7.75,
+          -4.633
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          4.044,
+          3.127,
+          4.961
+        ],
+        "full-minus-neutral": [
+          10.834,
+          9.079,
+          12.59
+        ],
+        "reference-minus-full": [
+          5.845,
+          2.003,
+          9.687
+        ]
+      }
+    },
+    "pressure-points/848": {
+      "street": "flop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "fold",
+          "amount": 0
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          11.108,
+          6.428,
+          15.788
+        ],
+        "neutral": [
+          11.108,
+          6.428,
+          15.788
+        ],
+        "reference": [
+          21.081,
+          15.681,
+          26.482
+        ],
+        "reference_high": [
+          12.134,
+          7.144,
+          17.125
+        ],
+        "reference_low": [
+          39.245,
+          33.57,
+          44.92
+        ],
+        "selected": [
+          14.737,
+          10.571,
+          18.903
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          -3.629,
+          -7.294,
+          0.036
+        ],
+        "full-minus-neutral": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference-minus-full": [
+          9.973,
+          2.585,
+          17.361
+        ]
+      }
+    },
+    "pressure-points/1158": {
+      "street": "turn",
+      "source": "modal_289",
+      "moves": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          8.645,
+          6.624,
+          10.666
+        ],
+        "neutral": [
+          0.258,
+          -1.674,
+          2.191
+        ],
+        "reference": [
+          7.016,
+          5.184,
+          8.847
+        ],
+        "reference_high": [
+          6.889,
+          5.372,
+          8.407
+        ],
+        "reference_low": [
+          7.727,
+          5.601,
+          9.854
+        ],
+        "selected": [
+          3.324,
+          0.699,
+          5.949
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          -3.066,
+          -4.943,
+          -1.188
+        ],
+        "full-minus-neutral": [
+          8.387,
+          6.909,
+          9.865
+        ],
+        "reference-minus-full": [
+          -1.63,
+          -4.606,
+          1.346
+        ]
+      }
+    },
+    "pressure-points/1887": {
+      "street": "preflop",
+      "source": "original",
+      "moves": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        }
+      ],
+      "available": true,
+      "gaps": {
+        "full": [
+          13.262,
+          9.718,
+          16.805
+        ],
+        "neutral": [
+          13.262,
+          9.718,
+          16.805
+        ],
+        "reference": [
+          24.618,
+          20.75,
+          28.486
+        ],
+        "reference_high": [
+          25.838,
+          21.46,
+          30.216
+        ],
+        "reference_low": [
+          23.715,
+          20.058,
+          27.372
+        ],
+        "selected": [
+          13.262,
+          9.718,
+          16.805
+        ]
+      },
+      "shifts": {
+        "neutral-minus-selected": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "full-minus-neutral": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference-minus-full": [
+          11.356,
+          6.801,
+          15.911
+        ]
+      }
+    }
+  }
+}

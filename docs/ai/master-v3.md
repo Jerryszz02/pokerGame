@@ -218,3 +218,7 @@ python3 "$V/series.py" "$R/r17" --deadline "$D" --arms "$ARMS" --base mixed --po
 python3 "$V/synthesis.py" "$R/r17-report.json" "$R/r17" --arms mixed board reply both --controls hard r2 mixed --bank "$R/meas17" --source "$OUT"
 python3 "$V/strata_study.py" "$R" --deadline "$D"
 ```
+
+### Explaining the repeated cases
+
+After the selected-case repetition, use a **new stock** lab that includes `tools/master/v3/case_models.gd`. Run `python3 "$V/case_models.py" "$R" --deadline "$D"` with that lab in `M3_LAB`. This diagnostic compares the same two actions in independent batches under six fixed model settings. The script replays only the public prefix before masking. A positive gap favors the reference action over the tested action. These measurements estimate conditional differences for the selected cases only.
