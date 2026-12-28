@@ -19,13 +19,16 @@ def describe(root, number):
     jobs = locked["spec"]["jobs"]
     one = [j for j in jobs if not j["table"]]
     table = [j for j in jobs if j["table"]]
-    entry = dict(round=number,settings=play["arm_settings"],play=source,
+    sizes = sorted({(j["n"],j["bb"]) for j in one})
+    base = next((k for k in play["single"]["arms"]["hard"]["delta"] if k!="r2"),"r2")
+    entry = dict(round=number,settings=play["arm_settings"],play=source,base=base,ms=play["ms"],
+                 sizes=sizes,
                  measure=dict(seconds=cost,points=len(rows),manifest=digest(bank/"manifest.json")),
                  single_pools=list(dict.fromkeys(j["pool"] for j in one)),
                  per_batch_per_cell=[one[0]["count"], table[0]["count"]],
                  chunk=locked["chunk"],arms={})
     for arm, config in play["arm_settings"].items():
-        if config != dict(policy="development",**measured["arms"][arm]):
+        if config != {"policy":"development",**measured["arms"][arm]}:
             raise ValueError(f"Changed arm {arm}")
         item = entry["arms"][arm] = {}
         for key in ("single","table"):

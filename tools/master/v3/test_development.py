@@ -8,6 +8,7 @@ from synthesis import compare
 from transitions import summarize as switches
 from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
+from select_dev import screen, rank
 
 
 class Development(unittest.TestCase):
@@ -59,6 +60,16 @@ class Development(unittest.TestCase):
         hand["table"]=True
         with self.assertRaises(ValueError):
             describe([hand],"m","b")
+
+    def test_search_promotion(self):
+        def result(gains, loss=.89, worst=-5, table=1, ms=90):
+            return screen(gains,dict(arm=loss,r2=1),dict(arm=worst,hard=-5),
+                          dict(single=1,table=table),ms)
+        trials={"a":result([4,100]),"b":result([5,9]),"c":result([5,6],ms=81),
+                "weak":result([12,0]),"high":result([10,15],loss=.91),
+                "minimum":result([7,9],worst=-5.01),"zero":result([11,15],table=0)}
+        self.assertEqual(rank(trials),["c","b","a"])
+        self.assertEqual(rank({"failed":trials["minimum"]}),[])
 
     def test_balanced_review(self):
         rows=[dict(stream=f"dev-x-{batch}/4/50/{pool}/{style}/{i}",table=True,
