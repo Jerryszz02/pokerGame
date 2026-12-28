@@ -1,0 +1,324 @@
+{
+  "scope": "independent development recheck",
+  "cells": {
+    "dev-recheck-equal/4/50/medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0
+      },
+      "hard": [
+        33.694,
+        -185.656,
+        253.045
+      ]
+    },
+    "dev-recheck-equal/6/50/legacy_medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0
+      },
+      "hard": [
+        -54.019,
+        -237.85,
+        129.813
+      ]
+    },
+    "dev-recheck-profile/4/50/legacy_hard/Balanced": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        104.611,
+        -100.746,
+        309.969
+      ],
+      "master_v2": [
+        93.139,
+        -300.914,
+        487.192
+      ]
+    },
+    "dev-recheck-single/4/50/legacy_hard/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        46.361,
+        -157.3,
+        250.022
+      ],
+      "master_v2": [
+        -316.75,
+        -690.23,
+        56.73
+      ]
+    },
+    "dev-recheck-single/4/50/legacy_medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        76.333,
+        -143.454,
+        296.121
+      ],
+      "master_v2": [
+        -12.556,
+        -392.794,
+        367.682
+      ]
+    },
+    "dev-recheck-single/4/50/master/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        295.722,
+        -110.875,
+        702.319
+      ],
+      "master_v2": [
+        512.861,
+        -52.496,
+        1078.218
+      ]
+    },
+    "dev-recheck-single/4/50/medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        41.556,
+        -227.413,
+        310.524
+      ],
+      "master_v2": [
+        -9.944,
+        -427.21,
+        407.321
+      ]
+    },
+    "dev-recheck-table/4/50/legacy_hard/Balanced": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        49.111,
+        -117.287,
+        215.509
+      ],
+      "master_v2": [
+        -47.528,
+        -481.196,
+        386.141
+      ]
+    },
+    "dev-recheck-table/4/50/legacy_hard/CallingStation": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        199.806,
+        26.997,
+        372.614
+      ],
+      "master_v2": [
+        -94.889,
+        -445.14,
+        255.363
+      ]
+    },
+    "dev-recheck-table/4/50/legacy_hard/Rock": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        103.417,
+        -109.428,
+        316.261
+      ],
+      "master_v2": [
+        370.917,
+        11.608,
+        730.225
+      ]
+    },
+    "dev-recheck-table/4/50/legacy_medium/Balanced": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        115.694,
+        -86.921,
+        318.31
+      ],
+      "master_v2": [
+        -177.361,
+        -564.206,
+        209.484
+      ]
+    },
+    "dev-recheck-table/4/50/legacy_medium/CallingStation": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        280.472,
+        -74.02,
+        634.964
+      ],
+      "master_v2": [
+        -149.222,
+        -692.872,
+        394.427
+      ]
+    },
+    "dev-recheck-table/4/50/legacy_medium/Rock": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0,
+        "master_v2": 0
+      },
+      "hard": [
+        -139.889,
+        -310.823,
+        31.045
+      ],
+      "master_v2": [
+        288.694,
+        -152.706,
+        730.095
+      ]
+    },
+    "dev-recheck-stress/4/10/legacy_medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0
+      },
+      "hard": [
+        27.167,
+        -58.763,
+        113.096
+      ]
+    },
+    "dev-recheck-stress/4/200/legacy_medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0
+      },
+      "hard": [
+        -194.083,
+        -1011.107,
+        622.94
+      ]
+    },
+    "dev-recheck-stress/4/1000/legacy_medium/all": {
+      "groups": 45,
+      "fallback": {
+        "candidate": 0,
+        "hard": 0
+      },
+      "hard": [
+        -1097.972,
+        -3747.102,
+        1551.158
+      ]
+    }
+  },
+  "recheck_plan_sha256": "3a84ecd53dc298ce5c3227772b9ed023c2ee850e39138637c3e7ca153ee0018c",
+  "process_seconds": 2391.222,
+  "resamples": 20000,
+  "aggregates": {
+    "single": {
+      "hard": {
+        "mean": 114.993,
+        "ci95": [
+          -27.899,
+          257.162
+        ],
+        "pools": {
+          "legacy_hard": 46.361,
+          "legacy_medium": 76.333,
+          "master": 295.722,
+          "medium": 41.556
+        },
+        "groups": 180
+      },
+      "master_v2": {
+        "mean": 43.403,
+        "ci95": [
+          -177.995,
+          261.427
+        ],
+        "pools": {
+          "legacy_hard": -316.75,
+          "legacy_medium": -12.556,
+          "master": 512.861,
+          "medium": -9.944
+        },
+        "groups": 180
+      }
+    },
+    "table": {
+      "hard": {
+        "mean": 101.435,
+        "ci95": [
+          14.088,
+          192.376
+        ],
+        "pools": {
+          "legacy_hard": 117.444,
+          "legacy_medium": 85.426
+        },
+        "groups": 270
+      },
+      "master_v2": {
+        "mean": 31.769,
+        "ci95": [
+          -141.506,
+          202.632
+        ],
+        "pools": {
+          "legacy_hard": 76.167,
+          "legacy_medium": -12.63
+        },
+        "groups": 270
+      }
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "scope": "development",
+  "original": {
+    "single": "832793e7e0f367795b5f12a69aba327e665bad25c6791204032cc402f2936748",
+    "table": "0acbb766739d8dea3a12fe0cf580c35522a028b021656230e3ad418780c2f295",
+    "equal": "aee77b1256dc01fbf081d89fed2263c0643652aed9c8a84132c13458e0906d4c",
+    "endurance": "f25d3b8fa87d949656759907f40cf6e809dcca01fd05795cd16c7b01daad5b6d"
+  },
+  "groups_per_cell": 45,
+  "estimated_seconds": 2487.7,
+  "specs": {
+    "paired_trace": [
+      {
+        "split": "dev-recheck-equal",
+        "n": 4,
+        "bb": 50,
+        "pool": "medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 900
+      },
+      {
+        "split": "dev-recheck-equal",
+        "n": 6,
+        "bb": 50,
+        "pool": "legacy_medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 900
+      },
+      {
+        "split": "dev-recheck-profile",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_hard",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 1200,
+        "style": "Balanced"
+      },
+      {
+        "split": "dev-recheck-single",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_hard",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 1200
+      },
+      {
+        "split": "dev-recheck-single",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 1200
+      },
+      {
+        "split": "dev-recheck-single",
+        "n": 4,
+        "bb": 50,
+        "pool": "master",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 1200
+      },
+      {
+        "split": "dev-recheck-single",
+        "n": 4,
+        "bb": 50,
+        "pool": "medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": false,
+        "count": 45,
+        "ms": 1200
+      },
+      {
+        "split": "dev-recheck-table",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_hard",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": true,
+        "count": 45,
+        "ms": 1200,
+        "style": "Balanced"
+      },
+      {
+        "split": "dev-recheck-table",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_hard",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": true,
+        "count": 45,
+        "ms": 1200,
+        "style": "CallingStation"
+      },
+      {
+        "split": "dev-recheck-table",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_hard",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": true,
+        "count": 45,
+        "ms": 1200,
+        "style": "Rock"
+      },
+      {
+        "split": "dev-recheck-table",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": true,
+        "count": 45,
+        "ms": 1200,
+        "style": "Balanced"
+      },
+      {
+        "split": "dev-recheck-table",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": true,
+        "count": 45,
+        "ms": 1200,
+        "style": "CallingStation"
+      },
+      {
+        "split": "dev-recheck-table",
+        "n": 4,
+        "bb": 50,
+        "pool": "legacy_medium",
+        "arms": {
+          "candidate": {
+            "policy": "pinned",
+            "samples": 73
+          }
+        },
+        "controls": [
+          "hard",
+          "master_v2"
+        ],
+        "table": true,
+        "count": 45,
+        "ms": 1200,
+        "style": "Rock"
+      }
+    ],
+    "endurance": [
+      {
+        "split": "dev-recheck-stress",
+        "kind": "stress",
+        "mode": "reset",
+        "n": 4,
+        "bb": 10,
+        "pool": "legacy_medium",
+        "ms": 1200,
+        "candidate": {
+          "policy": "pinned",
+          "samples": 73
+        },
+        "count": 45
+      },
+      {
+        "split": "dev-recheck-stress",
+        "kind": "stress",
+        "mode": "reset",
+        "n": 4,
+        "bb": 200,
+        "pool": "legacy_medium",
+        "ms": 1200,
+        "candidate": {
+          "policy": "pinned",
+          "samples": 73
+        },
+        "count": 45
+      },
+      {
+        "split": "dev-recheck-stress",
+        "kind": "stress",
+        "mode": "reset",
+        "n": 4,
+        "bb": 1000,
+        "pool": "legacy_medium",
+        "ms": 1200,
+        "candidate": {
+          "policy": "pinned",
+          "samples": 73
+        },
+        "count": 45
+      }
+    ]
+  }
+}

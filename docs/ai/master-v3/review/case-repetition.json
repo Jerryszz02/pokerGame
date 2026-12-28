@@ -1,0 +1,937 @@
+{
+  "scope": "seed sensitivity on selected cases only",
+  "repetitions": 64,
+  "seconds": 571.163,
+  "manifest": "a0ebe65d14197e70370b6e544d686c37f3052fa789aa6556c0b22f9def12190b",
+  "bank": "e6a91c07063b7215b76553d1b956b70671a17e71458a03da2cef47ab1054e9b6",
+  "cases": {
+    "natural/569": {
+      "street": "turn",
+      "original": {
+        "action_type": "all_in",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          5.479,
+          4.741,
+          6.216
+        ],
+        "all_models_lose_one": 51,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 51
+          },
+          {
+            "action_type": "raise",
+            "amount": 450,
+            "count": 13
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          6.985,
+          6.985,
+          6.985
+        ],
+        "all_models_lose_one": 64,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 64
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        -1.507,
+        -2.244,
+        -0.77
+      ]
+    },
+    "natural/628": {
+      "street": "flop",
+      "original": {
+        "action_type": "check",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          2.545,
+          2.292,
+          2.797
+        ],
+        "all_models_lose_one": 53,
+        "actions": [
+          {
+            "action_type": "check",
+            "amount": 0,
+            "count": 53
+          },
+          {
+            "action_type": "raise",
+            "amount": 20,
+            "count": 8
+          },
+          {
+            "action_type": "raise",
+            "amount": 44,
+            "count": 3
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          1.932,
+          1.609,
+          2.255
+        ],
+        "all_models_lose_one": 38,
+        "actions": [
+          {
+            "action_type": "check",
+            "amount": 0,
+            "count": 38
+          },
+          {
+            "action_type": "raise",
+            "amount": 20,
+            "count": 21
+          },
+          {
+            "action_type": "raise",
+            "amount": 44,
+            "count": 5
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        0.613,
+        0.268,
+        0.958
+      ]
+    },
+    "natural/1005": {
+      "street": "flop",
+      "original": {
+        "action_type": "raise",
+        "amount": 20
+      },
+      "73": {
+        "loss_bb": [
+          2.135,
+          1.878,
+          2.392
+        ],
+        "all_models_lose_one": 25,
+        "actions": [
+          {
+            "action_type": "raise",
+            "amount": 20,
+            "count": 28
+          },
+          {
+            "action_type": "check",
+            "amount": 0,
+            "count": 25
+          },
+          {
+            "action_type": "raise",
+            "amount": 22,
+            "count": 7
+          },
+          {
+            "action_type": "raise",
+            "amount": 40,
+            "count": 4
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          1.383,
+          1.218,
+          1.548
+        ],
+        "all_models_lose_one": 4,
+        "actions": [
+          {
+            "action_type": "raise",
+            "amount": 22,
+            "count": 28
+          },
+          {
+            "action_type": "raise",
+            "amount": 20,
+            "count": 26
+          },
+          {
+            "action_type": "raise",
+            "amount": 40,
+            "count": 6
+          },
+          {
+            "action_type": "check",
+            "amount": 0,
+            "count": 4
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        0.752,
+        0.436,
+        1.069
+      ]
+    },
+    "natural/1314": {
+      "street": "river",
+      "original": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          10.904,
+          10.286,
+          11.522
+        ],
+        "all_models_lose_one": 61,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 60
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 3
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 1
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          11.436,
+          11.276,
+          11.596
+        ],
+        "all_models_lose_one": 64,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 63
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 1
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        -0.532,
+        -1.167,
+        0.103
+      ]
+    },
+    "natural/1594": {
+      "street": "preflop",
+      "original": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          5.505,
+          4.525,
+          6.486
+        ],
+        "all_models_lose_one": 48,
+        "actions": [
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 23
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 16
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 10
+          },
+          {
+            "action_type": "raise",
+            "amount": 840,
+            "count": 9
+          },
+          {
+            "action_type": "raise",
+            "amount": 575,
+            "count": 4
+          },
+          {
+            "action_type": "raise",
+            "amount": 430,
+            "count": 2
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          0.51,
+          0.071,
+          0.949
+        ],
+        "all_models_lose_one": 7,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 57
+          },
+          {
+            "action_type": "raise",
+            "amount": 840,
+            "count": 4
+          },
+          {
+            "action_type": "raise",
+            "amount": 575,
+            "count": 1
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 1
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 1
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        4.995,
+        3.915,
+        6.076
+      ]
+    },
+    "natural/2652": {
+      "street": "flop",
+      "original": {
+        "action_type": "raise",
+        "amount": 20
+      },
+      "73": {
+        "loss_bb": [
+          4.654,
+          4.109,
+          5.199
+        ],
+        "all_models_lose_one": 40,
+        "actions": [
+          {
+            "action_type": "raise",
+            "amount": 20,
+            "count": 30
+          },
+          {
+            "action_type": "raise",
+            "amount": 269,
+            "count": 16
+          },
+          {
+            "action_type": "check",
+            "amount": 0,
+            "count": 10
+          },
+          {
+            "action_type": "raise",
+            "amount": 489,
+            "count": 5
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 3
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          3.467,
+          3.014,
+          3.921
+        ],
+        "all_models_lose_one": 21,
+        "actions": [
+          {
+            "action_type": "raise",
+            "amount": 269,
+            "count": 30
+          },
+          {
+            "action_type": "raise",
+            "amount": 20,
+            "count": 20
+          },
+          {
+            "action_type": "raise",
+            "amount": 489,
+            "count": 9
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 4
+          },
+          {
+            "action_type": "check",
+            "amount": 0,
+            "count": 1
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        1.187,
+        0.383,
+        1.991
+      ]
+    },
+    "natural/2709": {
+      "street": "preflop",
+      "original": {
+        "action_type": "all_in",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          5.648,
+          5.158,
+          6.137
+        ],
+        "all_models_lose_one": 2,
+        "actions": [
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 56
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 5
+          },
+          {
+            "action_type": "raise",
+            "amount": 875,
+            "count": 2
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 1
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          6.403,
+          5.828,
+          6.978
+        ],
+        "all_models_lose_one": 3,
+        "actions": [
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 40
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 21
+          },
+          {
+            "action_type": "raise",
+            "amount": 1275,
+            "count": 2
+          },
+          {
+            "action_type": "raise",
+            "amount": 875,
+            "count": 1
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        -0.755,
+        -1.549,
+        0.038
+      ]
+    },
+    "natural/2759": {
+      "street": "preflop",
+      "original": {
+        "action_type": "raise",
+        "amount": 741
+      },
+      "73": {
+        "loss_bb": [
+          6.4,
+          5.311,
+          7.489
+        ],
+        "all_models_lose_one": 40,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 24
+          },
+          {
+            "action_type": "raise",
+            "amount": 1132,
+            "count": 19
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 10
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 5
+          },
+          {
+            "action_type": "raise",
+            "amount": 741,
+            "count": 4
+          },
+          {
+            "action_type": "raise",
+            "amount": 456,
+            "count": 2
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          2.873,
+          2.581,
+          3.166
+        ],
+        "all_models_lose_one": 15,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 49
+          },
+          {
+            "action_type": "raise",
+            "amount": 1132,
+            "count": 15
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        3.527,
+        2.462,
+        4.592
+      ]
+    },
+    "natural/2908": {
+      "street": "preflop",
+      "original": {
+        "action_type": "raise",
+        "amount": 610
+      },
+      "73": {
+        "loss_bb": [
+          6.59,
+          5.343,
+          7.837
+        ],
+        "all_models_lose_one": 30,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 18
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 18
+          },
+          {
+            "action_type": "raise",
+            "amount": 920,
+            "count": 14
+          },
+          {
+            "action_type": "raise",
+            "amount": 610,
+            "count": 8
+          },
+          {
+            "action_type": "raise",
+            "amount": 390,
+            "count": 4
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 2
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          2.359,
+          1.746,
+          2.973
+        ],
+        "all_models_lose_one": 1,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 33
+          },
+          {
+            "action_type": "raise",
+            "amount": 920,
+            "count": 30
+          },
+          {
+            "action_type": "raise",
+            "amount": 610,
+            "count": 1
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        4.231,
+        2.927,
+        5.534
+      ]
+    },
+    "pressure-points/324": {
+      "street": "flop",
+      "original": {
+        "action_type": "fold",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          3.782,
+          2.576,
+          4.988
+        ],
+        "all_models_lose_one": 24,
+        "actions": [
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 40
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 24
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          6.146,
+          4.931,
+          7.361
+        ],
+        "all_models_lose_one": 39,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 39
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 25
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        -2.364,
+        -3.996,
+        -0.732
+      ]
+    },
+    "pressure-points/398": {
+      "street": "flop",
+      "original": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          15.907,
+          14.677,
+          17.137
+        ],
+        "all_models_lose_one": 53,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 48
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 10
+          },
+          {
+            "action_type": "raise",
+            "amount": 1096,
+            "count": 5
+          },
+          {
+            "action_type": "raise",
+            "amount": 1665,
+            "count": 1
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          18.2,
+          18.155,
+          18.246
+        ],
+        "all_models_lose_one": 64,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 63
+          },
+          {
+            "action_type": "raise",
+            "amount": 1096,
+            "count": 1
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        -2.294,
+        -3.511,
+        -1.076
+      ]
+    },
+    "pressure-points/848": {
+      "street": "flop",
+      "original": {
+        "action_type": "fold",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          11.178,
+          7.762,
+          14.594
+        ],
+        "all_models_lose_one": 21,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 36
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 21
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 7
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          2.286,
+          0.583,
+          3.989
+        ],
+        "all_models_lose_one": 3,
+        "actions": [
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 56
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 5
+          },
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 3
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        8.892,
+        5.59,
+        12.193
+      ]
+    },
+    "pressure-points/1158": {
+      "street": "turn",
+      "original": {
+        "action_type": "all_in",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          7.321,
+          6.266,
+          8.375
+        ],
+        "all_models_lose_one": 49,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 49
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 6
+          },
+          {
+            "action_type": "raise",
+            "amount": 1251,
+            "count": 5
+          },
+          {
+            "action_type": "raise",
+            "amount": 1754,
+            "count": 4
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          6.202,
+          4.971,
+          7.433
+        ],
+        "all_models_lose_one": 43,
+        "actions": [
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 43
+          },
+          {
+            "action_type": "raise",
+            "amount": 1754,
+            "count": 9
+          },
+          {
+            "action_type": "all_in",
+            "amount": 0,
+            "count": 8
+          },
+          {
+            "action_type": "raise",
+            "amount": 1251,
+            "count": 4
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        1.119,
+        -0.356,
+        2.593
+      ]
+    },
+    "pressure-points/1887": {
+      "street": "preflop",
+      "original": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "73": {
+        "loss_bb": [
+          6.729,
+          3.851,
+          9.607
+        ],
+        "all_models_lose_one": 16,
+        "actions": [
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 48
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 16
+          }
+        ]
+      },
+      "289": {
+        "loss_bb": [
+          1.262,
+          -0.143,
+          2.667
+        ],
+        "all_models_lose_one": 3,
+        "actions": [
+          {
+            "action_type": "fold",
+            "amount": 0,
+            "count": 61
+          },
+          {
+            "action_type": "call",
+            "amount": 0,
+            "count": 3
+          }
+        ]
+      },
+      "extra_gain_bb": [
+        5.467,
+        2.546,
+        8.388
+      ]
+    }
+  }
+}
