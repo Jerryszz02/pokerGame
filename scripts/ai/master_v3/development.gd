@@ -10,6 +10,7 @@ const FreeFlop := preload("res://scripts/ai/master_v3/free_flop.gd")
 const Joint := preload("res://scripts/ai/master_v3/joint.gd")
 const Recourse := preload("res://scripts/ai/master_v3/recourse.gd")
 const Independent := preload("res://scripts/ai/master_v3/independent_seats.gd")
+const Sizing := preload("res://scripts/ai/master_v3/sizing.gd")
 static var settings := {}
 var flags: Dictionary
 
@@ -82,4 +83,7 @@ func run_search(g: PokerRound, budget: AiStrategyBudget, solver: Search, varied:
 		solver.ranges = joint
 	else:
 		solver.ranges = Prior.new(g,{})
-	solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
+	var menu := [0.0,0.55,1.0]
+	if g.stage!="preflop" and flags.has("sizes"):
+		menu = Sizing.menu(g,flags.sizes)
+	solver.solve(g,budget,Search.ActionTree.actions(g,menu))
