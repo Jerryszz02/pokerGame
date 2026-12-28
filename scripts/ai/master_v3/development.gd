@@ -7,6 +7,7 @@ const Entry := preload("res://scripts/ai/master_v3/entry.gd")
 const Paired := preload("res://scripts/ai/master_v3/paired.gd")
 const Opposition := preload("res://scripts/ai/master_v3/opposition.gd")
 const FreeFlop := preload("res://scripts/ai/master_v3/free_flop.gd")
+const Joint := preload("res://scripts/ai/master_v3/joint.gd")
 static var settings := {}
 var flags: Dictionary
 
@@ -20,14 +21,16 @@ func _init() -> void:
 func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	if g.stage == "preflop" and g.get_to_call(s) < 6*g.big_blind and g.get_to_call(s) < g.players[s].stack:
 		return Entry.opening(g,s,budget.action_rng.randf(),flags.get("entry","original"))
-	if g.stage=="preflop" and flags.has("commit"):
+	if g.stage=="preflop" and (flags.has("commit") or flags.get("pairs")=="full"):
 		var base := Entry.opening(g,s,budget.action_rng.randf(),"original")
 		if not budget.checkpoint(base,1,0):
 			return {}
-		var solver := Commit.new()
-		solver.initialize(g,base.analysis,flags.commit=="guard")
-		solver.ranges = Prior.new(g,{})
-		solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
+		var solver: Search = Search.new()
+		if flags.has("commit"):
+			var guarded := Commit.new()
+			guarded.initialize(g,base.analysis,flags.commit=="guard")
+			solver = guarded
+		run_search(g,budget,solver,false)
 		return {}
 	if g.stage != "preflop" and flags.has("post"):
 		if flags.post=="late" and g.stage=="flop":
@@ -54,7 +57,18 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 			solver = scenarios
 		else:
 			solver = Paired.new()
-		solver.ranges = Prior.new(g,{})
-		solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
+		run_search(g,budget,solver,mixed and flags.post!="reply")
 		return {}
 	return super.decide(g,s,budget)
+
+func run_search(g: PokerRound, budget: AiStrategyBudget, solver: Search, varied: bool) -> void:
+	if flags.has("pairs"):
+		var joint := Joint.new(g,{})
+		joint.projection = flags.pairs
+		var shifts := Opposition.SHIFTS if varied else [[0.0,0.0]]
+		if not joint.prepare(g,budget,shifts):
+			return
+		solver.ranges = joint
+	else:
+		solver.ranges = Prior.new(g,{})
+	solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
