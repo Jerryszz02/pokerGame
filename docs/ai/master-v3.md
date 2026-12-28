@@ -222,3 +222,18 @@ python3 "$V/strata_study.py" "$R" --deadline "$D"
 ### Explaining the repeated cases
 
 After the selected-case repetition, use a **new stock** lab that includes `tools/master/v3/case_models.gd`. Run `python3 "$V/case_models.py" "$R" --deadline "$D"` with that lab in `M3_LAB`. This diagnostic compares the same two actions in independent batches under six fixed model settings. The script replays only the public prefix before masking. A positive gap favors the reference action over the tested action. These measurements estimate conditional differences for the selected cases only.
+
+### Betting horizon development study
+
+Use the fixed-only runtime with the future-bet scripts included. Leave the registered mixed replay unchanged.
+
+```sh
+"$G47" --headless --path . --quit-after 10 -s tests/master_v3/future_bets.gd
+python3 tools/master/lab/runtime.py "$R/runtime/r18-fast" --editor "$G47" --template "$TEMPLATE" --fixed-only
+export M3_LAB="$R/runtime/r18-fast"
+ARMS='{"mixed":{"policy":"pinned"},"future":{"policy":"future_bets"}}'
+python3 "$V/measure.py" "$R/meas18" "$OUT" --deadline "$D" --arms "$ARMS"
+python3 "$V/series.py" "$R/r18" --deadline "$D" --arms "$ARMS" --base mixed --pools legacy_medium legacy_hard medium master path external --snapshots "$OUT/learn/holdem" --single 18 --table 12 --chunk 5
+python3 "$V/synthesis.py" "$R/r18-report.json" "$R/r18" --arms mixed future --controls hard r2 mixed --bank "$R/meas18" --source "$OUT"
+python3 "$V/impact.py" "$R/r18" "$R/future-impact.json" --arm future --control mixed
+```

@@ -2,9 +2,9 @@
 
 **固定版在四类开发对手上超过单席和整桌的目标均值。正式验收仍未通过。** 两批单席和两批整桌相对 C4 均为正，校正下界也分别高于零。等时对照的下界略低于零，直接交手与超越 M2 的证据仍不足。未启用 C、D 留出对手，完整比赛数量也未达到预定精度。
 
-可重放版本为 [`m3-mixed`](../../scripts/ai/master_v3/pinned.gd)，代码提交 `4bddc19`。保留原 R2 供对比。仅供本地离线研究，未更换任何正式游戏策略。没有真人数据。
+可重放版本为 [`m3-mixed`](../../scripts/ai/master_v3/pinned.gd)，代码提交 `4bddc19`。保留原 R2 供对比。仅供本地离线研究，未更换任何正式游戏策略。没有真人数据。第 17 轮分层抽样和第 18 轮扩大下注模拟均未通过开发筛选，保持关闭。
 
-[运行前登记的版本和规模](master-v3/followup/development-review.json) · [重放命令](master-v3.md) · [第 1 至 6 轮](master-v3-results.md) · [第 7 至 16 轮和选型](master-v3-followup.md)
+[运行前登记的版本和规模](master-v3/followup/development-review.json) · [重放命令](master-v3.md) · [第 1 至 6 轮](master-v3-results.md) · [第 7 至 18 轮和选型](master-v3-followup.md)
 
 ## 八项结果
 
