@@ -1,0 +1,148 @@
+{
+  "scope": "Development review on new deals only. No C or D, no formal challenge, no promotion.",
+  "recorded_utc": "2026-12-28T09:13:15+00:00",
+  "code": "4bddc19cd29695c80247059402129ed19b2e3368",
+  "selection_sha256": "f423959180e326c32606e3d251a2835ba1f579c271e470a06af03c7c2726faa7",
+  "lab": {
+    "pack": "77e8514c40efad4ce1aa31909ae87c71ee4a94dcb17b58e9c6bdcc3ecd2ea89e",
+    "binary": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd",
+    "fixed_only": false
+  },
+  "candidate": {
+    "id": "m3-mixed",
+    "path": "scripts/ai/master_v3/pinned.gd",
+    "sha256": "fac88b488a8c7af0c53191008bcc83661bc8991ae6312babe25ab6e72197ee7e",
+    "policy": "pinned",
+    "samples": 73,
+    "depth": 4,
+    "table": null
+  },
+  "single_pools": [
+    "legacy_medium",
+    "legacy_hard",
+    "medium",
+    "master"
+  ],
+  "single_seats": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "single_depths_bb": [
+    50,
+    100
+  ],
+  "table_pools": [
+    "legacy_medium",
+    "legacy_hard"
+  ],
+  "table_styles": [
+    "Rock",
+    "Balanced",
+    "CallingStation"
+  ],
+  "table_seats": 4,
+  "table_depth_bb": 50,
+  "grids": {
+    "single": {
+      "labels": [
+        "dev-final-review-single-single-a",
+        "dev-final-review-single-single-b"
+      ],
+      "cells": 40,
+      "groups_per_cell_per_batch": 30,
+      "hands_per_arm": 9600,
+      "clocks_ms": {
+        "candidate": 1200,
+        "hard": 600,
+        "master_v2": 1200
+      }
+    },
+    "table": {
+      "labels": [
+        "dev-final-review-table-table-a",
+        "dev-final-review-table-table-b"
+      ],
+      "cells": 6,
+      "groups_per_cell_per_batch": 60,
+      "hands_per_arm": 2880,
+      "clocks_ms": {
+        "candidate": 1200,
+        "hard": 600,
+        "master_v2": 1200
+      }
+    },
+    "equal": {
+      "labels": [
+        "dev-final-review-equal-single-a",
+        "dev-final-review-equal-single-b"
+      ],
+      "cells": 40,
+      "groups_per_cell_per_batch": 30,
+      "hands_per_arm": 9600,
+      "clocks_ms": {
+        "candidate": 900,
+        "hard": 900
+      }
+    }
+  },
+  "endurance": {
+    "labels": [
+      "final-endurance-duel",
+      "final-endurance-free",
+      "final-endurance-night",
+      "final-endurance-stress"
+    ],
+    "clocks_ms": {
+      "candidate": 1200,
+      "hard": 600
+    },
+    "direct": {
+      "depths_bb": [
+        50,
+        100
+      ],
+      "groups_per_depth": 240,
+      "split_before_group_index": 120
+    },
+    "matches": {
+      "pool": "legacy_medium",
+      "groups_per_format": 30,
+      "seats": 4,
+      "depth_bb": 50,
+      "formats": [
+        "free",
+        "night"
+      ]
+    },
+    "stress": {
+      "pool": "legacy_medium",
+      "seats": 4,
+      "depths_bb": [
+        10,
+        200,
+        1000
+      ],
+      "groups_per_depth": 15,
+      "extrapolation_bb": 1000
+    }
+  },
+  "analysis": [
+    "Paired rotation groups. Weight cells equally and keep both batches, including fallback hands.",
+    "Describe paired 95% intervals, adjusted lower bounds with strength_series.estimate at round 2 for grids and duel only. No alpha spent on development.",
+    "Free and night use complete paired match rotations. Show win rates, descriptive differences, lengths and early exits only.",
+    "Reconcile public first divergences, 20 BB or greater swings and their covariance with the total gap. No trimming.",
+    "Recompute prospective blind sample requirements based only on development variance and cost. Keep the earlier forecasts."
+  ],
+  "execution": [
+    "Pinned unmodified timed build. One local game process, training stopped. Run single, table, endurance and equal serially.",
+    "No interim selection or sample resizing. Resume identical shards only. Leave incomplete results unscored.",
+    "If time permits, repeat adverse cells on disjoint development deals under separate labels and report separately. Do not combine."
+  ],
+  "deadlines_utc": {
+    "stop_simulation": "2026-12-28T16:32:28Z",
+    "end": "2026-12-28T17:09:08Z"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "scope": "development",
+  "inputs": {
+    "seconds": 5547.798,
+    "groups": 832,
+    "manifest": "bc431d2c8c9848b91c1ff6a36bfc0e92fd59b23bfb5bcb8f84c4ef3d24164d90",
+    "shards": "16eb5e21d39a8b5cdccb9b77fa4c42ec7ba226e6efc8ffd44e9ac2d3c791e369",
+    "pack": "29689feb07645672272c71c60d40847904949080e896d7e05b6b87ab21a4e676"
+  },
+  "arms": {
+    "adjacent": {
+      "options": {
+        "post": "mixed",
+        "sizes": "adjacent"
+      },
+      "policy": "development"
+    },
+    "individual": {
+      "options": {
+        "post": "mixed",
+        "seats": "independent"
+      },
+      "policy": "development"
+    },
+    "mixed": {
+      "options": {
+        "post": "mixed"
+      },
+      "policy": "development"
+    }
+  },
+  "comparisons": {
+    "adjacent": {
+      "gains": [
+        42.219791666666666,
+        1.5388020833333345
+      ],
+      "loss": {
+        "arm": 0.597919790476999,
+        "r2": 0.722811037856454,
+        "points": 1060
+      },
+      "minimum": {
+        "arm": 28.43125,
+        "hard": -9.29375
+      },
+      "vs_c4": {
+        "single": 97.03684895833334,
+        "table": 60.17578125
+      },
+      "p95_ms": 67.285,
+      "gates": {
+        "increment": true,
+        "high": true,
+        "worst": true,
+        "single": true,
+        "table": true
+      }
+    },
+    "individual": {
+      "gains": [
+        47.24453125,
+        -9.178124999999998
+      ],
+      "loss": {
+        "arm": 0.5996342820912547,
+        "r2": 0.722811037856454,
+        "points": 1060
+      },
+      "minimum": {
+        "arm": 17.50625,
+        "hard": -9.29375
+      },
+      "vs_c4": {
+        "single": 94.19075520833333,
+        "table": 88.67838541666667
+      },
+      "p95_ms": 63.558,
+      "gates": {
+        "increment": false,
+        "high": true,
+        "worst": true,
+        "single": true,
+        "table": true
+      }
+    },
+    "mixed": {
+      "gains": [
+        42.49375,
+        8.951822916666666
+      ],
+      "loss": {
+        "arm": 0.6027111295755314,
+        "r2": 0.722811037856454,
+        "points": 1060
+      },
+      "minimum": {
+        "arm": 31.3375,
+        "hard": -9.29375
+      },
+      "vs_c4": {
+        "single": 100.88033854166666,
+        "table": 85.00651041666667
+      },
+      "p95_ms": 63.598,
+      "gates": {
+        "increment": true,
+        "high": true,
+        "worst": true,
+        "single": true,
+        "table": true
+      }
+    }
+  },
+  "eligible": [
+    "mixed",
+    "adjacent"
+  ],
+  "selected": "mixed",
+  "diagnostic_replay": "mixed"
+}
