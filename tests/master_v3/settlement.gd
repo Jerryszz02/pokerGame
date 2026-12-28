@@ -45,7 +45,57 @@ func check(v: float, expected: float) -> void:
 		printerr("EV ",v," expected ",expected)
 		failed = true
 
+func exhaustive_river() -> void:
+	var even := river([10,10],[40,40])
+	var facing := river([10,20],[40,0])
+	var capped := river([10,40],[10,0])
+	var side := river([10,20,5],[40,0,0])
+	var hero: Array = even.players[0].hole_cards
+	var board := even.community_cards
+	var unknown := CardUtil.without_known(CardUtil.full_deck(),board+hero)
+	var own := HandEvaluator.evaluate(board+hero)
+	var short := cards("7D 7H")
+	var heads := 0
+	var multi := 0
+	var mass := 0.0
+	var measured := 0.0
+	var expected := 0.0
+	for i in unknown.size():
+		for j in range(i+1,unknown.size()):
+			var hand := [unknown[i],unknown[j]]
+			var key := CardUtil.card_key(hand[0])+" "+CardUtil.card_key(hand[1])
+			var other := HandEvaluator.evaluate(board+hand)
+			var result := HandEvaluator.compare_results(own,other)
+			var share := 0.5+0.5*result
+			check(price(facing,[key],"call"),share*40-10)
+			check(price(capped,[key],"call"),share*40-10)
+			check(price(even,[key],"check",0,[[1,"check",0]]),share*20)
+			# An uneven holding distribution and an exact reply rule on a
+			# non-standard raise. Every comparison is from the decision point.
+			var weight := 3.0 if hand[0].rank==hand[1].rank else 1.0
+			var stay: float = 0.2+0.08*other.rank_value
+			var called := price(even,[key],"raise",317,[[1,"call",0]])
+			var folded := price(even,[key],"raise",317,[[1,"fold",0]])
+			var net := share*(20+2*5.85)-5.85
+			check(called,net)
+			check(folded,20)
+			check(price(even,[key],"all_in",0,[[1,"call",0]]),share*100-40)
+			mass += weight
+			measured += weight*(stay*called+(1.0-stay)*folded)
+			expected += weight*(stay*net+(1.0-stay)*20)
+			heads += 1
+			if not short.has(hand[0]) and not short.has(hand[1]):
+				# Short always beats hero in the main pot. The contestable
+				# side pot has 30 BB after the 10 BB call.
+				check(price(side,[key,"7D 7H"],"call"),share*30-10)
+				multi += 1
+	check(measured/mass,expected/mass)
+	if heads!=990 or multi!=903:
+		failed = true
+	print("Enumerated holdings ",heads," heads-up, ",multi," side pot")
+
 func _initialize() -> void:
+	exhaustive_river()
 	var g := river([10,20],[40,0])
 	check(price(g,["KH KC"],"call"),30)
 	check(price(g,["7D 7H"],"call"),-10)
