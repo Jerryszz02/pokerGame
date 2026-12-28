@@ -15,10 +15,12 @@ def kind(action):
     return "call" if action[3] else action[2]
 
 
-def account(rows, arm, control):
+def account(rows, arm, control, *, partition=None):
+    """Optional attribution can also inspect public replies to the control after divergence."""
     strata = defaultdict(list)
     counts = Counter()
     hands = 0
+    groups = {"swing/","street/","action/"}
     for row in rows:
         batch,n,bb,pool,style,_=row["stream"].split("/")
         if any(len(row["trace"][k])!=int(n) for k in (arm,control)):
@@ -31,16 +33,21 @@ def account(rows, arm, control):
                 if x!=y:
                     raise ValueError("Inconsistent settlement")
                 continue
-            first = next(((ea,eb) for ea,eb in zip(a,b) if ea!=eb),None)
+            first = next(((i,ea,eb) for i,(ea,eb) in enumerate(zip(a,b)) if ea!=eb),None)
             if first is None:
                 raise ValueError("Missing first divergent action")
-            ea,eb = first
+            i,ea,eb = first
             if ea[:2]!=eb[:2] or ea[4:8]!=eb[4:8] or (ea[0]==0)==row["table"]:
                 raise ValueError("Unpaired public decision")
             # Hand net is already signed for the fixed seat on table grids.
             swing = (x-y)/20
             band = "buy_in" if abs(swing)>=int(bb) else ("20_to_buy_in" if abs(swing)>=20 else "below_20")
-            for k in ("all","swing/"+band,"street/"+ea[1],"action/"+ea[1]+"/"+kind(eb)+">"+kind(ea)):
+            keys = ["all","swing/"+band,"street/"+ea[1],"action/"+ea[1]+"/"+kind(eb)+">"+kind(ea)]
+            if partition:
+                for group, label in partition(a[:i],ea,eb,b[i+1:]).items():
+                    groups.add(group+"/")
+                    keys.append(group+"/"+label)
+            for k in keys:
                 counts[k]+=1
                 values[k]+=swing*100/int(n)
         if abs(values["all"]-(row["scores"][arm]-row["scores"][control]))>1e-5:
@@ -65,7 +72,7 @@ def account(rows, arm, control):
     if not result:
         return dict(hands=hands,groups=len(rows),strata=m,breakdown={})
     variance=result["all"]["cov"]
-    for group in ("swing/","street/","action/"):
+    for group in groups:
         subset = [v for k,v in result.items() if k.startswith(group)]
         for field in ("hands","mean","cov"):
             if not math.isclose(sum(v[field] for v in subset),result["all"][field],abs_tol=1e-7):

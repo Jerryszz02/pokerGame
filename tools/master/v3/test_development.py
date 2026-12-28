@@ -15,6 +15,7 @@ from case_models import select_pair, summarize as model_summary
 from seed_audit import align, describe as seed_report
 from select_dev import screen, rank, investigation
 from impact import account
+from opening_review import branch, explain, partitions, reference_effects
 
 
 class Development(unittest.TestCase):
@@ -142,6 +143,57 @@ class Development(unittest.TestCase):
         rows[0]["scores"]["a"]=0
         with self.assertRaises(ValueError):
             account(rows,"a","b")
+
+    def test_opening_gate_and_control_replies(self):
+        first = [1,"preflop","raise",60,20,30,1000,2,True]
+        fold = [0,"preflop","fold",0,40,80,980,2,False]
+        raise_to = [0,"preflop","raise",160,40,80,980,2,True]
+        end = [1,"preflop","fold",0,120,240,940,2,False]
+        self.assertEqual(branch([],fold),"unraised")
+        self.assertEqual(branch([first],fold),"facing_raise")
+        for amount, stack in ((120,1000),(40,40),(40,30)):
+            short = fold.copy()
+            short[4], short[6] = amount, stack
+            self.assertEqual(branch([first],short),"search")
+        self.assertEqual(branch([first],[0,"turn"]),"postflop")
+        call = [1,"preflop","call",120,120,240,940,2,False]
+        for tail, value in (([end],"all_folded"),([call],"called"),([first,call],"raised_again")):
+            self.assertEqual(partitions([first],fold,raise_to,tail)["response"],value)
+        with self.assertRaises(ValueError):
+            partitions([first],fold,raise_to,[])
+        # One public divergence per two rotations. All unaltered hands count too.
+        rows = []
+        for pool in ("legacy_medium","legacy_hard","medium","master"):
+            for i in range(2):
+                x = [-20,[first,fold]]
+                y = [60,[first,raise_to,end]] if i else x
+                rows.append(dict(stream=f"dev/2/50/{pool}/Rock/{i}",table=False,
+                                 trace={"candidate":[x,[0,[]]],"master_v2":[y,[0,[]]]},
+                                 scores={"candidate":-50,"master_v2":y[0]*2.5}))
+        result = explain(rows,["master_v2"])["original"]["master_v2"]
+        self.assertEqual(result["hands"],8)
+        for key in ("all","branch/facing_raise","facing/raise>fold","response/all_folded"):
+            self.assertEqual(result["breakdown"][key]["mean"],-100)
+            self.assertEqual(result["breakdown"][key]["hands"],2)
+        for invalid in (rows[:-1], rows + rows):
+            with self.assertRaises(ValueError):
+                explain(invalid,["master_v2"])
+
+    def test_opening_reference_keeps_the_mixed_strategy(self):
+        line = [["raise",70,"unused"]]
+        points = [dict(tag=name,line=line,index=i) for name,i in (("before",0),("after",1),("extra",1))]
+        rows = [dict(tag=p["tag"],street="preflop",stress=p["tag"]=="extra",
+                     actions={"mixed":0,"master_v2":1},moves=[{"action_type":a} for a in ("fold","raise")],
+                     mixtures={"mixed":[[0,.25],[1,.75]]},
+                     reference=[dict(bias=b,values=[0,v]) for b,v in ((.09,-4),(0,2),(-.09,8))])
+                for p in points]
+        data = reference_effects(rows,points)
+        self.assertEqual(data["all"]["points"],1)
+        self.assertEqual(data["raise>fold"]["sampled_actions"]["tight"],[-8])
+        self.assertEqual(data["raise>fold"]["action_probabilities"]["average"],[-.5])
+        self.assertEqual(data["call>fold"]["points"],0)
+        with self.assertRaises(ValueError):
+            reference_effects(rows[:-1],points)
 
     def test_search_promotion(self):
         def result(gains, loss=.89, worst=-5, table=1, ms=90):
