@@ -4,6 +4,8 @@ extends "res://scripts/ai/master_v3/retained.gd"
 const Commit := preload("res://scripts/ai/master_v3/commitment.gd")
 const Prior := preload("res://scripts/ai/master_v3/prior.gd")
 const Entry := preload("res://scripts/ai/master_v3/entry.gd")
+const Paired := preload("res://scripts/ai/master_v3/paired.gd")
+const Opposition := preload("res://scripts/ai/master_v3/opposition.gd")
 static var settings := {}
 var flags: Dictionary
 
@@ -23,6 +25,17 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 			return {}
 		var solver := Commit.new()
 		solver.initialize(g,base.analysis,flags.commit=="guard")
+		solver.ranges = Prior.new(g,{})
+		solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
+		return {}
+	if g.stage != "preflop" and flags.has("post"):
+		var opts := Policy.options(g)
+		var weights := Policy.project(opts,Policy.prior(g,s))
+		var base: Dictionary = opts.actions[Policy.choose(weights,budget.action_rng.randf())].duplicate()
+		base.decision_label = "M3 prior"
+		if not budget.checkpoint(base,1,0):
+			return {}
+		var solver: Search = Opposition.new() if flags.post == "mixed" else Paired.new()
 		solver.ranges = Prior.new(g,{})
 		solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
 		return {}
