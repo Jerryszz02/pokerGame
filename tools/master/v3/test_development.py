@@ -9,11 +9,29 @@ from transitions import summarize as switches
 from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
 from review_matches import STYLES_FIVE, summarize as match_review
+from seed_audit import align, describe as seed_report
 from select_dev import screen, rank, investigation
 from impact import account
 
 
 class Development(unittest.TestCase):
+    def test_independent_draws_preserve_point_weights(self):
+        moves = [dict(action_type="fold", amount=0), dict(action_type="call", amount=0)]
+        points = [dict(tag=k, moves=moves, mixtures={}, actions={"mixed":1},
+                       reference=[dict(best=0,values=[0,-v]) for v in (1,2,3)]) for k in ("a","b")]
+        rows = [dict(tag=f"replay/{p}/{i}",fallback=False,worlds=72,amount=0,
+                     action="fold" if p=="a" else "call") for i,p in enumerate("abababa")]
+        choices = align(points,rows,"replay")
+        out = seed_report(points,choices,3)
+        self.assertEqual(out["independent_loss"][0],1)
+        self.assertEqual(out["changed_action_type"][0],.5)
+        self.assertEqual(out["stable_costly"],["b"])
+        rows[-1]["fallback"]=True
+        with self.assertRaises(ValueError):
+            align(points,rows,"replay")
+        with self.assertRaises(ValueError):
+            seed_report(points,choices,4)
+
     def test_distribution_round_trip(self):
         row = {"actions":{"m":0},"mixtures":{"m":[[0.0,.25],[1.0,.75]]}}
         ref = {"values":[-1,3]}

@@ -1,0 +1,707 @@
+{
+  "scope": "development",
+  "inputs": {
+    "source": "e23e2186868ca8edfb2ea40a660a2106eee4afe3c935066f899f5ad1dfbce97b",
+    "pinned--1": "31760608b602a371da099fa76d27f4f97ba47943979c1fdc425ccda3c77805ef",
+    "pinned-1200": "74254aede6e7578ec59bc75b3a995ac0dd54eda25fe95312265302202ad8465e",
+    "pinned-900": "e12f68de58926ef6e68b796bb85ed8509e598d9f352a0129c28a7fa301f994ca"
+  },
+  "natural": {
+    "n": 3000,
+    "openings": 1809,
+    "fixed_search": {
+      "points": 1191,
+      "same_choice": 448,
+      "stable_costly": [
+        "natural/2",
+        "natural/541",
+        "natural/557",
+        "natural/569",
+        "natural/628",
+        "natural/746",
+        "natural/1005",
+        "natural/1314",
+        "natural/1594",
+        "natural/2524",
+        "natural/2652"
+      ],
+      "independent_loss": [
+        0.788,
+        0.686,
+        0.89
+      ],
+      "original_draw_loss": [
+        0.726,
+        0.604,
+        0.847
+      ],
+      "original_minus_independent": [
+        -0.062,
+        -0.149,
+        0.024
+      ],
+      "changed_from_original": [
+        0.449,
+        0.427,
+        0.47
+      ],
+      "changed_action_type": [
+        0.321,
+        0.302,
+        0.339
+      ]
+    },
+    "preflop": {
+      "points": 117,
+      "same_choice": 32,
+      "stable_costly": [
+        "natural/1594"
+      ],
+      "independent_loss": [
+        2.327,
+        1.838,
+        2.816
+      ],
+      "original_draw_loss": [
+        1.862,
+        1.229,
+        2.496
+      ],
+      "original_minus_independent": [
+        -0.465,
+        -1.047,
+        0.117
+      ],
+      "changed_from_original": [
+        0.566,
+        0.499,
+        0.634
+      ],
+      "changed_action_type": [
+        0.489,
+        0.425,
+        0.553
+      ]
+    },
+    "flop": {
+      "points": 472,
+      "same_choice": 126,
+      "stable_costly": [
+        "natural/2",
+        "natural/541",
+        "natural/557",
+        "natural/628",
+        "natural/746",
+        "natural/1005",
+        "natural/2652"
+      ],
+      "independent_loss": [
+        0.658,
+        0.521,
+        0.795
+      ],
+      "original_draw_loss": [
+        0.661,
+        0.498,
+        0.825
+      ],
+      "original_minus_independent": [
+        0.003,
+        -0.087,
+        0.093
+      ],
+      "changed_from_original": [
+        0.553,
+        0.52,
+        0.585
+      ],
+      "changed_action_type": [
+        0.324,
+        0.295,
+        0.354
+      ]
+    },
+    "turn": {
+      "points": 339,
+      "same_choice": 137,
+      "stable_costly": [
+        "natural/569",
+        "natural/2524"
+      ],
+      "independent_loss": [
+        0.618,
+        0.441,
+        0.795
+      ],
+      "original_draw_loss": [
+        0.579,
+        0.362,
+        0.796
+      ],
+      "original_minus_independent": [
+        -0.039,
+        -0.14,
+        0.061
+      ],
+      "changed_from_original": [
+        0.411,
+        0.372,
+        0.45
+      ],
+      "changed_action_type": [
+        0.33,
+        0.296,
+        0.365
+      ]
+    },
+    "river": {
+      "points": 263,
+      "same_choice": 153,
+      "stable_costly": [
+        "natural/1314"
+      ],
+      "independent_loss": [
+        0.555,
+        0.368,
+        0.743
+      ],
+      "original_draw_loss": [
+        0.524,
+        0.301,
+        0.748
+      ],
+      "original_minus_independent": [
+        -0.031,
+        -0.236,
+        0.174
+      ],
+      "changed_from_original": [
+        0.259,
+        0.219,
+        0.298
+      ],
+      "changed_action_type": [
+        0.227,
+        0.191,
+        0.262
+      ]
+    },
+    "timed_search": {
+      "points": 1191,
+      "same_choice": 662,
+      "stable_costly": [
+        "natural/2",
+        "natural/188",
+        "natural/472",
+        "natural/557",
+        "natural/569",
+        "natural/628",
+        "natural/784",
+        "natural/1058",
+        "natural/1114",
+        "natural/1249",
+        "natural/1268",
+        "natural/1305",
+        "natural/1314",
+        "natural/1554",
+        "natural/1821",
+        "natural/1959",
+        "natural/1999",
+        "natural/2048",
+        "natural/2524"
+      ],
+      "independent_loss": [
+        0.728,
+        0.63,
+        0.827
+      ],
+      "original_draw_loss": [
+        0.726,
+        0.604,
+        0.847
+      ],
+      "original_minus_independent": [
+        -0.003,
+        -0.093,
+        0.087
+      ],
+      "changed_from_original": [
+        0.444,
+        0.421,
+        0.468
+      ],
+      "changed_action_type": [
+        0.314,
+        0.293,
+        0.335
+      ]
+    }
+  },
+  "high": {
+    "n": 1060,
+    "openings": 534,
+    "fixed_search": {
+      "points": 526,
+      "same_choice": 280,
+      "stable_costly": [
+        "natural/628",
+        "natural/1005",
+        "natural/1314",
+        "natural/1594",
+        "natural/2652",
+        "pressure-points/324",
+        "pressure-points/398",
+        "pressure-points/1158"
+      ],
+      "independent_loss": [
+        1.103,
+        0.885,
+        1.322
+      ],
+      "original_draw_loss": [
+        0.957,
+        0.695,
+        1.219
+      ],
+      "original_minus_independent": [
+        -0.146,
+        -0.383,
+        0.09
+      ],
+      "changed_from_original": [
+        0.335,
+        0.303,
+        0.367
+      ],
+      "changed_action_type": [
+        0.263,
+        0.235,
+        0.29
+      ]
+    },
+    "preflop": {
+      "points": 75,
+      "same_choice": 25,
+      "stable_costly": [
+        "natural/1594"
+      ],
+      "independent_loss": [
+        2.617,
+        1.864,
+        3.37
+      ],
+      "original_draw_loss": [
+        1.964,
+        0.962,
+        2.967
+      ],
+      "original_minus_independent": [
+        -0.653,
+        -1.607,
+        0.301
+      ],
+      "changed_from_original": [
+        0.478,
+        0.39,
+        0.566
+      ],
+      "changed_action_type": [
+        0.379,
+        0.303,
+        0.455
+      ]
+    },
+    "flop": {
+      "points": 185,
+      "same_choice": 85,
+      "stable_costly": [
+        "natural/628",
+        "natural/1005",
+        "natural/2652",
+        "pressure-points/324",
+        "pressure-points/398"
+      ],
+      "independent_loss": [
+        1.179,
+        0.77,
+        1.589
+      ],
+      "original_draw_loss": [
+        1.11,
+        0.636,
+        1.584
+      ],
+      "original_minus_independent": [
+        -0.069,
+        -0.479,
+        0.342
+      ],
+      "changed_from_original": [
+        0.416,
+        0.36,
+        0.472
+      ],
+      "changed_action_type": [
+        0.301,
+        0.252,
+        0.351
+      ]
+    },
+    "turn": {
+      "points": 124,
+      "same_choice": 66,
+      "stable_costly": [
+        "pressure-points/1158"
+      ],
+      "independent_loss": [
+        0.666,
+        0.343,
+        0.988
+      ],
+      "original_draw_loss": [
+        0.434,
+        0.089,
+        0.779
+      ],
+      "original_minus_independent": [
+        -0.232,
+        -0.541,
+        0.077
+      ],
+      "changed_from_original": [
+        0.315,
+        0.251,
+        0.379
+      ],
+      "changed_action_type": [
+        0.262,
+        0.207,
+        0.317
+      ]
+    },
+    "river": {
+      "points": 142,
+      "same_choice": 104,
+      "stable_costly": [
+        "natural/1314"
+      ],
+      "independent_loss": [
+        0.587,
+        0.282,
+        0.892
+      ],
+      "original_draw_loss": [
+        0.681,
+        0.265,
+        1.097
+      ],
+      "original_minus_independent": [
+        0.094,
+        -0.3,
+        0.488
+      ],
+      "changed_from_original": [
+        0.173,
+        0.123,
+        0.222
+      ],
+      "changed_action_type": [
+        0.151,
+        0.106,
+        0.195
+      ]
+    }
+  },
+  "new": {
+    "n": 83,
+    "openings": 39,
+    "fixed_search": {
+      "points": 44,
+      "same_choice": 12,
+      "stable_costly": [
+        "natural/569"
+      ],
+      "independent_loss": [
+        1.957,
+        1.31,
+        2.603
+      ],
+      "original_draw_loss": [
+        1.954,
+        0.971,
+        2.938
+      ],
+      "original_minus_independent": [
+        -0.002,
+        -0.806,
+        0.801
+      ],
+      "changed_from_original": [
+        0.684,
+        0.584,
+        0.783
+      ],
+      "changed_action_type": [
+        0.608,
+        0.505,
+        0.711
+      ]
+    },
+    "preflop": {
+      "points": 22,
+      "same_choice": 4,
+      "stable_costly": [],
+      "independent_loss": [
+        2.349,
+        1.338,
+        3.359
+      ],
+      "original_draw_loss": [
+        2.128,
+        0.308,
+        3.947
+      ],
+      "original_minus_independent": [
+        -0.221,
+        -1.748,
+        1.307
+      ],
+      "changed_from_original": [
+        0.78,
+        0.676,
+        0.884
+      ],
+      "changed_action_type": [
+        0.678,
+        0.551,
+        0.805
+      ]
+    },
+    "flop": {
+      "points": 10,
+      "same_choice": 2,
+      "stable_costly": [],
+      "independent_loss": [
+        1.124,
+        0.172,
+        2.076
+      ],
+      "original_draw_loss": [
+        2.097,
+        1.154,
+        3.041
+      ],
+      "original_minus_independent": [
+        0.973,
+        0.224,
+        1.723
+      ],
+      "changed_from_original": [
+        0.767,
+        0.597,
+        0.937
+      ],
+      "changed_action_type": [
+        0.733,
+        0.543,
+        0.923
+      ]
+    },
+    "turn": {
+      "points": 7,
+      "same_choice": 3,
+      "stable_costly": [
+        "natural/569"
+      ],
+      "independent_loss": [
+        2.173,
+        0.471,
+        3.874
+      ],
+      "original_draw_loss": [
+        1.461,
+        -0.415,
+        3.338
+      ],
+      "original_minus_independent": [
+        -0.711,
+        -1.288,
+        -0.135
+      ],
+      "changed_from_original": [
+        0.417,
+        0.104,
+        0.729
+      ],
+      "changed_action_type": [
+        0.417,
+        0.104,
+        0.729
+      ]
+    },
+    "river": {
+      "points": 5,
+      "same_choice": 3,
+      "stable_costly": [],
+      "independent_loss": [
+        1.596,
+        -0.302,
+        3.494
+      ],
+      "original_draw_loss": [
+        1.596,
+        -0.132,
+        3.323
+      ],
+      "original_minus_independent": [
+        -0.001,
+        -1.143,
+        1.142
+      ],
+      "changed_from_original": [
+        0.467,
+        0.075,
+        0.859
+      ],
+      "changed_action_type": [
+        0.317,
+        0.023,
+        0.611
+      ]
+    }
+  },
+  "examples": [
+    {
+      "tag": "pressure-points/848",
+      "original": {
+        "action_type": "fold",
+        "amount": 0
+      },
+      "fixed": [
+        {
+          "action_type": "fold",
+          "amount": 0
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "fixed_loss": 10.13
+    },
+    {
+      "tag": "pressure-points/1887",
+      "original": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "fixed": [
+        {
+          "action_type": "fold",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        },
+        {
+          "action_type": "call",
+          "amount": 0
+        }
+      ],
+      "fixed_loss": 8.972
+    },
+    {
+      "tag": "pressure-points/398",
+      "original": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "fixed": [
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "call",
+          "amount": 0
+        },
+        {
+          "action_type": "call",
+          "amount": 0
+        }
+      ],
+      "fixed_loss": 18.224
+    },
+    {
+      "tag": "natural/2759",
+      "original": {
+        "action_type": "raise",
+        "amount": 741
+      },
+      "fixed": [
+        {
+          "action_type": "raise",
+          "amount": 741
+        },
+        {
+          "action_type": "raise",
+          "amount": 1132
+        },
+        {
+          "action_type": "raise",
+          "amount": 741
+        }
+      ],
+      "fixed_loss": 8.641
+    },
+    {
+      "tag": "natural/2908",
+      "original": {
+        "action_type": "raise",
+        "amount": 610
+      },
+      "fixed": [
+        {
+          "action_type": "raise",
+          "amount": 610
+        },
+        {
+          "action_type": "raise",
+          "amount": 610
+        },
+        {
+          "action_type": "all_in",
+          "amount": 0
+        }
+      ],
+      "fixed_loss": 5.855
+    },
+    {
+      "tag": "natural/2709",
+      "original": {
+        "action_type": "all_in",
+        "amount": 0
+      },
+      "fixed": [
+        {
+          "action_type": "fold",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        },
+        {
+          "action_type": "fold",
+          "amount": 0
+        }
+      ],
+      "fixed_loss": 5.043
+    }
+  ]
+}
