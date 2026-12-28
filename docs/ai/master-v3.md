@@ -1,6 +1,6 @@
 # Offline M3 experiment
 
-See [the six-round results and limits](master-v3-results.md). The recorded run used Godot 4.7 stable Mono (5b4e0cb0f).
+See [the initial six rounds](master-v3-results.md) and the [additional development trials](master-v3-followup.md). The original run used Godot 4.7 stable Mono (5b4e0cb0f).
 
 M3 is available only through explicit local strategy requests. The game has no M3 menu entry. Run from the repository root with an imported Godot 4 project. Set `G` to the Godot executable and `DOTNET_ROOT` when using the Mono build. NumPy is needed only for the existing paired statistical analysis.
 
