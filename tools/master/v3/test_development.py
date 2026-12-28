@@ -8,7 +8,7 @@ from synthesis import compare
 from transitions import summarize as switches
 from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
-from select_dev import screen, rank
+from select_dev import screen, rank, investigation
 from impact import account
 
 
@@ -87,6 +87,10 @@ class Development(unittest.TestCase):
                 "minimum":result([7,9],worst=-5.01),"zero":result([11,15],table=0)}
         self.assertEqual(rank(trials),["c","b","a"])
         self.assertEqual(rank({"failed":trials["minimum"]}),[])
+        self.assertEqual(investigation(trials),"c")
+        failed={"one":trials["minimum"],"two":result([15,90],worst=-7,table=-5)}
+        self.assertFalse(rank(failed))
+        self.assertEqual(investigation(failed),"one")
 
     def test_balanced_review(self):
         rows=[dict(stream=f"dev-x-{batch}/4/50/{pool}/{style}/{i}",table=True,

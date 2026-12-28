@@ -38,6 +38,13 @@ def rank(scores):
     return eligible
 
 
+def investigation(scores):
+    # A failed experiment remains a failure. Use the best observed tradeoff
+    # to choose one isolated replay for fresh, non-promotional diagnostics.
+    return min(scores,key=lambda a:(-sum(scores[a]["gates"].values()),
+               -min(scores[a]["gains"]),scores[a]["p95_ms"],a))
+
+
 def assess(folder, opponents, banks):
     rows, summary = load(folder)
     lock = json.loads((folder/"manifest.json").read_text())
@@ -94,7 +101,8 @@ def assess(folder, opponents, banks):
                            {k:st.mean(v) for k,v in effects.items()},costs[(95*len(costs)-1)//100]/1000)
     eligible = rank(scores)
     return dict(scope="development",inputs=summary,arms=arms,comparisons=scores,
-                eligible=eligible,selected=eligible[0] if eligible else None)
+                eligible=eligible,selected=eligible[0] if eligible else None,
+                diagnostic_replay=investigation(scores))
 
 
 if __name__=="__main__":
