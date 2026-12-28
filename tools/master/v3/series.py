@@ -27,7 +27,8 @@ def design(name, arms, controls, mode, single, table, ms, pools):
                     for style in STYLES:
                         jobs.append(dict(condition,n=4,bb=50,pool=pool,style=style))
             else:
-                sizes = [(4,50)] if mode=="default" else [(n,bb) for n in range(2,7) for bb in (50,100)]
+                seats = [2] if mode=="heads" else range(2,7)
+                sizes = [(4,50)] if mode=="default" else [(n,bb) for n in seats for bb in (50,100)]
                 for n,bb in sizes:
                     for pool in pools:
                         jobs.append(dict(condition,n=n,bb=bb,pool=pool))
@@ -136,7 +137,7 @@ if __name__=="__main__":
     p.add_argument("--arms",type=json.loads,required=True)
     p.add_argument("--controls",nargs="+",default=["hard","r2"])
     p.add_argument("--base",default="r2")
-    p.add_argument("--mode",choices=("default","grid"),default="default")
+    p.add_argument("--mode",choices=("default","grid","heads"),default="default")
     p.add_argument("--pools",nargs="+",choices=[*POOLS,"master","c4_peer",*SNAPSHOT_LEVELS],default=POOLS)
     p.add_argument("--snapshots",type=Path,help="Directory of frozen development tables")
     p.add_argument("--single",type=int,default=10)

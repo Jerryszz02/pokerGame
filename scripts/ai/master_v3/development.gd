@@ -6,6 +6,7 @@ const Prior := preload("res://scripts/ai/master_v3/prior.gd")
 const Entry := preload("res://scripts/ai/master_v3/entry.gd")
 const Paired := preload("res://scripts/ai/master_v3/paired.gd")
 const Opposition := preload("res://scripts/ai/master_v3/opposition.gd")
+const FreeFlop := preload("res://scripts/ai/master_v3/free_flop.gd")
 static var settings := {}
 var flags: Dictionary
 
@@ -42,6 +43,14 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 		if mixed:
 			var scenarios := Opposition.new()
 			scenarios.response_only = flags.post=="reply"
+			if flags.has("free") and g.stage=="flop" and g.get_to_call(s)==0:
+				if flags.free=="turn":
+					scenarios.streets = mini(2,budget.max_depth)
+				else:
+					var comparison := FreeFlop.new()
+					comparison.guard = flags.free
+					comparison.block = (budget.max_samples-1)/3
+					scenarios = comparison
 			solver = scenarios
 		else:
 			solver = Paired.new()
