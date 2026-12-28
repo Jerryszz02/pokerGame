@@ -7,9 +7,11 @@ import statistics as st
 from batch import run
 from report import read, interval, arena
 from diagnose_pairs import describe
+from learn import SEEDS
 
 POOLS = ["legacy_medium","legacy_hard","medium"]
 STYLES = ["Rock","Balanced","CallingStation"]
+SNAPSHOT_LEVELS = {"path":4,"external":1}
 
 
 def design(name, arms, controls, mode, single, table, ms, pools):
@@ -30,6 +32,32 @@ def design(name, arms, controls, mode, single, table, ms, pools):
                     for pool in pools:
                         jobs.append(dict(condition,n=n,bb=bb,pool=pool))
     return jobs
+
+
+def verify_groups(rows, jobs):
+    styles = STYLES + ["LooseAggressive","TightAggressive"]
+    expected = {}
+    for j in jobs:
+        for i in range(j["count"]):
+            key = "/".join(map(str,[j["split"],j["n"],j["bb"],j["pool"],j.get("style",styles[i%5]),i]))
+            if key in expected:
+                raise ValueError("Duplicate scheduled rotation")
+            expected[key] = j
+    for r in rows:
+        job = expected.pop(r["stream"],None)
+        if job is None or job["table"] != r["table"]:
+            raise ValueError("Unexpected rotation or mode")
+        keys = set(job["controls"]) | set(job["arms"])
+        if any(set(r[k])!=keys for k in ("scores","us","fallback")):
+            raise ValueError("Missing policy or inconsistent diagnostics")
+        if "trace" in r:
+            if set(r["trace"])!=keys or any(len(t)!=job["n"] for t in r["trace"].values()):
+                raise ValueError("Incomplete seat rotation")
+            for arm, hands in r["trace"].items():
+                if abs(sum(h[0] for h in hands)*5/len(hands)-r["scores"][arm])>1e-5:
+                    raise ValueError("Scores and chip records disagree")
+    if expected:
+        raise ValueError("Incomplete rotation grid")
 
 
 def summarize(rows,arms,controls,base):
@@ -81,8 +109,16 @@ def evaluate(a):
     if set(arms)&set(a.controls) or a.base not in [*a.controls,*arms]:
         raise ValueError("Invalid comparison arms")
     jobs = design(folder.name,arms,a.controls,a.mode,a.single,a.table,a.ms,a.pools)
+    for j in jobs:
+        method=j["pool"]
+        if method in SNAPSHOT_LEVELS:
+            if not a.snapshots or a.mode!="default" or j["count"]%3:
+                raise ValueError("Use complete seed rotations and 4p/50 BB for training snapshots")
+            level=SNAPSHOT_LEVELS[method]
+            j["snapshots"]=[str(a.snapshots.resolve()/f"{method}-{seed}-{level}.bin") for seed in SEEDS]
     run(folder, dict(entry="paired_trace",jobs=jobs),a.deadline,a.chunk)
     rows,seconds=read(folder)
+    verify_groups(rows,jobs)
     data=summarize(rows,arms,a.controls,a.base)
     for mode,d in data.items():
         print(mode,d["hands"],"hands per policy",flush=True)
@@ -101,7 +137,8 @@ if __name__=="__main__":
     p.add_argument("--controls",nargs="+",default=["hard","r2"])
     p.add_argument("--base",default="r2")
     p.add_argument("--mode",choices=("default","grid"),default="default")
-    p.add_argument("--pools",nargs="+",choices=POOLS,default=POOLS)
+    p.add_argument("--pools",nargs="+",choices=[*POOLS,"master","c4_peer",*SNAPSHOT_LEVELS],default=POOLS)
+    p.add_argument("--snapshots",type=Path,help="Directory of frozen development tables")
     p.add_argument("--single",type=int,default=10)
     p.add_argument("--table",type=int,default=5)
     p.add_argument("--ms",type=int,choices=[-1,900,1200],default=-1)

@@ -3,14 +3,25 @@ const Experiment := preload("res://scripts/ai/master_v3/development.gd")
 ## Development only. Record public decisions after the hand, never the game,
 ## seat cards or a tag in the candidate's inputs.
 const Base := preload("res://tools/master/v3/arena.gd")
+const Archive := preload("res://scripts/ai/master/strategy.gd")
+const Research := preload("res://scripts/ai/master_v3/research.gd")
 
 class TraceArena extends Base:
 	var variants := {}
 	var lines := {}
 	var record := true
 	var retained := preload("res://scripts/ai/master_v3/retained.gd")
+	var snapshot := ""
 
 	func request(id: String, sample: int, action: int) -> AiStrategy:
+		if id == "master":
+			return AiStrategy.candidate(id,"e3",Archive,sample,action,27,4,config.time_ms)
+		if id in ["path","external"]:
+			if snapshot.is_empty() or not Research.configure({"table":snapshot,"search":false}):
+				error = "Missing development snapshot"
+			return AiStrategy.candidate(id,"m3-training",Research,sample,action,37,4,config.time_ms)
+		if id == "c4_peer":
+			return super.request("hard",sample,action)
 		if id == "r2":
 			return AiStrategy.candidate(id,"m3-r2",retained,sample,action,73,4,config.time_ms)
 		if variants.has(id):
@@ -54,6 +65,11 @@ func _initialize() -> void:
 		var bb := int(job.get("bb",50))
 		var pool: String = job.get("pool",Base.POOL[i%3])
 		var style: String = job.get("style",Base.STYLES[i%5])
+		if pool in ["path","external"]:
+			if n!=4 or bb!=50 or job.get("snapshots",[]).size()!=3:
+				quit(1)
+				return
+			arena.snapshot = job.snapshots[i%3]
 		var deal := arena.deal(job.split,i,n,bb,pool,style)
 		arena.lines = {}
 		var row := arena.group(deal,job.controls + arena.variants.keys())

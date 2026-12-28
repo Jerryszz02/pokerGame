@@ -26,7 +26,7 @@ def build(args):
     binary = folder/"Godot"
     pack = binary.with_suffix(".pck")
     sources = [p for directory in ("scripts","tests/strength","tests/master_v3","tests/solver",
-                "tests/fixtures/master_v2","tools/master/lab","tools/master/v3","assets/art/generated/collections")
+                "tests/fixtures/master","tests/fixtures/master_v2","tools/master/lab","tools/master/v3","assets/art/generated/collections")
                for p in (ROOT/directory).rglob("*") if p.suffix in (".gd",".bin",".json",".csv",".txt")]
     source_map = {p.relative_to(ROOT).as_posix():digest(p) for p in sources}
     with zipfile.ZipFile(args.template) as z:

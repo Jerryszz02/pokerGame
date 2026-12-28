@@ -29,13 +29,22 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 		solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
 		return {}
 	if g.stage != "preflop" and flags.has("post"):
+		if flags.post=="late" and g.stage=="flop":
+			return super.decide(g,s,budget)
 		var opts := Policy.options(g)
 		var weights := Policy.project(opts,Policy.prior(g,s))
 		var base: Dictionary = opts.actions[Policy.choose(weights,budget.action_rng.randf())].duplicate()
 		base.decision_label = "M3 prior"
 		if not budget.checkpoint(base,1,0):
 			return {}
-		var solver: Search = Opposition.new() if flags.post == "mixed" else Paired.new()
+		var mixed: bool = flags.post=="mixed" or (flags.post in ["late","staged","reply"] and g.stage!="flop")
+		var solver: Search
+		if mixed:
+			var scenarios := Opposition.new()
+			scenarios.response_only = flags.post=="reply"
+			solver = scenarios
+		else:
+			solver = Paired.new()
 		solver.ranges = Prior.new(g,{})
 		solver.solve(g,budget,Search.ActionTree.actions(g,[0.0,0.55,1.0]))
 		return {}

@@ -15,7 +15,11 @@ GRID = [(opponent,style) for opponent in ("legacy_medium","legacy_hard") for sty
 def grid(root,name,arms,settings,n,deadline):
     jobs = [dict(split=name,pool=pool,style=style,arms=arms,controls=["hard","master_v2"],count=n)
             for pool,style in settings]
-    run(root/name,dict(entry="compare",jobs=jobs),deadline,2)
+    new = ["policy" in arm for arm in arms.values()]
+    if any(new) and not all(new):
+        raise ValueError("Use a consistent candidate interface")
+    entry = "paired_trace" if all(new) else "compare"
+    run(root/name,dict(entry=entry,jobs=jobs),deadline,2)
     rows,elapsed = read(root/name)
     groups = defaultdict(list)
     for row in rows:

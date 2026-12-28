@@ -51,7 +51,7 @@ func _initialize() -> void:
 	if pack.pck_start(args[0]) != OK:
 		quit(1)
 		return
-	for dir in ["scripts","assets/art/generated/collections","tests/solver","tests/strength","tests/master_v3","tests/fixtures/master_v2","tools/master/v3","tools/master/lab"]:
+	for dir in ["scripts","assets/art/generated/collections","tests/solver","tests/strength","tests/master_v3","tests/fixtures/master","tests/fixtures/master_v2","tools/master/v3","tools/master/lab"]:
 		collect("res://" + dir)
 	put("res://.godot/global_script_class_cache.cfg","res://.godot/global_script_class_cache.cfg")
 	add_text("res://project.godot",'config_version=5\n[application]\nconfig/name="M3Offline"\nrun/main_scene="res://runner.tscn"\n')

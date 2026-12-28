@@ -2,14 +2,23 @@ extends SceneTree
 ## Complete matches remain indivisible. Each comparison starts at identical
 ## positions and checks every common deck before writing the paired record.
 const Lab := preload("res://tools/master/v3/compare.gd")
+const Trace := preload("res://tools/master/v3/paired_trace.gd")
 const Arena := Lab.Arena
-var arena := Lab.Experiment.new()
+var arena: Arena
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var job: Dictionary = JSON.parse_string(args[0])
 	var out := FileAccess.open(args[1],FileAccess.WRITE)
-	arena.arms = {"candidate":job.candidate}
+	if job.candidate.has("policy"):
+		var trial := Trace.TraceArena.new()
+		trial.record = false
+		trial.variants = {"candidate":job.candidate}
+		arena = trial
+	else:
+		var baseline := Lab.Experiment.new()
+		baseline.arms = {"candidate":job.candidate}
+		arena = baseline
 	arena.config.mode = job.mode
 	arena.config.time_ms = int(job.ms)
 	arena.config.timed = job.ms >= 0

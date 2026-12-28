@@ -25,6 +25,9 @@ def run(folder, spec, deadline, chunk):
                *ROOT.glob("tools/master/v3/*.gd"), *ROOT.glob("tests/fixtures/master_v2/*")]
     inputs = set()
     for j in spec["jobs"]:
+        inputs.update(Path(p) for p in j.get("snapshots", []))
+        if j.get("pool") == "master":
+            sources.extend(ROOT.glob("tests/fixtures/master/*"))
         for key in ("reference", "bank"):
             if j.get(key):
                 inputs.add(Path(j[key]))
