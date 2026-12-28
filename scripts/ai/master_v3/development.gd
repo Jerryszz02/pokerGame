@@ -8,6 +8,7 @@ const Paired := preload("res://scripts/ai/master_v3/paired.gd")
 const Opposition := preload("res://scripts/ai/master_v3/opposition.gd")
 const FreeFlop := preload("res://scripts/ai/master_v3/free_flop.gd")
 const Joint := preload("res://scripts/ai/master_v3/joint.gd")
+const Recourse := preload("res://scripts/ai/master_v3/recourse.gd")
 static var settings := {}
 var flags: Dictionary
 
@@ -21,11 +22,13 @@ func _init() -> void:
 func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 	if g.stage == "preflop" and g.get_to_call(s) < 6*g.big_blind and g.get_to_call(s) < g.players[s].stack:
 		return Entry.opening(g,s,budget.action_rng.randf(),flags.get("entry","original"))
-	if g.stage=="preflop" and (flags.has("commit") or flags.get("pairs")=="full"):
+	if g.stage=="preflop" and (flags.has("commit") or flags.get("pairs")=="full" or flags.has("recourse")):
 		var base := Entry.opening(g,s,budget.action_rng.randf(),"original")
 		if not budget.checkpoint(base,1,0):
 			return {}
 		var solver: Search = Search.new()
+		if flags.has("recourse"):
+			solver.work_limit = Recourse.ROOT_LIMIT
 		if flags.has("commit"):
 			var guarded := Commit.new()
 			guarded.initialize(g,base.analysis,flags.commit=="guard")
@@ -45,6 +48,10 @@ func decide(g: PokerRound, s: int, budget: AiStrategyBudget) -> Dictionary:
 		var solver: Search
 		if mixed:
 			var scenarios := Opposition.new()
+			if flags.has("recourse"):
+				var replies := Recourse.new()
+				replies.closing_only = flags.recourse=="closed"
+				scenarios = replies
 			scenarios.response_only = flags.post=="reply"
 			if flags.has("free") and g.stage=="flop" and g.get_to_call(s)==0:
 				if flags.free=="turn":

@@ -16,6 +16,12 @@ static func cost(g: PokerRound, a: Dictionary) -> int:
 		"all_in": return p.stack
 	return 0
 
+func simulation() -> World:
+	return World.new()
+
+func reported_worlds() -> int:
+	return worlds
+
 func batch(g: PokerRound, moves: Array, count: int, rng: RandomNumberGenerator,
 		budget: AiStrategyBudget, bias := 0.0) -> Array:
 	var rows := []
@@ -29,7 +35,7 @@ func batch(g: PokerRound, moves: Array, count: int, rng: RandomNumberGenerator,
 		if streets > 1 and budget != null:
 			style += [-0.075,0.0,0.075][i%3]
 		for row in rows:
-			var v := World.new().value(g,w,row.move,streets,style,budget)
+			var v := simulation().value(g,w,row.move,streets,style,budget)
 			if not is_finite(v):
 				if budget == null or not budget.should_stop():
 					push_error("Invalid response or root")
@@ -61,10 +67,10 @@ static func rank_rows(rows: Array) -> Array:
 func publish(rows: Array, budget: AiStrategyBudget, checked: bool) -> bool:
 	var pick: Dictionary = rows[0].move.duplicate()
 	pick.decision_label = "M3"
-	pick.analysis = {"worlds":worlds,"verified":checked,"values":[]}
+	pick.analysis = {"worlds":reported_worlds(),"verified":checked,"values":[]}
 	for r in rows:
 		pick.analysis.values.append([r.move,r.ev,r.se,r.score])
-	return budget.checkpoint(pick,worlds+1,streets)
+	return budget.checkpoint(pick,reported_worlds()+1,streets)
 
 func solve(g: PokerRound, budget: AiStrategyBudget, moves: Array) -> void:
 	var limit := (mini(work_limit,budget.max_samples) if work_limit>0 else budget.max_samples) - 1

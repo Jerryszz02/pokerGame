@@ -41,7 +41,7 @@ func solve(g: PokerRound, budget: AiStrategyBudget, moves: Array) -> void:
 	if budget.max_samples < 19 or not verify:
 		super.solve(g,budget,moves)
 		return
-	var limit := budget.max_samples-1
+	var limit := (mini(work_limit,budget.max_samples) if work_limit>0 else budget.max_samples)-1
 	var pilot := limit/3
 	var first := batch(g,moves,pilot,budget.sample_rng,budget)
 	if first.is_empty() or not publish(ranking(first),budget,false):
