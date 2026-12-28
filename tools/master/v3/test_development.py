@@ -8,6 +8,7 @@ from synthesis import compare
 from transitions import summarize as switches
 from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
+from review_matches import STYLES_FIVE, summarize as match_review
 from select_dev import screen, rank, investigation
 from impact import account
 
@@ -106,6 +107,36 @@ class Development(unittest.TestCase):
             development_grid(rows,"single","hard")
         with self.assertRaises((AssertionError, ValueError)):
             development_grid(rows[:-1],"table","hard")
+
+    def test_paired_match_review(self):
+        jobs, rows = [], []
+        for kind, depth, seats, count in (("duel",50,2,60),("duel",100,2,60),
+                                            ("night",50,4,5),("free",50,4,5)):
+            duel = kind == "duel"
+            pool = "hard" if duel else "legacy_medium"
+            jobs.append(dict(kind=kind, split="dev-"+kind, mode="reset" if duel else kind,
+                             n=seats, bb=depth, count=count, pool=pool))
+            for i in range(count):
+                style = "default" if duel else STYLES_FIVE[i % 5]
+                scores = {"candidate":depth+i%2} if duel else {"candidate":.5,"hard":.25}
+                hands = [1,1] if duel else [9,10,10,10]
+                rows.append(dict(kind=kind, stream=f"dev-{kind}/{seats}/{depth}/{pool}/{style}/{i}",
+                                 scores=scores, hands={a:list(hands) for a in scores},
+                                 early={a:[int(n==9) for n in hands] for a in scores},
+                                 us={a:[42] for a in scores}, fallback={a:0 for a in scores}))
+        data = match_review(rows, jobs, 30)
+        self.assertEqual(data["direct"]["batches"],[75.5,75.5])
+        night = data["cells"]["night/50"]
+        self.assertEqual(night["paired"],[.25,.25,.25])
+        self.assertEqual(night["candidate"]["wins"],10)
+        self.assertEqual(night["candidate"]["by_hand"],{9:5})
+        self.assertEqual(night["candidate"]["appearances"],20)
+        for incomplete in (rows[:-1],rows[:-1]+rows[:1]):
+            with self.assertRaises(ValueError):
+                match_review(incomplete,jobs,30)
+        rows[-1]["hands"]["candidate"].pop()
+        with self.assertRaises(ValueError):
+            match_review(rows,jobs,30)
 
     def test_frozen_opponents(self):
         settings = [("legacy_hard","Rock")]
