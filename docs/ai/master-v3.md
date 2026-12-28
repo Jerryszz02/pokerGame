@@ -203,3 +203,18 @@ An independent recheck uses new stream labels after the whole recorded review. I
 The recorded recheck uses 45 rotations per cell, chosen from completed runtime measurements. Use the stock lab and the first complete timed schedules to reproduce it. For an exact historical pack, build with the GDScript at `4bddc19` and retain its source manifest. Later optional ablations add separate scripts to the lab. The main review and the recheck require the original pack digest.
 
 For the 45-group recheck export, run `python3 "$V/review_recheck.py" "$R" --count 45 --report "$R/recheck-export.json"` after completing the timed recheck. Independently, `python3 "$V/replay_grid.py" "$R" --deadline "$D"` compares the first full cycle of five styles from each batch and cell against the corresponding timed records. This fixed-work check also records a separate comparison against R2. Use a fixed-work lab containing every original source digest, including the pinned replay. Neither command changes the original scores.
+
+### Stratified development study
+
+The first 16 trials and the pinned review precede this separate study. Build a new fixed-only lab containing the stratified scripts. Keep the source files and pack used for the pinned timed review. Run each step to completion before starting the next one.
+
+```sh
+"$G47" --headless --path . --quit-after 10 -s tests/master_v3/stratified.gd
+python3 tools/master/lab/runtime.py "$R/runtime/r17-fast" --editor "$G47" --template "$TEMPLATE" --fixed-only
+export M3_LAB="$R/runtime/r17-fast"
+ARMS='{"mixed":{"policy":"pinned"},"board":{"policy":"stratified_board"},"reply":{"policy":"stratified_reply"},"both":{"policy":"stratified"}}'
+python3 "$V/measure.py" "$R/meas17" "$OUT" --deadline "$D" --arms "$ARMS"
+python3 "$V/series.py" "$R/r17" --deadline "$D" --arms "$ARMS" --base mixed --pools legacy_medium legacy_hard medium master path external --snapshots "$OUT/learn/holdem" --single 30 --table 20 --chunk 5
+python3 "$V/synthesis.py" "$R/r17-report.json" "$R/r17" --arms mixed board reply both --controls hard r2 mixed --bank "$R/meas17" --source "$OUT"
+python3 "$V/strata_study.py" "$R" --deadline "$D"
+```
