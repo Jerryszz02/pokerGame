@@ -1,0 +1,633 @@
+{
+  "r9": {
+    "source": {
+      "seconds": 471.965,
+      "groups": 360,
+      "manifest": "198f00584726b0a41327fc917a60d40f7c6bf44c98ac0197c031f436b7f6684d",
+      "shards": "c49b6c0ff47b36d6ea4c80732ca7016c4f76f7ba0ebeebff204416b729e5b4ae",
+      "pack": "db42accf95d0cd6d4f26b3b1bfc4cf15863b5d7580b4e50b900afebcadc46239"
+    },
+    "arm": "mixed",
+    "control": "hard",
+    "single": {
+      "hands": 720,
+      "groups": 180,
+      "strata": 6,
+      "breakdown": {
+        "all": {
+          "hands": 204,
+          "mean": 163.438,
+          "ci95": [
+            42.342,
+            284.533
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 74,
+          "mean": 98.688,
+          "ci95": [
+            12.412,
+            184.963
+          ],
+          "variance_share": 0.508466
+        },
+        "street/preflop": {
+          "hands": 129,
+          "mean": 56.208,
+          "ci95": [
+            -26.612,
+            139.029
+          ],
+          "variance_share": 0.470097
+        },
+        "street/turn": {
+          "hands": 1,
+          "mean": 8.542,
+          "ci95": [
+            -8.2,
+            25.283
+          ],
+          "variance_share": 0.021437
+        },
+        "swing/20_to_buy_in": {
+          "hands": 20,
+          "mean": -9.569,
+          "ci95": [
+            -58.933,
+            39.795
+          ],
+          "variance_share": 0.179559
+        },
+        "swing/below_20": {
+          "hands": 151,
+          "mean": 0.896,
+          "ci95": [
+            -13.151,
+            14.943
+          ],
+          "variance_share": 0.021876
+        },
+        "swing/buy_in": {
+          "hands": 33,
+          "mean": 172.111,
+          "ci95": [
+            65.258,
+            278.965
+          ],
+          "variance_share": 0.798566
+        }
+      }
+    },
+    "table": {
+      "hands": 720,
+      "groups": 180,
+      "strata": 12,
+      "breakdown": {
+        "all": {
+          "hands": 461,
+          "mean": 183.514,
+          "ci95": [
+            42.978,
+            324.05
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 128,
+          "mean": 18.771,
+          "ci95": [
+            -46.169,
+            83.711
+          ],
+          "variance_share": 0.221169
+        },
+        "street/preflop": {
+          "hands": 332,
+          "mean": 171.069,
+          "ci95": [
+            48.293,
+            293.846
+          ],
+          "variance_share": 0.769895
+        },
+        "street/turn": {
+          "hands": 1,
+          "mean": -6.326,
+          "ci95": [
+            -18.726,
+            6.073
+          ],
+          "variance_share": 0.008936
+        },
+        "swing/20_to_buy_in": {
+          "hands": 32,
+          "mean": 20.951,
+          "ci95": [
+            -46.687,
+            88.59
+          ],
+          "variance_share": 0.289933
+        },
+        "swing/below_20": {
+          "hands": 391,
+          "mean": -30.708,
+          "ci95": [
+            -51.001,
+            -10.416
+          ],
+          "variance_share": 0.02628
+        },
+        "swing/buy_in": {
+          "hands": 38,
+          "mean": 193.271,
+          "ci95": [
+            83.153,
+            303.389
+          ],
+          "variance_share": 0.683787
+        }
+      }
+    }
+  },
+  "equal9": {
+    "source": {
+      "seconds": 3439.136,
+      "groups": 624,
+      "manifest": "5589fd528a34ad0e7b65e4729a57e8014d93e9c61a12e098831af3618379b6c2",
+      "shards": "bab1b6dd45ad5f28266b13a42dc0ac027389dc4e01cf463cef11271d918d3fcb",
+      "pack": "fe7522af1d8202730bd444e919b0d6d42e84dbdd450ddaf85b50501559c80a0f"
+    },
+    "arm": "mixed",
+    "control": "hard",
+    "single": {
+      "hands": 1920,
+      "groups": 480,
+      "strata": 60,
+      "breakdown": {
+        "all": {
+          "hands": 566,
+          "mean": 62.843,
+          "ci95": [
+            -49.457,
+            175.144
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 202,
+          "mean": -9.631,
+          "ci95": [
+            -97.143,
+            77.882
+          ],
+          "variance_share": 0.616037
+        },
+        "street/preflop": {
+          "hands": 352,
+          "mean": 61.385,
+          "ci95": [
+            -3.187,
+            125.957
+          ],
+          "variance_share": 0.329698
+        },
+        "street/river": {
+          "hands": 1,
+          "mean": 1.646,
+          "ci95": [
+            -1.58,
+            4.872
+          ],
+          "variance_share": 0.000904
+        },
+        "street/turn": {
+          "hands": 11,
+          "mean": 9.443,
+          "ci95": [
+            -13.949,
+            32.836
+          ],
+          "variance_share": 0.05336
+        },
+        "swing/20_to_buy_in": {
+          "hands": 89,
+          "mean": -97.142,
+          "ci95": [
+            -169.043,
+            -25.241
+          ],
+          "variance_share": 0.436983
+        },
+        "swing/below_20": {
+          "hands": 407,
+          "mean": -19.827,
+          "ci95": [
+            -31.134,
+            -8.52
+          ],
+          "variance_share": 0.01161
+        },
+        "swing/buy_in": {
+          "hands": 70,
+          "mean": 179.812,
+          "ci95": [
+            98.839,
+            260.784
+          ],
+          "variance_share": 0.551407
+        }
+      }
+    },
+    "table": {
+      "hands": 576,
+      "groups": 144,
+      "strata": 12,
+      "breakdown": {
+        "all": {
+          "hands": 413,
+          "mean": 59.783,
+          "ci95": [
+            -68.804,
+            188.37
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 126,
+          "mean": -11.962,
+          "ci95": [
+            -92.766,
+            68.843
+          ],
+          "variance_share": 0.43184
+        },
+        "street/preflop": {
+          "hands": 285,
+          "mean": 72.031,
+          "ci95": [
+            -21.582,
+            165.644
+          ],
+          "variance_share": 0.567699
+        },
+        "street/turn": {
+          "hands": 2,
+          "mean": -0.286,
+          "ci95": [
+            -2.618,
+            2.045
+          ],
+          "variance_share": 0.000461
+        },
+        "swing/20_to_buy_in": {
+          "hands": 36,
+          "mean": 1.059,
+          "ci95": [
+            -73.931,
+            76.049
+          ],
+          "variance_share": 0.29636
+        },
+        "swing/below_20": {
+          "hands": 346,
+          "mean": -43.142,
+          "ci95": [
+            -70.088,
+            -16.196
+          ],
+          "variance_share": 0.0323
+        },
+        "swing/buy_in": {
+          "hands": 31,
+          "mean": 101.866,
+          "ci95": [
+            -7.17,
+            210.903
+          ],
+          "variance_share": 0.67134
+        }
+      }
+    }
+  },
+  "r12": {
+    "source": {
+      "seconds": 1814.048,
+      "groups": 1560,
+      "manifest": "58007689086592c76e8acb2eeef74135b58b1efe089db6b5eae66fe8c7766876",
+      "shards": "7d9d98cb86fc6529d70b1db6a584f7fc8d549d4fa5df5eeba2b1876b9c48d5be",
+      "pack": "252e1581403654f13e6d960fc1b550677772a396648cd6fefe80b7efe8496b27"
+    },
+    "arm": "mixed",
+    "control": "hard",
+    "single": {
+      "hands": 2400,
+      "groups": 1200,
+      "strata": 16,
+      "breakdown": {
+        "all": {
+          "hands": 818,
+          "mean": 115.844,
+          "ci95": [
+            39.634,
+            192.054
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 535,
+          "mean": 98.388,
+          "ci95": [
+            36.284,
+            160.491
+          ],
+          "variance_share": 0.660762
+        },
+        "street/preflop": {
+          "hands": 241,
+          "mean": 13.165,
+          "ci95": [
+            -30.323,
+            56.652
+          ],
+          "variance_share": 0.32303
+        },
+        "street/river": {
+          "hands": 4,
+          "mean": 2.002,
+          "ci95": [
+            -2.573,
+            6.577
+          ],
+          "variance_share": 0.003676
+        },
+        "street/turn": {
+          "hands": 38,
+          "mean": 2.29,
+          "ci95": [
+            -6.308,
+            10.887
+          ],
+          "variance_share": 0.012532
+        },
+        "swing/20_to_buy_in": {
+          "hands": 112,
+          "mean": -9.531,
+          "ci95": [
+            -65.508,
+            46.446
+          ],
+          "variance_share": 0.50657
+        },
+        "swing/below_20": {
+          "hands": 635,
+          "mean": -15.129,
+          "ci95": [
+            -25.695,
+            -4.564
+          ],
+          "variance_share": 0.019168
+        },
+        "swing/buy_in": {
+          "hands": 71,
+          "mean": 140.504,
+          "ci95": [
+            86.444,
+            194.564
+          ],
+          "variance_share": 0.474261
+        }
+      }
+    },
+    "table": {
+      "hands": 1440,
+      "groups": 360,
+      "strata": 12,
+      "breakdown": {
+        "all": {
+          "hands": 972,
+          "mean": 110.108,
+          "ci95": [
+            17.303,
+            202.913
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 351,
+          "mean": 53.656,
+          "ci95": [
+            -2.989,
+            110.301
+          ],
+          "variance_share": 0.364742
+        },
+        "street/preflop": {
+          "hands": 606,
+          "mean": 49.062,
+          "ci95": [
+            -24.908,
+            123.033
+          ],
+          "variance_share": 0.62035
+        },
+        "street/turn": {
+          "hands": 15,
+          "mean": 7.389,
+          "ci95": [
+            -4.9,
+            19.678
+          ],
+          "variance_share": 0.014908
+        },
+        "swing/20_to_buy_in": {
+          "hands": 93,
+          "mean": 11.583,
+          "ci95": [
+            -42.774,
+            65.941
+          ],
+          "variance_share": 0.361184
+        },
+        "swing/below_20": {
+          "hands": 803,
+          "mean": -35.938,
+          "ci95": [
+            -51.542,
+            -20.333
+          ],
+          "variance_share": 0.029149
+        },
+        "swing/buy_in": {
+          "hands": 76,
+          "mean": 134.462,
+          "ci95": [
+            63.409,
+            205.514
+          ],
+          "variance_share": 0.609668
+        }
+      }
+    }
+  },
+  "r14": {
+    "source": {
+      "seconds": 1055.114,
+      "groups": 600,
+      "manifest": "f76aa4f577876aa7f719f26ced882dca2926a4c46654aa2192296275798224e3",
+      "shards": "e21354db55f143ba698c6789d58ee9031aef71499573cf69789a87d5496f54ab",
+      "pack": "401089daa32bb2123979ad1024fc10137a5958ea2e95b38007038ba80523d805"
+    },
+    "arm": "mixed",
+    "control": "hard",
+    "single": {
+      "hands": 1440,
+      "groups": 360,
+      "strata": 12,
+      "breakdown": {
+        "all": {
+          "hands": 446,
+          "mean": 1.063,
+          "ci95": [
+            -78.889,
+            81.014
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 160,
+          "mean": 12.406,
+          "ci95": [
+            -32.306,
+            57.118
+          ],
+          "variance_share": 0.301988
+        },
+        "street/preflop": {
+          "hands": 276,
+          "mean": -10.299,
+          "ci95": [
+            -77.549,
+            56.952
+          ],
+          "variance_share": 0.696799
+        },
+        "street/turn": {
+          "hands": 10,
+          "mean": -1.045,
+          "ci95": [
+            -3.69,
+            1.6
+          ],
+          "variance_share": 0.001213
+        },
+        "swing/20_to_buy_in": {
+          "hands": 68,
+          "mean": -93.573,
+          "ci95": [
+            -136.941,
+            -50.205
+          ],
+          "variance_share": 0.318478
+        },
+        "swing/below_20": {
+          "hands": 336,
+          "mean": -15.281,
+          "ci95": [
+            -29.025,
+            -1.538
+          ],
+          "variance_share": 0.031871
+        },
+        "swing/buy_in": {
+          "hands": 42,
+          "mean": 109.917,
+          "ci95": [
+            46.281,
+            173.552
+          ],
+          "variance_share": 0.649651
+        }
+      }
+    },
+    "table": {
+      "hands": 960,
+      "groups": 240,
+      "strata": 12,
+      "breakdown": {
+        "all": {
+          "hands": 628,
+          "mean": 106.156,
+          "ci95": [
+            -20.729,
+            233.041
+          ],
+          "variance_share": 1.0
+        },
+        "street/flop": {
+          "hands": 204,
+          "mean": 67.161,
+          "ci95": [
+            -2.548,
+            136.871
+          ],
+          "variance_share": 0.316478
+        },
+        "street/preflop": {
+          "hands": 410,
+          "mean": 24.557,
+          "ci95": [
+            -76.456,
+            125.57
+          ],
+          "variance_share": 0.644456
+        },
+        "street/river": {
+          "hands": 1,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "variance_share": 0.0
+        },
+        "street/turn": {
+          "hands": 13,
+          "mean": 14.438,
+          "ci95": [
+            -9.285,
+            38.16
+          ],
+          "variance_share": 0.039066
+        },
+        "swing/20_to_buy_in": {
+          "hands": 51,
+          "mean": -13.911,
+          "ci95": [
+            -78.379,
+            50.556
+          ],
+          "variance_share": 0.263104
+        },
+        "swing/below_20": {
+          "hands": 519,
+          "mean": -4.453,
+          "ci95": [
+            -23.597,
+            14.691
+          ],
+          "variance_share": 0.034351
+        },
+        "swing/buy_in": {
+          "hands": 58,
+          "mean": 124.521,
+          "ci95": [
+            18.851,
+            230.191
+          ],
+          "variance_share": 0.702544
+        }
+      }
+    }
+  }
+}

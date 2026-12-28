@@ -1,0 +1,1485 @@
+{
+  "diagnostic": {
+    "high_total_bb": {
+      "flop": {
+        "n": 185,
+        "totals": {
+          "both": 206.6523,
+          "hard": 233.0296,
+          "individual": 206.6523,
+          "master_v2": 653.1375,
+          "mixed": 205.4076,
+          "pre": 205.4076,
+          "r2": 221.5634
+        }
+      },
+      "preflop": {
+        "n": 609,
+        "totals": {
+          "both": 404.3705,
+          "hard": 526.5346,
+          "individual": 282.934,
+          "master_v2": 631.6978,
+          "mixed": 282.934,
+          "pre": 404.3705,
+          "r2": 282.934
+        }
+      },
+      "river": {
+        "n": 142,
+        "totals": {
+          "both": 94.1104,
+          "hard": 61.6393,
+          "individual": 94.1104,
+          "master_v2": 1026.2702,
+          "mixed": 96.7174,
+          "pre": 96.7174,
+          "r2": 146.774
+        }
+      },
+      "turn": {
+        "n": 124,
+        "totals": {
+          "both": 51.9156,
+          "hard": 182.9368,
+          "individual": 51.9156,
+          "master_v2": 517.4161,
+          "mixed": 53.8148,
+          "pre": 53.8148,
+          "r2": 114.9083
+        }
+      }
+    },
+    "seconds": 185.672
+  },
+  "inputs": {
+    "r15": {
+      "groups": 900,
+      "manifest": "935e6d5e8a00819f04b596f3acbd514d4d6041da62855e2ba5709b0f06dad206",
+      "pack": "e650af7fefedb23b23fdb8b673c978b5d24c00024e7e803c32e7675f7999baf0",
+      "seconds": 1441.742,
+      "shards": "9e78872badb29db0c28fdaedb2da95e6796ae0e064c457b8eddd1191092bf84e"
+    }
+  },
+  "resamples": 20000,
+  "scope": "development",
+  "settings": [
+    -1,
+    {
+      "both": {
+        "options": {
+          "post": "mixed",
+          "pre_seats": "independent",
+          "seats": "independent"
+        },
+        "policy": "development"
+      },
+      "hard": "hard",
+      "individual": {
+        "options": {
+          "post": "mixed",
+          "seats": "independent"
+        },
+        "policy": "development"
+      },
+      "mixed": {
+        "options": {
+          "post": "mixed"
+        },
+        "policy": "development"
+      },
+      "pre": {
+        "options": {
+          "post": "mixed",
+          "pre_seats": "independent"
+        },
+        "policy": "development"
+      },
+      "r2": "r2"
+    }
+  ],
+  "single": {
+    "both": {
+      "hard": {
+        "batches": {
+          "dev-r15-single-a": 93.773,
+          "dev-r15-single-b": -51.583
+        },
+        "cells": {
+          "4/50/external/all": [
+            -1.083,
+            -54.496,
+            52.329
+          ],
+          "4/50/legacy_hard/all": [
+            79.611,
+            -55.335,
+            214.558
+          ],
+          "4/50/legacy_medium/all": [
+            38.194,
+            -109.43,
+            185.819
+          ],
+          "4/50/master/all": [
+            11.056,
+            -269.769,
+            291.88
+          ],
+          "4/50/medium/all": [
+            73.736,
+            -79.863,
+            227.335
+          ],
+          "4/50/path/all": [
+            -74.944,
+            -194.12,
+            44.231
+          ]
+        },
+        "ci95": [
+          -43.417,
+          87.144
+        ],
+        "exposure": {
+          "flop": 1155,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 223,
+          "turn": 351
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": 21.095,
+          "default": 21.095,
+          "multi": 21.095
+        },
+        "mean": 21.095,
+        "pools": {
+          "external": -1.083,
+          "legacy_hard": 79.611,
+          "legacy_medium": 38.194,
+          "master": 11.056,
+          "medium": 73.736,
+          "path": -74.944
+        }
+      },
+      "mixed": {
+        "batches": {
+          "dev-r15-single-a": -21.718,
+          "dev-r15-single-b": -16.352
+        },
+        "cells": {
+          "4/50/external/all": [
+            11.236,
+            -15.854,
+            38.326
+          ],
+          "4/50/legacy_hard/all": [
+            -24.069,
+            -76.375,
+            28.236
+          ],
+          "4/50/legacy_medium/all": [
+            -23.25,
+            -90.97,
+            44.47
+          ],
+          "4/50/master/all": [
+            -147.069,
+            -348.809,
+            54.67
+          ],
+          "4/50/medium/all": [
+            36.819,
+            -13.422,
+            87.06
+          ],
+          "4/50/path/all": [
+            32.125,
+            -16.39,
+            80.64
+          ]
+        },
+        "ci95": [
+          -58.634,
+          17.836
+        ],
+        "exposure": {
+          "flop": 1155,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 223,
+          "turn": 351
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": -19.035,
+          "default": -19.035,
+          "multi": -19.035
+        },
+        "mean": -19.035,
+        "pools": {
+          "external": 11.236,
+          "legacy_hard": -24.069,
+          "legacy_medium": -23.25,
+          "master": -147.069,
+          "medium": 36.819,
+          "path": 32.125
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-single-a": -7.431,
+          "dev-r15-single-b": -39.694
+        },
+        "cells": {
+          "4/50/external/all": [
+            -2.375,
+            -44.061,
+            39.311
+          ],
+          "4/50/legacy_hard/all": [
+            2.139,
+            -117.647,
+            121.925
+          ],
+          "4/50/legacy_medium/all": [
+            58.819,
+            -50.734,
+            168.373
+          ],
+          "4/50/master/all": [
+            -200.722,
+            -412.103,
+            10.659
+          ],
+          "4/50/medium/all": [
+            9.667,
+            -92.732,
+            112.065
+          ],
+          "4/50/path/all": [
+            -8.903,
+            -58.597,
+            40.792
+          ]
+        },
+        "ci95": [
+          -72.397,
+          23.063
+        ],
+        "exposure": {
+          "flop": 1155,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 223,
+          "turn": 351
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": -23.562,
+          "default": -23.562,
+          "multi": -23.562
+        },
+        "mean": -23.562,
+        "pools": {
+          "external": -2.375,
+          "legacy_hard": 2.139,
+          "legacy_medium": 58.819,
+          "master": -200.722,
+          "medium": 9.667,
+          "path": -8.903
+        }
+      }
+    },
+    "individual": {
+      "hard": {
+        "batches": {
+          "dev-r15-single-a": 133.403,
+          "dev-r15-single-b": -35.361
+        },
+        "cells": {
+          "4/50/external/all": [
+            -1.083,
+            -54.496,
+            52.329
+          ],
+          "4/50/legacy_hard/all": [
+            99.472,
+            -37.033,
+            235.977
+          ],
+          "4/50/legacy_medium/all": [
+            60.583,
+            -90.153,
+            211.32
+          ],
+          "4/50/master/all": [
+            161.681,
+            -158.28,
+            481.641
+          ],
+          "4/50/medium/all": [
+            77.514,
+            -76.085,
+            231.113
+          ],
+          "4/50/path/all": [
+            -104.042,
+            -224.006,
+            15.922
+          ]
+        },
+        "ci95": [
+          -21.217,
+          120.549
+        ],
+        "exposure": {
+          "flop": 1147,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 222,
+          "turn": 350
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": 49.021,
+          "default": 49.021,
+          "multi": 49.021
+        },
+        "mean": 49.021,
+        "pools": {
+          "external": -1.083,
+          "legacy_hard": 99.472,
+          "legacy_medium": 60.583,
+          "master": 161.681,
+          "medium": 77.514,
+          "path": -104.042
+        }
+      },
+      "mixed": {
+        "batches": {
+          "dev-r15-single-a": 17.912,
+          "dev-r15-single-b": -0.13
+        },
+        "cells": {
+          "4/50/external/all": [
+            11.236,
+            -15.854,
+            38.326
+          ],
+          "4/50/legacy_hard/all": [
+            -4.208,
+            -50.132,
+            41.715
+          ],
+          "4/50/legacy_medium/all": [
+            -0.861,
+            -40.88,
+            39.157
+          ],
+          "4/50/master/all": [
+            3.556,
+            -38.519,
+            45.63
+          ],
+          "4/50/medium/all": [
+            40.597,
+            -7.219,
+            88.414
+          ],
+          "4/50/path/all": [
+            3.028,
+            -19.266,
+            25.322
+          ]
+        },
+        "ci95": [
+          -6.361,
+          24.695
+        ],
+        "exposure": {
+          "flop": 1147,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 222,
+          "turn": 350
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": 8.891,
+          "default": 8.891,
+          "multi": 8.891
+        },
+        "mean": 8.891,
+        "pools": {
+          "external": 11.236,
+          "legacy_hard": -4.208,
+          "legacy_medium": -0.861,
+          "master": 3.556,
+          "medium": 40.597,
+          "path": 3.028
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-single-a": 32.199,
+          "dev-r15-single-b": -23.472
+        },
+        "cells": {
+          "4/50/external/all": [
+            -2.375,
+            -44.061,
+            39.311
+          ],
+          "4/50/legacy_hard/all": [
+            22.0,
+            -94.948,
+            138.948
+          ],
+          "4/50/legacy_medium/all": [
+            81.208,
+            -12.852,
+            175.269
+          ],
+          "4/50/master/all": [
+            -50.097,
+            -115.507,
+            15.313
+          ],
+          "4/50/medium/all": [
+            13.444,
+            -86.268,
+            113.157
+          ],
+          "4/50/path/all": [
+            -38.0,
+            -86.754,
+            10.754
+          ]
+        },
+        "ci95": [
+          -29.026,
+          37.392
+        ],
+        "exposure": {
+          "flop": 1147,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 222,
+          "turn": 350
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": 4.363,
+          "default": 4.363,
+          "multi": 4.363
+        },
+        "mean": 4.363,
+        "pools": {
+          "external": -2.375,
+          "legacy_hard": 22.0,
+          "legacy_medium": 81.208,
+          "master": -50.097,
+          "medium": 13.444,
+          "path": -38.0
+        }
+      }
+    },
+    "mixed": {
+      "hard": {
+        "batches": {
+          "dev-r15-single-a": 115.491,
+          "dev-r15-single-b": -35.231
+        },
+        "cells": {
+          "4/50/external/all": [
+            -12.319,
+            -64.896,
+            40.257
+          ],
+          "4/50/legacy_hard/all": [
+            103.681,
+            -31.035,
+            238.397
+          ],
+          "4/50/legacy_medium/all": [
+            61.444,
+            -90.663,
+            213.552
+          ],
+          "4/50/master/all": [
+            158.125,
+            -159.721,
+            475.971
+          ],
+          "4/50/medium/all": [
+            36.917,
+            -104.546,
+            178.379
+          ],
+          "4/50/path/all": [
+            -107.069,
+            -230.809,
+            16.67
+          ]
+        },
+        "ci95": [
+          -29.929,
+          109.313
+        ],
+        "exposure": {
+          "flop": 1147,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 219,
+          "turn": 344
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": 40.13,
+          "default": 40.13,
+          "multi": 40.13
+        },
+        "mean": 40.13,
+        "pools": {
+          "external": -12.319,
+          "legacy_hard": 103.681,
+          "legacy_medium": 61.444,
+          "master": 158.125,
+          "medium": 36.917,
+          "path": -107.069
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-single-a": 14.287,
+          "dev-r15-single-b": -23.343
+        },
+        "cells": {
+          "4/50/external/all": [
+            -13.611,
+            -52.934,
+            25.712
+          ],
+          "4/50/legacy_hard/all": [
+            26.208,
+            -100.717,
+            153.133
+          ],
+          "4/50/legacy_medium/all": [
+            82.069,
+            -20.98,
+            185.119
+          ],
+          "4/50/master/all": [
+            -53.653,
+            -106.135,
+            -1.17
+          ],
+          "4/50/medium/all": [
+            -27.153,
+            -123.775,
+            69.469
+          ],
+          "4/50/path/all": [
+            -41.028,
+            -83.89,
+            1.834
+          ]
+        },
+        "ci95": [
+          -38.734,
+          28.993
+        ],
+        "exposure": {
+          "flop": 1147,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 219,
+          "turn": 344
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": -4.528,
+          "default": -4.528,
+          "multi": -4.528
+        },
+        "mean": -4.528,
+        "pools": {
+          "external": -13.611,
+          "legacy_hard": 26.208,
+          "legacy_medium": 82.069,
+          "master": -53.653,
+          "medium": -27.153,
+          "path": -41.028
+        }
+      }
+    },
+    "pre": {
+      "hard": {
+        "batches": {
+          "dev-r15-single-a": 75.861,
+          "dev-r15-single-b": -51.361
+        },
+        "cells": {
+          "4/50/external/all": [
+            -12.319,
+            -64.896,
+            40.257
+          ],
+          "4/50/legacy_hard/all": [
+            83.819,
+            -49.345,
+            216.983
+          ],
+          "4/50/legacy_medium/all": [
+            39.333,
+            -109.684,
+            188.35
+          ],
+          "4/50/master/all": [
+            7.5,
+            -272.388,
+            287.388
+          ],
+          "4/50/medium/all": [
+            33.139,
+            -108.277,
+            174.555
+          ],
+          "4/50/path/all": [
+            -77.972,
+            -200.978,
+            45.033
+          ]
+        },
+        "ci95": [
+          -52.264,
+          78.059
+        ],
+        "exposure": {
+          "flop": 1155,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 220,
+          "turn": 345
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": 12.25,
+          "default": 12.25,
+          "multi": 12.25
+        },
+        "mean": 12.25,
+        "pools": {
+          "external": -12.319,
+          "legacy_hard": 83.819,
+          "legacy_medium": 39.333,
+          "master": 7.5,
+          "medium": 33.139,
+          "path": -77.972
+        }
+      },
+      "mixed": {
+        "batches": {
+          "dev-r15-single-a": -39.63,
+          "dev-r15-single-b": -16.13
+        },
+        "cells": {
+          "4/50/external/all": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "4/50/legacy_hard/all": [
+            -19.861,
+            -45.043,
+            5.32
+          ],
+          "4/50/legacy_medium/all": [
+            -22.111,
+            -76.62,
+            32.397
+          ],
+          "4/50/master/all": [
+            -150.625,
+            -350.004,
+            48.754
+          ],
+          "4/50/medium/all": [
+            -3.778,
+            -18.761,
+            11.205
+          ],
+          "4/50/path/all": [
+            29.097,
+            -14.08,
+            72.275
+          ]
+        },
+        "ci95": [
+          -64.104,
+          6.097
+        ],
+        "exposure": {
+          "flop": 1155,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 220,
+          "turn": 345
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": -27.88,
+          "default": -27.88,
+          "multi": -27.88
+        },
+        "mean": -27.88,
+        "pools": {
+          "external": 0.0,
+          "legacy_hard": -19.861,
+          "legacy_medium": -22.111,
+          "master": -150.625,
+          "medium": -3.778,
+          "path": 29.097
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-single-a": -25.343,
+          "dev-r15-single-b": -39.472
+        },
+        "cells": {
+          "4/50/external/all": [
+            -13.611,
+            -52.934,
+            25.712
+          ],
+          "4/50/legacy_hard/all": [
+            6.347,
+            -123.225,
+            135.919
+          ],
+          "4/50/legacy_medium/all": [
+            59.958,
+            -57.35,
+            177.267
+          ],
+          "4/50/master/all": [
+            -204.278,
+            -413.995,
+            5.44
+          ],
+          "4/50/medium/all": [
+            -30.931,
+            -130.255,
+            68.394
+          ],
+          "4/50/path/all": [
+            -11.931,
+            -55.946,
+            32.085
+          ]
+        },
+        "ci95": [
+          -82.053,
+          16.591
+        ],
+        "exposure": {
+          "flop": 1155,
+          "hands": 2160,
+          "preflop": 2160,
+          "river": 220,
+          "turn": 345
+        },
+        "groups": 540,
+        "groups_by_type": {
+          "50BB": -32.407,
+          "default": -32.407,
+          "multi": -32.407
+        },
+        "mean": -32.407,
+        "pools": {
+          "external": -13.611,
+          "legacy_hard": 6.347,
+          "legacy_medium": 59.958,
+          "master": -204.278,
+          "medium": -30.931,
+          "path": -11.931
+        }
+      }
+    }
+  },
+  "table": {
+    "both": {
+      "hard": {
+        "batches": {
+          "dev-r15-table-a": 131.472,
+          "dev-r15-table-b": 70.25
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            193.875,
+            -27.916,
+            415.666
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            267.125,
+            -7.638,
+            541.888
+          ],
+          "4/50/legacy_hard/Rock": [
+            -40.333,
+            -151.96,
+            71.293
+          ],
+          "4/50/legacy_medium/Balanced": [
+            169.5,
+            -38.596,
+            377.596
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            58.458,
+            -226.553,
+            343.47
+          ],
+          "4/50/legacy_medium/Rock": [
+            -43.458,
+            -180.121,
+            93.205
+          ]
+        },
+        "ci95": [
+          14.333,
+          187.411
+        ],
+        "exposure": {
+          "flop": 816,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 204,
+          "turn": 339
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 100.861,
+          "default": 100.861,
+          "multi": 100.861
+        },
+        "mean": 100.861,
+        "pools": {
+          "legacy_hard": 140.222,
+          "legacy_medium": 61.5
+        }
+      },
+      "mixed": {
+        "batches": {
+          "dev-r15-table-a": 13.285,
+          "dev-r15-table-b": 1.236
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            17.208,
+            -41.064,
+            75.48
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            8.854,
+            -91.732,
+            109.44
+          ],
+          "4/50/legacy_hard/Rock": [
+            -5.146,
+            -51.687,
+            41.395
+          ],
+          "4/50/legacy_medium/Balanced": [
+            -20.25,
+            -64.987,
+            24.487
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            24.417,
+            -90.251,
+            139.084
+          ],
+          "4/50/legacy_medium/Rock": [
+            18.479,
+            -21.698,
+            58.656
+          ]
+        },
+        "ci95": [
+          -22.5,
+          37.025
+        ],
+        "exposure": {
+          "flop": 816,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 204,
+          "turn": 339
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 7.26,
+          "default": 7.26,
+          "multi": 7.26
+        },
+        "mean": 7.26,
+        "pools": {
+          "legacy_hard": 6.972,
+          "legacy_medium": 7.549
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-table-a": 61.639,
+          "dev-r15-table-b": 37.493
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            110.875,
+            -38.343,
+            260.093
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            93.708,
+            -52.256,
+            239.673
+          ],
+          "4/50/legacy_hard/Rock": [
+            -19.729,
+            -120.955,
+            81.497
+          ],
+          "4/50/legacy_medium/Balanced": [
+            125.25,
+            4.763,
+            245.737
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            -6.896,
+            -230.752,
+            216.96
+          ],
+          "4/50/legacy_medium/Rock": [
+            -5.812,
+            -81.013,
+            69.388
+          ]
+        },
+        "ci95": [
+          -8.786,
+          107.762
+        ],
+        "exposure": {
+          "flop": 816,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 204,
+          "turn": 339
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 49.566,
+          "default": 49.566,
+          "multi": 49.566
+        },
+        "mean": 49.566,
+        "pools": {
+          "legacy_hard": 61.618,
+          "legacy_medium": 37.514
+        }
+      }
+    },
+    "individual": {
+      "hard": {
+        "batches": {
+          "dev-r15-table-a": 131.472,
+          "dev-r15-table-b": 56.792
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            164.188,
+            -65.601,
+            393.976
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            292.646,
+            36.834,
+            548.458
+          ],
+          "4/50/legacy_hard/Rock": [
+            -40.333,
+            -151.96,
+            71.293
+          ],
+          "4/50/legacy_medium/Balanced": [
+            169.5,
+            -38.596,
+            377.596
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            22.25,
+            -253.056,
+            297.556
+          ],
+          "4/50/legacy_medium/Rock": [
+            -43.458,
+            -180.121,
+            93.205
+          ]
+        },
+        "ci95": [
+          9.583,
+          178.262
+        ],
+        "exposure": {
+          "flop": 805,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 202,
+          "turn": 337
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 94.132,
+          "default": 94.132,
+          "multi": 94.132
+        },
+        "mean": 94.132,
+        "pools": {
+          "legacy_hard": 138.833,
+          "legacy_medium": 49.431
+        }
+      },
+      "mixed": {
+        "batches": {
+          "dev-r15-table-a": 13.285,
+          "dev-r15-table-b": -12.222
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            -12.479,
+            -51.502,
+            26.543
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            34.375,
+            -40.142,
+            108.892
+          ],
+          "4/50/legacy_hard/Rock": [
+            -5.146,
+            -51.687,
+            41.395
+          ],
+          "4/50/legacy_medium/Balanced": [
+            -20.25,
+            -64.987,
+            24.487
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            -11.792,
+            -101.55,
+            77.966
+          ],
+          "4/50/legacy_medium/Rock": [
+            18.479,
+            -21.698,
+            58.656
+          ]
+        },
+        "ci95": [
+          -23.188,
+          24.16
+        ],
+        "exposure": {
+          "flop": 805,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 202,
+          "turn": 337
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 0.531,
+          "default": 0.531,
+          "multi": 0.531
+        },
+        "mean": 0.531,
+        "pools": {
+          "legacy_hard": 5.583,
+          "legacy_medium": -4.521
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-table-a": 61.639,
+          "dev-r15-table-b": 24.035
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            81.188,
+            -51.355,
+            213.73
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            119.229,
+            -6.165,
+            244.623
+          ],
+          "4/50/legacy_hard/Rock": [
+            -19.729,
+            -120.955,
+            81.497
+          ],
+          "4/50/legacy_medium/Balanced": [
+            125.25,
+            4.763,
+            245.737
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            -43.104,
+            -254.934,
+            168.725
+          ],
+          "4/50/legacy_medium/Rock": [
+            -5.812,
+            -81.013,
+            69.388
+          ]
+        },
+        "ci95": [
+          -12.26,
+          96.887
+        ],
+        "exposure": {
+          "flop": 805,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 202,
+          "turn": 337
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 42.837,
+          "default": 42.837,
+          "multi": 42.837
+        },
+        "mean": 42.837,
+        "pools": {
+          "legacy_hard": 60.229,
+          "legacy_medium": 25.444
+        }
+      }
+    },
+    "mixed": {
+      "hard": {
+        "batches": {
+          "dev-r15-table-a": 118.188,
+          "dev-r15-table-b": 69.014
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            176.667,
+            -62.711,
+            416.044
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            258.271,
+            19.727,
+            496.815
+          ],
+          "4/50/legacy_hard/Rock": [
+            -35.188,
+            -146.961,
+            76.586
+          ],
+          "4/50/legacy_medium/Balanced": [
+            189.75,
+            -30.4,
+            409.9
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            34.042,
+            -228.695,
+            296.778
+          ],
+          "4/50/legacy_medium/Rock": [
+            -61.938,
+            -204.061,
+            80.186
+          ]
+        },
+        "ci95": [
+          10.169,
+          179.077
+        ],
+        "exposure": {
+          "flop": 805,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 204,
+          "turn": 341
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 93.601,
+          "default": 93.601,
+          "multi": 93.601
+        },
+        "mean": 93.601,
+        "pools": {
+          "legacy_hard": 133.25,
+          "legacy_medium": 53.951
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-table-a": 48.354,
+          "dev-r15-table-b": 36.257
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            93.667,
+            -43.795,
+            231.128
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            84.854,
+            -37.023,
+            206.732
+          ],
+          "4/50/legacy_hard/Rock": [
+            -14.583,
+            -113.612,
+            84.445
+          ],
+          "4/50/legacy_medium/Balanced": [
+            145.5,
+            20.918,
+            270.082
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            -31.312,
+            -228.581,
+            165.956
+          ],
+          "4/50/legacy_medium/Rock": [
+            -24.292,
+            -110.428,
+            61.844
+          ]
+        },
+        "ci95": [
+          -10.861,
+          95.636
+        ],
+        "exposure": {
+          "flop": 805,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 204,
+          "turn": 341
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 42.306,
+          "default": 42.306,
+          "multi": 42.306
+        },
+        "mean": 42.306,
+        "pools": {
+          "legacy_hard": 54.646,
+          "legacy_medium": 29.965
+        }
+      }
+    },
+    "pre": {
+      "hard": {
+        "batches": {
+          "dev-r15-table-a": 118.188,
+          "dev-r15-table-b": 97.604
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            206.354,
+            -25.253,
+            437.961
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            278.146,
+            45.455,
+            510.836
+          ],
+          "4/50/legacy_hard/Rock": [
+            -35.188,
+            -146.961,
+            76.586
+          ],
+          "4/50/legacy_medium/Balanced": [
+            189.75,
+            -30.4,
+            409.9
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            70.25,
+            -202.538,
+            343.038
+          ],
+          "4/50/legacy_medium/Rock": [
+            -61.938,
+            -204.061,
+            80.186
+          ]
+        },
+        "ci95": [
+          24.743,
+          191.709
+        ],
+        "exposure": {
+          "flop": 816,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 207,
+          "turn": 344
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 107.896,
+          "default": 107.896,
+          "multi": 107.896
+        },
+        "mean": 107.896,
+        "pools": {
+          "legacy_hard": 149.771,
+          "legacy_medium": 66.021
+        }
+      },
+      "mixed": {
+        "batches": {
+          "dev-r15-table-a": 0.0,
+          "dev-r15-table-b": 28.59
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            29.688,
+            -13.028,
+            72.403
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            19.875,
+            -19.08,
+            58.83
+          ],
+          "4/50/legacy_hard/Rock": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "4/50/legacy_medium/Balanced": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            36.208,
+            -34.76,
+            107.177
+          ],
+          "4/50/legacy_medium/Rock": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci95": [
+          1.719,
+          31.188
+        ],
+        "exposure": {
+          "flop": 816,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 207,
+          "turn": 344
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 14.295,
+          "default": 14.295,
+          "multi": 14.295
+        },
+        "mean": 14.295,
+        "pools": {
+          "legacy_hard": 16.521,
+          "legacy_medium": 12.069
+        }
+      },
+      "r2": {
+        "batches": {
+          "dev-r15-table-a": 48.354,
+          "dev-r15-table-b": 64.847
+        },
+        "cells": {
+          "4/50/legacy_hard/Balanced": [
+            123.354,
+            -30.093,
+            276.802
+          ],
+          "4/50/legacy_hard/CallingStation": [
+            104.729,
+            -20.088,
+            229.546
+          ],
+          "4/50/legacy_hard/Rock": [
+            -14.583,
+            -113.612,
+            84.445
+          ],
+          "4/50/legacy_medium/Balanced": [
+            145.5,
+            20.918,
+            270.082
+          ],
+          "4/50/legacy_medium/CallingStation": [
+            4.896,
+            -205.102,
+            214.893
+          ],
+          "4/50/legacy_medium/Rock": [
+            -24.292,
+            -110.428,
+            61.844
+          ]
+        },
+        "ci95": [
+          1.298,
+          113.132
+        ],
+        "exposure": {
+          "flop": 816,
+          "hands": 1440,
+          "preflop": 1440,
+          "river": 207,
+          "turn": 344
+        },
+        "groups": 360,
+        "groups_by_type": {
+          "50BB": 56.601,
+          "default": 56.601,
+          "multi": 56.601
+        },
+        "mean": 56.601,
+        "pools": {
+          "legacy_hard": 71.167,
+          "legacy_medium": 42.035
+        }
+      }
+    }
+  }
+}

@@ -38,11 +38,11 @@ python3 "$V/trial.py" "$OUT" ranges points --count 3191 --deadline "$D"
 python3 "$V/learn.py" "$OUT/learn" --deadline "$D"
 ```
 
-The training unit is the active step time for 512 sampled four-seat deals. Use the same time milestones for each method and seed, excluding exports. The log includes child user CPU time. Exact traversal counts can differ by machine. Restoring the same RNG and regret state and advancing the same number of traversals must reproduce the table exactly. The full-path sampler corrects proposal probabilities at each traversed edge. The external sampler expands every traverser action and samples the other seats. Both accumulate policy mass with own reach divided by sampled prefix reach. The exported average backs off to coarser rows with effective-sample shrinkage. Tables affect only the tested seat's base policy. Simulated responders never consult a blueprint.
+The training unit is the active step time for 512 sampled four-seat deals. Use the same time milestones for each method and seed, excluding exports. The log includes child user CPU time. Exact traversal counts can differ by machine. Restoring the same RNG and regret state and advancing the same number of traversals must reproduce the table exactly. The full-path sampler corrects proposal probabilities at each traversed edge. The external sampler expands every traverser action and samples the other seats. Both accumulate policy mass with own reach divided by sampled prefix reach. The exported average backs off to coarser rows with effective-sample shrinkage. In the initial experiments tables affect only the tested seat’s base policy. The later centered ablation also checks each simulated responder’s own visible state against the table. The retained policy uses neither lookup.
 
 ## Formal evaluation boundary
 
-Development diagnostics use paired, descriptive two-sided 95% normal intervals. They are unsuitable for promotion claims. The next formal round is 2, with one-sided tail probability 0.05 / (2 × 3 × 8). The statistical helper uses the project's lower of the paired stratified bootstrap and a conservative t bound. Formal evaluation requires a separate frozen registration and two complete unseen batches. No development command creates a blind schedule. Historical controls, unobserved opponents and budgets must be checked at registration. No inference about human opponents follows from these experiments.
+Development diagnostics use paired two-sided 95% normal intervals or the stratified paired bootstrap as specified in each report. They are unsuitable for promotion claims. The next formal round is 2, with one-sided tail probability 0.05 / (2 × 3 × 8). The statistical helper uses the project's lower of the paired stratified bootstrap and a conservative t bound. Formal evaluation requires a separate frozen registration and two complete unseen batches. No development command creates a blind schedule. Historical controls, unobserved opponents and budgets must be checked at registration. No inference about human opponents follows from these experiments.
 
 ### Component and cost studies
 
@@ -84,3 +84,80 @@ python3 "$V/evidence.py" "$OUT" "$OUT/evidence" --through 6 --final-review
 The retained comparison uses two new development batches with equal cell weights, five full rotations per cell per batch for the single-seat grid, eight for the table grid and three at equal time. Each batch covers 30 single-seat cells from 2–6 seats, 50/100 BB and three known pools. The table grid uses all six fixed-seat styles. `confirm_dev.py` uses 20,000 paired stratified bootstrap replicates for descriptive intervals. Timing-only probes reuse natural decisions with independent action and search streams. Neither enters formal scores. The endurance pilot uses four rotation groups per format or depth. Both match arms retain the same opening deal and identical deck order through the common hand prefix. Night wins exclude ties. Each cell has a separate descriptive normal interval. The follow-up rechecks use ten new rotations per selected cell. Selection includes all six table cells, all three default single-seat pools, the frozen counterstrategy grid, the 200 BB stress cell, and any cell with an upper normal limit below zero. These estimates stay separate from the initial results.
 
 Raw data stay in the caller-specified output folder. Evidence exports contain decisions and statistics only. Fixed work is exactly reproducible with matching engine, source, input and stream. CPU time and timed choices can vary across machines. Self-play tables are excluded from the retained build. To reproduce the original training curves use the logged iterations and the weight reconstruction test, not a new calibration.
+
+## Replaying the follow-up development grids
+
+The [additional trials](master-v3-followup.md) use the same offline boundary. The extension started at 17:09:08 UTC on December 27 and ends at 17:09:08 UTC on December 28, 2026. It removes the version count limit. Neither the extension nor the runs below consume a formal challenge round. Keep outputs outside the project.
+
+Use the bank, mixed reference and R2 loss files from the earlier commands. Rebuild any self-play snapshots with the original iteration counts before comparing path and external opponents. The new development grids use `legacy_medium`, `legacy_hard`, `medium` (B3), `master` (E3) and, only for four seats at 50 BB, the three original seeds per training method. A job identifier determines the deal, action and search streams. Use the same basename under a fresh parent for a replay, or the same directory with an unchanged manifest to resume. The runner verifies hashes before reusing completed shards.
+
+### Local runtime
+
+The follow-up uses Godot 4.7.2 stable (`ed1daf0bf`) after the initial editor trials. The optional private pack needs an existing editor and an installed export template of exactly the same version. The runner packages the local GDScript, solver fixtures and headless entry scripts. It never exports a playable build. The pack marked fixed-only narrows six or seven cards to a winning subset **inside** `HandEvaluator.evaluate()` for development runs. It retains the original comparison and tie-breaking path. Tests compare the entire result, including tied card representatives, with the unmodified evaluator over 105,322 rank, suit and random examples. The fixed-only pack refuses clocked jobs. The original evaluator is used for timing. Omit `M3_LAB` to run directly with the configured editor.
+
+```sh
+R="$OUT/more"
+mkdir -p "$R/runtime"
+G47=/path/to/matching/Godot
+TEMPLATE="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable/macos.zip"
+"$G47" --headless --path . --import
+"$G47" --headless --path . -s tools/master/lab/verify_subset.gd
+python3 tools/master/lab/runtime.py "$R/runtime/fixed" --editor "$G47" --template "$TEMPLATE" --fixed-only
+python3 tools/master/lab/runtime.py "$R/runtime/stock" --editor "$G47" --template "$TEMPLATE"
+export M3_LAB="$R/runtime/fixed"
+python3 "$V/test_development.py"
+```
+
+### Fixed-work ablations and public predictions
+
+See [the per-version record](master-v3/followup/rounds.jsonl) for all candidate flags, both sample counts per cell, opponent pools, times, controls and paired intervals. A positive table difference means that the fixed seat won less. All six table cells are separate from the single-seat samples.
+
+```sh
+ARMS='{"pooled":{"options":{"post":"pooled"}},"mixed":{"options":{"post":"mixed"}}}'
+python3 "$V/measure.py" "$R/meas9" "$OUT" --deadline "$D" --arms "$ARMS"
+python3 "$V/series.py" "$R/r9" --deadline "$D" --arms "$ARMS" --base r2 --single 30 --table 15 --chunk 5
+python3 "$V/batch.py" "$R/response-fit" '{"entry":"sessions","jobs":[{"split":"fit-a","count":320,"hands":20}]}' --chunk 4 --deadline "$D"
+python3 "$V/batch.py" "$R/response-review" '{"entry":"sessions","jobs":[{"split":"review-a","count":140,"hands":20}]}' --chunk 4 --deadline "$D"
+python3 "$V/public_study.py" "$R" "$R/public-1" --deadline "$D"
+SWITCH='{"mixed":{"policy":"development","options":{"post":"mixed"}},"staged":{"policy":"development","options":{"post":"staged"}}}'
+python3 "$V/transitions.py" "$R/switch" --count 5 --arms "$SWITCH" --deadline "$D"
+python3 "$V/challenge_dev.py" "$R" counter14 --arms '{"r2":{"policy":"retained"},"mixed":{"policy":"development","options":{"post":"mixed"}},"staged":{"policy":"development","options":{"post":"staged"}}}' --count 40 --deadline "$D"
+```
+
+For the centered training comparison, use the editor with the original evaluator for training and reconstruction. The timers are part of the training experiment, so rebuilding logged iteration counts is necessary for exact table replay. Only re-enable the fixed pack for the subsequent fixed-work ablation.
+
+```sh
+unset M3_LAB
+T="$R/centered"
+mkdir -p "$T/replay"
+cp "$OUT/points.jsonl" "$T/points.jsonl"
+cp "$R/r2-reference.jsonl" "$T/reference.jsonl"
+python3 "$V/learn.py" "$T/learn" --centered --deadline "$D"
+"$G" --headless --path . -s tests/master_v3/weights.gd -- "$T/replay" "$T/learn/curves.json"
+M3_LAB="$R/runtime/fixed" python3 "$V/ablate.py" "$T" centered11 --count 30 --base '{"samples":73,"respond_from_table":true}' --deadline "$D"
+```
+
+For example, reproduce the expanded sizing grid and its stratified analysis from the matching lab. The original training weights can be reconstructed from the recorded traversals into `$OUT/rebuilt` using the earlier weight check.
+
+```sh
+export M3_LAB="$R/runtime/fixed"
+ARMS='{"mixed":{"options":{"post":"mixed"}},"adjacent":{"options":{"post":"mixed","sizes":"adjacent"}},"added":{"options":{"post":"mixed","sizes":"added"}},"replace":{"options":{"post":"mixed","sizes":"replace"}}}'
+python3 "$V/measure.py" "$R/meas16" "$OUT" --deadline "$D" --arms "$ARMS"
+python3 "$V/series.py" "$R/r16" --deadline "$D" --arms "$ARMS" --base mixed --pools legacy_medium legacy_hard medium master path external --snapshots "$OUT/rebuilt" --single 30 --table 20 --chunk 5
+python3 "$V/synthesis.py" "$R/r16-report.json" "$R/r16" --arms mixed adjacent added replace --controls hard r2 mixed --bank "$R/meas16" --source "$OUT"
+python3 "$V/impact.py" "$R/r16" "$R/r16-impact.json" --arm adjacent
+```
+
+The development selection uses every one of the ten known profiles in the fresh cross-test. A successful selection requires the specified cost, gain and opponent checks. A diagnostic replay can still be saved when selection fails. The corrected challenge statistics in `precision.gate` require the original registered counts for six schedules. Single-seat, M2 and held-out deltas use the same primary schedule. Single and equal-time keys are `2p-50-A` through `6p-100-D`. Table keys are e.g. `medium-Rock`. Direct-play keys are `2p-50-duel` and `2p-100-duel`. Match keys are `4p-50-free` and `4p-50-night`. A statistical check on synthetic arrays cannot establish that a registration, its policy hashes, hidden-card checks or a blind run actually occurred.
+
+The exact development comparison can be replayed after creating `meas15` and `meas16` with the saved settings. Use the original evaluator for the second step. The opponent search freezes the whole profile grid before cross-testing on a new stream.
+
+```sh
+RIVALS='{"r2":{"policy":"retained"},"mixed":{"policy":"development","options":{"post":"mixed"}},"individual":{"policy":"development","options":{"post":"mixed","seats":"independent"}},"adjacent":{"policy":"development","options":{"post":"mixed","sizes":"adjacent"}}}'
+TRIALS='{"mixed":{"policy":"development","options":{"post":"mixed"}},"individual":{"policy":"development","options":{"post":"mixed","seats":"independent"}},"adjacent":{"policy":"development","options":{"post":"mixed","sizes":"adjacent"}}}'
+M3_LAB="$R/runtime/fixed" python3 "$V/challenge_dev.py" "$R" allstyles --arms "$RIVALS" --all-cross --count 100 --deadline "$D"
+export M3_LAB="$R/runtime/stock"
+python3 "$V/series.py" "$R/choice" --deadline "$D" --arms "$TRIALS" --base r2 --controls hard r2 --mode grid --pools legacy_medium legacy_hard medium master --single 8 --table 16 --chunk 4 --ms 900
+python3 "$V/select_dev.py" "$R/choice" "$R/allstyles" --banks "{\"mixed\":\"$R/meas15\",\"individual\":\"$R/meas15\",\"adjacent\":\"$R/meas16\"}"
+python3 "$V/synthesis.py" "$R/choice-report.json" "$R/choice" --arms r2 mixed individual adjacent --controls hard r2
+```
