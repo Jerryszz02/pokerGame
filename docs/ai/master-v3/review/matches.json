@@ -1,0 +1,205 @@
+{
+  "scope": "development",
+  "direct": {
+    "mean": 13.130208333333334,
+    "lower": -79.05729166666666,
+    "ci95": [
+      -43.74479166666667,
+      69.05208333333333
+    ],
+    "alpha": 0.0010416666666666667,
+    "draws": 480000,
+    "batches": [
+      48.125,
+      -21.864583333333332
+    ],
+    "sections": {
+      "HU": {
+        "mean": 13.130208333333332,
+        "ci95": [
+          -43.74479166666667,
+          69.05208333333333
+        ]
+      },
+      "duel": {
+        "mean": 13.130208333333332,
+        "ci95": [
+          -43.74479166666667,
+          69.05208333333333
+        ]
+      }
+    },
+    "nondegenerate": true
+  },
+  "cells": {
+    "duel/50": {
+      "groups": 240,
+      "paired": [
+        35.729,
+        -17.355,
+        88.813
+      ],
+      "candidate": {
+        "appearances": 480,
+        "hands": 480,
+        "fallback": 0
+      }
+    },
+    "duel/100": {
+      "groups": 240,
+      "paired": [
+        -9.469,
+        -109.243,
+        90.305
+      ],
+      "candidate": {
+        "appearances": 480,
+        "hands": 480,
+        "fallback": 0
+      }
+    },
+    "free/50": {
+      "groups": 30,
+      "paired": [
+        0.117,
+        0.012,
+        0.221
+      ],
+      "candidate": {
+        "appearances": 120,
+        "hands": 3270,
+        "fallback": 0,
+        "wins": 52,
+        "early": 25,
+        "by_hand": {
+          "1": 3,
+          "2": 4,
+          "3": 2,
+          "4": 1,
+          "5": 5,
+          "6": 3,
+          "7": 3,
+          "8": 1,
+          "9": 3
+        }
+      },
+      "hard": {
+        "appearances": 120,
+        "hands": 3641,
+        "fallback": 0,
+        "wins": 38,
+        "early": 22,
+        "by_hand": {
+          "1": 4,
+          "2": 1,
+          "3": 2,
+          "5": 4,
+          "6": 2,
+          "7": 3,
+          "8": 3,
+          "9": 3
+        }
+      }
+    },
+    "night/50": {
+      "groups": 30,
+      "paired": [
+        0.075,
+        -0.01,
+        0.16
+      ],
+      "candidate": {
+        "appearances": 120,
+        "hands": 1051,
+        "fallback": 0,
+        "wins": 26,
+        "early": 26,
+        "by_hand": {
+          "1": 5,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 3,
+          "6": 4,
+          "7": 5,
+          "8": 1,
+          "9": 2
+        }
+      },
+      "hard": {
+        "appearances": 120,
+        "hands": 1073,
+        "fallback": 0,
+        "wins": 17,
+        "early": 26,
+        "by_hand": {
+          "1": 4,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 5,
+          "6": 5,
+          "7": 2,
+          "8": 3,
+          "9": 3
+        }
+      }
+    },
+    "stress/10": {
+      "groups": 15,
+      "paired": [
+        -5.833,
+        -149.706,
+        138.039
+      ],
+      "candidate": {
+        "appearances": 60,
+        "hands": 60,
+        "fallback": 0
+      },
+      "hard": {
+        "appearances": 60,
+        "hands": 60,
+        "fallback": 0
+      }
+    },
+    "stress/200": {
+      "groups": 15,
+      "paired": [
+        -998.75,
+        -2942.594,
+        945.094
+      ],
+      "candidate": {
+        "appearances": 60,
+        "hands": 60,
+        "fallback": 0
+      },
+      "hard": {
+        "appearances": 60,
+        "hands": 60,
+        "fallback": 0
+      }
+    },
+    "stress/1000": {
+      "groups": 15,
+      "paired": [
+        140.667,
+        -338.833,
+        620.166
+      ],
+      "candidate": {
+        "appearances": 60,
+        "hands": 60,
+        "fallback": 0
+      },
+      "hard": {
+        "appearances": 60,
+        "hands": 60,
+        "fallback": 0
+      }
+    }
+  },
+  "seconds": 1736.418,
+  "manifest": "f25d3b8fa87d949656759907f40cf6e809dcca01fd05795cd16c7b01daad5b6d"
+}
