@@ -9,12 +9,28 @@ from transitions import summarize as switches
 from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
 from review_matches import STYLES_FIVE, summarize as match_review
+from review_recheck import targets as recheck_targets
 from seed_audit import align, describe as seed_report
 from select_dev import screen, rank, investigation
 from impact import account
 
 
 class Development(unittest.TestCase):
+    def test_rechecks_keep_failed_cells_and_locked_controls(self):
+        neutral = [0,-2,2]
+        losses = [-3,-4,-2]
+        single = {"4/50/medium/all":neutral,"5/100/master/all":neutral}
+        grids = {k:{"paired":{"hard":{"cells":v}}} for k,v in
+                 [("table",{"4/50/legacy_medium/Rock":neutral}),("single",single),
+                  ("equal",{"2/100/medium/all":losses})]}
+        grids["single"]["paired"]["master_v2"] = {"cells":{"5/100/master/all":losses}}
+        matches = {"stress/200":{"paired":neutral},"night/50":{"paired":losses},"duel/50":{"paired":neutral}}
+        cells, extra = recheck_targets(grids,matches)
+        self.assertEqual(set(cells),{("table","4/50/legacy_medium/Rock"),("single","4/50/medium/all"),
+                         ("single","5/100/master/all"),("profile","4/50/legacy_hard/Balanced"),
+                         ("equal","2/100/medium/all"),("equal","6/50/legacy_medium/all")})
+        self.assertEqual(extra,["night/50","stress/200"])
+
     def test_independent_draws_preserve_point_weights(self):
         moves = [dict(action_type="fold", amount=0), dict(action_type="call", amount=0)]
         points = [dict(tag=k, moves=moves, mixtures={}, actions={"mixed":1},
