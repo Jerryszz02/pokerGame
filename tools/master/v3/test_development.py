@@ -11,12 +11,30 @@ from review_dev import paired as development_grid
 from review_matches import STYLES_FIVE, summarize as match_review
 from review_recheck import targets as recheck_targets
 from replay_grid import differences
+from case_models import select_pair, summarize as model_summary
 from seed_audit import align, describe as seed_report
 from select_dev import screen, rank, investigation
 from impact import account
 
 
 class Development(unittest.TestCase):
+    def test_model_contrasts_keep_the_reference_choice(self):
+        actions = [{"action_type":k,"amount":0} for k in ("fold","call","all_in")]
+        row = {"moves":actions, "actions":{"mixed":1},
+               "reference":[dict(bias=b,best=i) for b,i in zip([-.09,0,.09],[2,0,1])]}
+        case = {"original":actions[1],"289":{"actions":[dict(actions[2],count=57)]}}
+        self.assertEqual(select_pair(row,case),[actions[1],actions[0]])
+        row["reference"][0]["best"] = 1
+        self.assertEqual(select_pair(row,case),[actions[2],actions[1]])
+        points = [dict(tag="a",street="flop",comparison=actions[:2],source="original")]
+        rows = [dict(i=i,tag="a",available=True,gaps=dict(selected=0,neutral=1,full=4,reference=3))
+                for i in range(2)]
+        labels = model_summary(points,rows,2)["a"]["shifts"]
+        self.assertEqual(labels["full-minus-neutral"],[3,3,3])
+        self.assertEqual(labels["reference-minus-full"],[-1,-1,-1])
+        with self.assertRaises(ValueError):
+            model_summary(points,rows[:1],2)
+
     def test_replay_ignores_elapsed_time_only(self):
         original = dict(stream="dev-s/2/50/medium/Rock/0", table=False, trace={"hard":[[0,[]],[0,[]]]},
                         scores={"hard":0}, us={"hard":[121]}, fallback={"hard":0})
