@@ -1,7 +1,7 @@
 """Cost and analysis helpers. Inputs are complete paired rotations, never hands."""
 from collections import defaultdict
 import json
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path
 import statistics as st
 import sys
@@ -83,18 +83,30 @@ def directions(single, table):
     return all(st.mean(v)>0 for v in subsets) and sum(v>0 for v in full.values())>=4
 
 
-def gate(matrices, round_id, reliability, clocks):
+def gate(matrices, round_id, reliability, clocks, registered):
     """Pass only with complete, paired two-batch matrices for all eight claims."""
     names = ("single","table","m2","held","equal","duel","free","night")
     if set(matrices)!=set(names) or round_id<2:
         raise ValueError("Need one full versioned challenge")
+    # These are locked counts per batch per cell, not post hoc estimates.
+    required = {"single","table","equal","duel","free","night"}
+    if set(registered)!=required or any(type(n) is not int or n<30 for n in registered.values()):
+        raise ValueError("Missing registered sample sizes")
+    for name in names:
+        n = registered["single" if name in ("m2","held") else name]
+        parts = matrices[name]
+        if (len(parts)!=2 or not parts[0] or set(parts[0])!=set(parts[1])
+                or any(len(v)!=n for b in parts for v in b.values())):
+            raise ValueError("Wrong batch or registration count for "+name)
     signs = directions(matrices["single"],matrices["table"])
     if matrices["held"] != [{k:v for k,v in b.items() if k.endswith(("-C","-D"))}
                             for b in matrices["single"]]:
         raise ValueError("Held score must be a subset of primary")
-    for name,size in (("m2",40),("equal",40),("duel",2),("free",1),("night",1)):
-        if len(matrices[name][0]) != size:
-            raise ValueError("Incomplete matrix: "+name)
+    primary = set(matrices["single"][0])
+    for name,labels in (("m2",primary),("equal",primary),("duel",{"2p-50-duel","2p-100-duel"}),
+                        ("free",{"4p-50-free"}),("night",{"4p-50-night"})):
+        if set(matrices[name][0])!=labels:
+            raise ValueError("Unexpected matrix cells for "+name)
     stats = {k:estimate(matrices[k],round_id) for k in names}
     for k,m in stats.items():
         target = {"single":40,"table":20}.get(k,0)
@@ -102,15 +114,18 @@ def gate(matrices, round_id, reliability, clocks):
         m["passed"] = bool(m["nondegenerate"] and m["lower"]>lower and
             (k in ("free","night") or (m["mean"]>=target if target else m["mean"]>0))
             and (k not in ("single","table") or min(m["batches"])>0))
-    valid = all(reliability[k]==0 for k in ("illegal","leak","balance","corrupt","replay"))
+    valid = (reliability.get("hidden_swaps",0)>=10000 and
+             all(reliability.get(k)==0 for k in ("illegal","leak","balance","corrupt","replay")))
     for limit in (1200,900):
-        samples = clocks[limit]
+        samples = clocks.get(limit,[])
+        if any(not isfinite(t) or t<0 or f not in (0,1) for t,f in samples):
+            raise ValueError("Malformed clock sample")
         ms = sorted(t for t,_ in samples)
         valid &= (len(ms)>=2000 and ms[ceil(len(ms)*.95)-1]<=limit and
                   ms[ceil(len(ms)*.99)-1]<=limit*1.1 and
                   sum(f for _,f in samples)/len(ms)<=.005)
     passed = all(stats[k]["passed"] for k in names) and valid and signs
-    return {"stats":stats,"passed":bool(passed)}
+    return {"stats":stats,"passed":bool(passed),"directions":signs,"reliability":bool(valid)}
 
 
 if __name__ == "__main__":

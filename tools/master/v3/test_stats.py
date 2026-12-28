@@ -1,5 +1,7 @@
 import unittest
-from precision import alpha, directions, estimate, sample_size
+from unittest.mock import patch
+from copy import deepcopy
+from precision import alpha, directions, estimate, sample_size, gate
 from report import interval
 from confirm_dev import summarize
 
@@ -43,6 +45,52 @@ class Paired(unittest.TestCase):
         rows[-1]["stream"] = "b/4/50/medium/Rock/1"
         with self.assertRaises(ValueError):
             summarize(rows)
+
+    def test_registered_conditions(self):
+        def grid(names,score):
+            return [{k:[score]*30 for k in names} for _ in range(2)]
+        single = [f"{n}p-{d}-{p}" for n in range(2,7) for d in (50,100) for p in "ABCD"]
+        table = [f"{d}-{s}" for d in ("medium","hard") for s in ("Rock","Balanced","CallingStation")]
+        matrices = dict(single=grid(single,40),table=grid(table,20),m2=grid(single,50),
+                        held=grid([k for k in single if k.endswith(("-C","-D"))],40),
+                        equal=grid(single,8),duel=grid(["2p-50-duel","2p-100-duel"],3),
+                        free=grid(["4p-50-free"],0),night=grid(["4p-50-night"],0))
+        counts = {k:30 for k in ("single","table","equal","duel","free","night")}
+        checks = dict(illegal=0,leak=0,balance=0,corrupt=0,replay=0,hidden_swaps=10000)
+        clocks = {ms:[(ms,False)]*1990+[(ms,True)]*10 for ms in (1200,900)}
+        # Exercise gate boundaries independently of the resampling test.
+        def stub(parts,round_id):
+            m = next(iter(parts[0].values()))[0]
+            return dict(mean=m,lower=-.02 if m==0 else m-1,batches=[m,m],nondegenerate=True)
+        with patch("precision.estimate",side_effect=stub):
+            def assess(data=matrices):
+                return gate(data,2,checks,clocks,counts)["passed"]
+            self.assertTrue(assess())
+            checks["hidden_swaps"]=9999
+            self.assertFalse(assess())
+            checks["hidden_swaps"]=10000
+            clocks[900][0]=(50,True)
+            self.assertFalse(assess())
+            clocks[900][0]=(50,False)
+            bad=deepcopy(matrices)
+            bad["m2"][0][single[0]].append(4)
+            with self.assertRaises(ValueError):
+                assess(bad)
+            bad=deepcopy(matrices)
+            for b in bad["equal"]:
+                b["missing"]=b.pop(single[0])
+            with self.assertRaises(ValueError):
+                assess(bad)
+            bad=deepcopy(matrices)
+            bad["held"][1]["2p-50-C"][0]=41
+            with self.assertRaises(ValueError):
+                assess(bad)
+            bad=deepcopy(matrices)
+            bad["table"]=grid(table,19.99)
+            self.assertFalse(assess(bad))
+            counts["table"]=31
+            with self.assertRaises(ValueError):
+                assess()
 
     def test_match_units(self):
         matches = {b:{"4p-50-night":[-1,0,1]*10} for b in (0,1)}
