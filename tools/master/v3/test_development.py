@@ -10,12 +10,24 @@ from challenge_dev import summarize as counters
 from review_dev import paired as development_grid
 from review_matches import STYLES_FIVE, summarize as match_review
 from review_recheck import targets as recheck_targets
+from replay_grid import differences
 from seed_audit import align, describe as seed_report
 from select_dev import screen, rank, investigation
 from impact import account
 
 
 class Development(unittest.TestCase):
+    def test_replay_ignores_elapsed_time_only(self):
+        original = dict(stream="dev-s/2/50/medium/Rock/0", table=False, trace={"hard":[[0,[]],[0,[]]]},
+                        scores={"hard":0}, us={"hard":[121]}, fallback={"hard":0})
+        replay = dict(original, scores={"hard":0,"r2":10}, us={"hard":[62],"r2":[44]})
+        self.assertEqual(differences([original],[replay]),[])
+        replay["trace"] = {"hard":[[0,["check"]],[0,[]]]}
+        replay["us"]["hard"].append(50)
+        self.assertEqual(differences([original],[replay])[0][2], ["trace","decision_count"])
+        with self.assertRaises(ValueError):
+            differences([original],[replay,replay])
+
     def test_rechecks_keep_failed_cells_and_locked_controls(self):
         neutral = [0,-2,2]
         losses = [-3,-4,-2]

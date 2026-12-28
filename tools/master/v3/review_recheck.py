@@ -114,13 +114,38 @@ def recheck(root, schedule, deadline):
     print("Rechecked",len(report["cells"]),"cells, seconds",report["seconds"])
 
 
+def export_report(root, schedule, path):
+    import numpy as np
+    from synthesis import compare, load
+    plan = root/"final-recheck-plan.json"
+    if json.loads(plan.read_text()) != schedule:
+        raise ValueError("Recheck does not match the recorded plan")
+    data, _ = load(root/"final-recheck-paired_trace")
+    report = json.loads((root/"final-recheck.json").read_text())
+    report["recheck_plan_sha256"] = digest(plan)
+    report["process_seconds"] = round(report.pop("seconds"),3)
+    report["resamples"] = 20000
+    report["aggregates"] = {}
+    rng = np.random.default_rng(724522)
+    for mode in ("single","table"):
+        rows = [r for r in data if r["stream"].startswith(f"dev-recheck-{mode}/")]
+        summary = report["aggregates"][mode] = {}
+        for other in ("hard","master_v2"):
+            stats = compare(rows,"candidate",other,rng,report["resamples"])
+            summary[other] = {k:stats[k] for k in ("mean","ci95","pools","groups")}
+    path.write_text(json.dumps(report,indent=2)+"\n")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--count",type=int,required=True)
     parser.add_argument("--deadline",type=float,help="Unix time. Omit to estimate cost only.")
+    parser.add_argument("--report",type=Path,help="Export the completed paired recheck including estimates.")
     args = parser.parse_args()
     schedule = design(args.root, args.count)
     print("Estimated seconds",schedule["estimated_seconds"],flush=True)
     if args.deadline is not None:
         recheck(args.root,schedule,args.deadline)
+    if args.report:
+        export_report(args.root,schedule,args.report)
