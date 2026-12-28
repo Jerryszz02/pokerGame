@@ -3,8 +3,11 @@ import numpy as np
 from diagnose_pairs import describe
 from public_study import summarize as audit
 from report import policy_value
-from series import design, verify_groups
+from series import design, summarize as grid_summary, verify_groups
 from synthesis import compare
+from transitions import summarize as switches
+from challenge_dev import summarize as counters
+from review_dev import paired as development_grid
 
 
 class Development(unittest.TestCase):
@@ -36,6 +39,15 @@ class Development(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_groups(rows,jobs)
 
+    def test_keep_legal_fallback(self):
+        rows = [dict(stream=f"{name}/4/50/medium/Rock/0",table=False,
+                   scores={"m":-12,"hard":3},us={"m":[1050000],"hard":[1]},
+                   fallback={"m":1,"hard":0}) for name in ("a","b")]
+        grid=grid_summary(rows,["m"],["hard"],"m")["single"]["arms"]["m"]
+        self.assertEqual(grid["fallback"],2)
+        self.assertEqual(grid["ms"][-1],1050)
+        self.assertEqual(grid["delta"]["hard"]["overall"][0],-15)
+
     def test_first_difference_reconciles_only_once(self):
         a=[0,"flop","raise",25,0,50,200,2,True]
         b=[0,"flop","check",0,0,50,200,2,False]
@@ -47,6 +59,50 @@ class Development(unittest.TestCase):
         hand["table"]=True
         with self.assertRaises(ValueError):
             describe([hand],"m","b")
+
+    def test_balanced_review(self):
+        rows=[dict(stream=f"dev-x-{batch}/4/50/{pool}/{style}/{i}",table=True,
+                   scores={"candidate":10+(i%2),"hard":3})
+              for pool in ("legacy_medium","legacy_hard")
+              for style in ("Balanced","Rock","CallingStation")
+              for batch in ("a","b") for i in range(30)]
+        stats=development_grid(rows,"table","hard")
+        self.assertEqual(stats["positive_cells"],6)
+        self.assertEqual(stats["mean"],7.5)
+        self.assertTrue(7<stats["lower"]<7.5)
+        with self.assertRaises(ValueError):
+            development_grid(rows,"single","hard")
+        with self.assertRaises((AssertionError, ValueError)):
+            development_grid(rows[:-1],"table","hard")
+
+    def test_frozen_opponents(self):
+        settings = [("legacy_hard","Rock")]
+        scores = {"hard":4,"master_v2":0,"mixed":6}
+        rows = [dict(stream=f"test/4/50/legacy_hard/Rock/{i}",scores=scores,
+                     fallback={k:0 for k in scores}) for i in range(2)]
+        def check(sample):
+            return counters(sample,["mixed"],settings,2)
+        self.assertEqual(check(rows)["legacy_hard/Rock"]["paired"]["mixed"],[2,2,2])
+        for bad in (rows[:1],rows+rows[:1]):
+            with self.assertRaises(ValueError):
+                check(bad)
+        rows[0]["fallback"]["hard"]=1
+        with self.assertRaises(ValueError):
+            check(rows)
+
+    def test_paired_switch_histories(self):
+        rows=[dict(index=0,pool=p,before=f,after=t,scores={
+                  "hard":[[1]*20,[3]*20],"m":[[5]*10+[9]*3+[4]*7,[5]*20]})
+              for p in ("legacy_medium","legacy_hard")
+              for f,t in (("Rock","LooseAggressive"),("LooseAggressive","Rock"))]
+        result=switches(rows,["hard","m"],1)
+        self.assertEqual(result["all/first_three"]["m-vs-C4"],[8,8,8])
+        self.assertEqual(result["all/later"]["m-history"],[-1,-1,-1])
+        with self.assertRaises(ValueError):
+            switches(rows+rows[:1],["hard","m"],1)
+        rows[0]["scores"]["m"][1].pop()
+        with self.assertRaises(ValueError):
+            switches(rows,["hard","m"],1)
 
     def test_clustered_response_ratios(self):
         row=[10,"turn",1,[.5,.4,.6],[.4,.3,.5],[.3,.2,.4]]

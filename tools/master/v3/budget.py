@@ -8,12 +8,12 @@ from precision import alpha, sample_size
 from report import read
 
 
-def forecast(root):
+def forecast(root, prefix=""):
     curves = {}
     data = {}
     bytes_per_group = {}
     for mode in ("single","equal","table","endurance"):
-        folder = root/("review-"+mode if mode!="endurance" else mode)
+        folder = root/(prefix+("review-"+mode if mode!="endurance" else mode))
         rows,seconds = read(folder)
         elapsed = [float(p.read_text()) for p in sorted(folder.glob("*.seconds"))]
         sizes = defaultdict(list)
@@ -43,11 +43,13 @@ def forecast(root):
             data[mode] = (dict(groups),seconds/len(rows))
         else:
             for other in (["hard","master_v2"] if mode=="single" else ["hard"]):
-                # C and D use development proxies only. D borrows the B
-                # variance without treating it as another observed pool.
+                # Only development proxies enter the variance calculation.
+                # The original three-pool pilot reused B3 for D. New pilots
+                # with four distinct pools use the observed E3 variance.
+                fourth = "master" if any(k[3]=="master" for k in groups) else "medium"
                 proxy = {(n,d,family):groups[mode,str(n),str(d),pool,other]
                          for n in range(2,7) for d in (50,100)
-                         for family,pool in zip("ABCD",("legacy_medium","medium","legacy_hard","medium"))}
+                         for family,pool in zip("ABCD",("legacy_medium","medium","legacy_hard",fourth))}
                 if other=="master_v2":
                     data["m2"] = (proxy,seconds/len(rows))
                 else:
@@ -69,4 +71,4 @@ def forecast(root):
 
 
 if __name__=="__main__":
-    print(json.dumps(forecast(Path(sys.argv[1])),indent=2))
+    print(json.dumps(forecast(Path(sys.argv[1]),*sys.argv[2:]),indent=2))

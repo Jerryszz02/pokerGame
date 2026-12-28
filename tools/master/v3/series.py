@@ -51,6 +51,8 @@ def verify_groups(rows, jobs):
         keys = set(job["controls"]) | set(job["arms"])
         if any(set(r[k])!=keys for k in ("scores","us","fallback")):
             raise ValueError("Missing policy or inconsistent diagnostics")
+        if any(not 0<=r["fallback"][k]<=len(r["us"][k]) for k in keys):
+            raise ValueError("Invalid fallback count")
         if "trace" in r:
             if set(r["trace"])!=keys or any(len(t)!=job["n"] for t in r["trace"].values()):
                 raise ValueError("Incomplete seat rotation")
@@ -83,9 +85,9 @@ def summarize(rows,arms,controls,base):
         metrics=dict(groups=len(grid),hands=sum(int(r["stream"].split("/")[1]) for r in grid),arms={})
         for arm in [*controls,*arms]:
             t=full[arm]
-            if t["fallback"]:
-                raise ValueError("Unexpected fallback in "+arm)
-            detail=metrics["arms"][arm]=dict(score=t["score"],ms=t["ms"],decisions=t["n"],delta={})
+            # Keep every legal fallback in both timing and return estimates.
+            detail=metrics["arms"][arm]=dict(score=t["score"],ms=t["ms"],decisions=t["n"],
+                                            fallback=t["fallback"],delta={})
             for other in dict.fromkeys([*controls,base]):
                 if arm==other:
                     continue

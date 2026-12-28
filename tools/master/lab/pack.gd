@@ -67,7 +67,7 @@ func _ready() -> void:
 		return
 	if FileAccess.file_exists("res://fixed-only.txt"):
 		var args = OS.get_cmdline_user_args()
-		if args.size() != 2 or not path in ["tools/master/v3/paired_trace.gd","tools/master/v3/measure.gd","tools/master/v3/compare.gd","tools/master/v3/validation.gd","tools/master/v3/sessions.gd","tools/master/v3/response_audit.gd"]:
+		if args.size() != 2 or not path in ["tools/master/v3/paired_trace.gd","tools/master/v3/measure.gd","tools/master/v3/compare.gd","tools/master/v3/validation.gd","tools/master/v3/sessions.gd","tools/master/v3/response_audit.gd","tools/master/v3/transitions.gd"]:
 			get_tree().quit(1)
 			return
 		var job = JSON.parse_string(args[0])
