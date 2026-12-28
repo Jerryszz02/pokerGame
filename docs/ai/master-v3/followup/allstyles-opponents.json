@@ -1,0 +1,48 @@
+{
+  "selection": {
+    "hard": "legacy_hard/CallingStation",
+    "master_v2": "legacy_hard/Balanced",
+    "r2": "legacy_hard/Balanced",
+    "mixed": "legacy_medium/TightAggressive",
+    "individual": "legacy_hard/CallingStation",
+    "adjacent": "legacy_medium/TightAggressive"
+  },
+  "frozen": [
+    "legacy_hard/Balanced",
+    "legacy_hard/CallingStation",
+    "legacy_hard/LooseAggressive",
+    "legacy_hard/Rock",
+    "legacy_hard/TightAggressive",
+    "legacy_medium/Balanced",
+    "legacy_medium/CallingStation",
+    "legacy_medium/LooseAggressive",
+    "legacy_medium/Rock",
+    "legacy_medium/TightAggressive"
+  ],
+  "groups_per_arm": 200,
+  "arms": {
+    "r2": {
+      "policy": "retained"
+    },
+    "mixed": {
+      "policy": "development",
+      "options": {
+        "post": "mixed"
+      }
+    },
+    "individual": {
+      "policy": "development",
+      "options": {
+        "post": "mixed",
+        "seats": "independent"
+      }
+    },
+    "adjacent": {
+      "options": {
+        "post": "mixed",
+        "sizes": "adjacent"
+      },
+      "policy": "development"
+    }
+  }
+}
