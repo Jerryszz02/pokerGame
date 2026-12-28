@@ -204,6 +204,10 @@ The recorded recheck uses 45 rotations per cell, chosen from completed runtime m
 
 For the 45-group recheck export, run `python3 "$V/review_recheck.py" "$R" --count 45 --report "$R/recheck-export.json"` after completing the timed recheck. Independently, `python3 "$V/replay_grid.py" "$R" --deadline "$D"` compares the first full cycle of five styles from each batch and cell against the corresponding timed records. This fixed-work check also records a separate comparison against R2. Use a fixed-work lab containing every original source digest, including the pinned replay. Neither command changes the original scores.
 
+### Opening decisions against the two development groups
+
+Run `python3 "$V/opening_review.py" "$R" "$R/opening-review.json"` with the completed `meas15` bank, the copied `verify/points.jsonl`, the recorded single-seat and equal-time grids, and the 45-group paired recheck. This reads existing checkpoints only. The [opening analysis](master-v3/review/opening.json) splits results at the original 6 BB or call-off boundary, including every rotation in the denominator. It separates the original Medium and Hard from B3 and E3 for reporting. Only the after-hand analysis sees replies to a particular reraise. The independent pricing comparison uses the natural decisions in the existing bank and reports both the sampled pair and its full action distributions. All subsets are exploratory. None enter selection or the formal gate.
+
 ### Stratified development study
 
 The first 16 trials and the pinned review precede this separate study. Build a new fixed-only lab containing the stratified scripts. Keep the source files and pack used for the pinned timed review. Run each step to completion before starting the next one.
