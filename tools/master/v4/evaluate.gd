@@ -24,11 +24,16 @@ class Arena extends Trace.TraceArena:
 				if spec.root or spec.follow:
 					return false
 				continue
-			if not tables.has(path):
+			var key := path+"#"+str(int(spec.get("reader",0)))
+			if not tables.has(key):
 				var library := Map.new()
 				if FileAccess.get_sha256(path)!=spec.sha or not library.load_table(path,job.get("shard","4p-50bb")):
 					return false
-				tables[path] = library
+				if spec.has("reader"):
+					if int(spec.reader)<1 or int(spec.reader)>=library.version:
+						return false
+					library.version = int(spec.reader)
+				tables[key] = library
 		return true
 
 	func request(id: String, sample: int, action: int) -> AiStrategy:
@@ -37,7 +42,8 @@ class Arena extends Trace.TraceArena:
 		if not arms.has(id):
 			return super.request(id,sample,action)
 		var spec: Dictionary = arms[id]
-		Strategy.install(tables.get(spec.get("file",""),blank),spec.root,spec.follow,spec.search)
+		var key := str(spec.get("file",""))+"#"+str(int(spec.get("reader",0)))
+		Strategy.install(tables.get(key,blank),spec.root,spec.follow,spec.search)
 		return AiStrategy.candidate("m4","dev",Strategy,sample,action,73,4,config.time_ms)
 
 func choose(arena: Arena, g: PokerRound, tag: String, id: String) -> Dictionary:

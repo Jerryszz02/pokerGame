@@ -35,6 +35,8 @@ def arms(number, method):
         variants['pure'+str(i)] = learned(number,stem,search=False,follow=False)
         variants['root'+str(i)] = learned(number,stem,follow=False)
         variants['follow'+str(i)] = learned(number,stem,root=False)
+        if number==2:
+            variants[f'previous{i}'] = dict(learned(number,stem),reader=1)
     return variants
 
 

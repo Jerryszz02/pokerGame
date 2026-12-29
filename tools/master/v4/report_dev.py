@@ -55,6 +55,8 @@ def summarize_match(rows):
     for arm in ('prior','search','r9','hard'):
         result[arm] = paired(rows,lambda s:s[arm])
         result['vs_'+arm] = paired(rows,lambda s:st.mean(s['full'+str(i)] for i in range(3))-s[arm])
+    if 'previous0' in rows[0]['scores']:
+        result['vs_previous'] = paired(rows,lambda s:st.mean(s[f'full{i}']-s[f'previous{i}'] for i in range(3)))
     result['seeds'] = [paired(rows,lambda s:s['full'+str(i)]-s['search']) for i in range(3)]
     result['worst'] = {k:min(v['opponents'],key=lambda p:v['opponents'][p][0])
                        for k,v in result.items() if k in ['full','r9','hard']}

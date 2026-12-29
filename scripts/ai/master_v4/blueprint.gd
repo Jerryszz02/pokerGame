@@ -85,10 +85,38 @@ static func nearest(opts: Dictionary, a: Dictionary) -> int:
 				gap = d
 	return best
 
+# Prior precision is constant for exposure at or below a pot. For a
+# larger commitment its variance scale grows quadratically. Carry the
+# prior's surviving mass per action through both normalization steps.
+static func exposure(g: PokerRound, a: Dictionary) -> float:
+	var s := g.current_player_index
+	var player: Dictionary = g.players[s]
+	var cost := 0
+	match a.action_type:
+		"call": cost = mini(player.stack,g.get_to_call(s))
+		"raise": cost = a.amount-player.current_bet
+		"all_in": cost = player.stack
+	return maxf(1.0,float(cost)/maxi(1,g.total_pot()+g.get_to_call(s)))
+
+static func blend(g: PokerRound, opts: Dictionary, current: Array, retained: Array,
+		row: Array, cap: float, adjusted: bool) -> void:
+	var ess: float = row[1]
+	var total := 0.0
+	for j in current.size():
+		var scale := exposure(g,opts.actions[j]) if adjusted else 1.0
+		var w := cap*ess/(ess+10.0*scale*scale)
+		current[j] = lerpf(current[j],row[0][j],w)
+		retained[j] *= 1.0-w
+		total += current[j]
+	if adjusted:
+		for j in current.size():
+			current[j] /= total
+			retained[j] /= total
+
 func distribution(g: PokerRound, opts: Dictionary, enabled: bool) -> Dictionary:
 	var initial := prior(g,opts)
 	var p := initial.duplicate()
-	var remaining := 1.0
+	var retained := initial.duplicate()
 	var source := "prior"
 	var effective := 0.0
 	if enabled and State.shard(g,g.current_player_index)==shard:
@@ -98,16 +126,15 @@ func distribution(g: PokerRound, opts: Dictionary, enabled: bool) -> Dictionary:
 			if row.is_empty():
 				continue
 			var ess: float = row[1]
-			var weight := (0.70 if i==0 else 0.45)*ess/(ess+10.0)
-			for j in p.size():
-				p[j] = lerpf(p[j],row[0][j],weight)
-			remaining *= 1.0-weight
+			blend(g,opts,p,retained,row,0.70 if i==0 else 0.45,version>=2)
 			source = "fine" if i==0 else "coarse"
 			effective = maxf(effective,ess)
 	var distance := 0.0
+	var learned := 0.0
 	for i in p.size():
+		learned += p[i]-retained[i]
 		distance += absf(p[i]-initial[i])
-	return {"p":p,"prior":initial,"weight":1.0-remaining,"source":source,"ess":effective,"tv":distance/2.0}
+	return {"p":p,"prior":initial,"weight":learned,"source":source,"ess":effective,"tv":distance/2.0}
 
 func load_table(path: String, expected: String) -> bool:
 	var payload := Storage.read(path,"checkpoint","m4-average")
