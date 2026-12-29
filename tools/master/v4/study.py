@@ -37,6 +37,8 @@ def arms(number, method):
         variants['follow'+str(i)] = learned(number,stem,root=False)
         if number==2:
             variants[f'previous{i}'] = dict(learned(number,stem),reader=1)
+        if number==3:
+            variants[f'previous{i}'] = learned(number,f'external-original-{i}')
     return variants
 
 
@@ -55,6 +57,8 @@ def run_grid(number, lab, dest, jobs):
 
 
 def study(number, lab, method):
+    if method!='external-prior':
+        raise ValueError('The registered primary is the fresh external sampler')
     folder = DATA/f'r{number}'
     bank = folder/'points.jsonl'
     ref = folder/'reference.jsonl'
@@ -74,6 +78,10 @@ def study(number, lab, method):
                     if level==16 and f'{alg}-{init}'==method:
                         continue
                     controls[f'{stem}-{level}'] = learned(number,stem,level)
+    if number==3:
+        for i in range(3):
+            for level in [1,4,16]:
+                controls[f'external-original-{i}-{level}'] = learned(number,f'external-original-{i}',level)
     # Run auxiliary curves as separate jobs, on exactly the registered
     # streams. Group comparisons always use the same fixed opponents.
     extra = []
@@ -100,7 +108,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('number',type=int,choices=[1,2,3])
     parser.add_argument('runtime')
-    parser.add_argument('--method',default='external-prior')
+    parser.add_argument('--method',choices=['external-prior'],default='external-prior')
     args = parser.parse_args()
     with exclusive():
         study(args.number,DATA/args.runtime,args.method)

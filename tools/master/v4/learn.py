@@ -79,10 +79,16 @@ def sources(number):
                 if mode=='transfer':
                     prior = DATA/f'r{number-1}/training/{method}-prior-{i}-16.bin'
                 cfg = config(number,seed,external,mode=='guide',sha(prior) if prior else '')
+                if number==3:
+                    cfg['balanced'] = True
                 spec = dict(config=cfg,unit=UNIT,levels=LEVELS)
                 if prior:
                     spec['prior'] = str(prior)
                 yield f'{method}-{mode}-{i}',spec
+        if number==3:
+            cfg = config(number,seed,True)
+            cfg['balanced'] = False
+            yield f'external-original-{i}',dict(config=cfg,unit=UNIT,levels=LEVELS)
 
 
 def train(number, lab):

@@ -13,6 +13,7 @@ var enumerate := false
 var use_baseline := false
 var worst := {"regret":0.0,"sum":0.0,"probability":0.0,"illegal":0.0,"value":0.0}
 var leaves := 0
+var balanced := false
 
 # A public multiplier is dealt between betting streets. The exposed card
 # alters the relative strength of ranks. Both hands remain private.
@@ -44,7 +45,7 @@ func public_tree() -> Dictionary:
 				"children":[after(a,b,"x",1),reply]})
 	return tree
 
-func walk(node: Dictionary, hero: int, own: float, other: float, reach: float, chance: float) -> float:
+func walk(node: Dictionary, hero: int, own: float, other: float, reach: float, chance: float, posterior: float) -> float:
 	if node.has("value"):
 		leaves += int(enumerate)
 		return node.value*(1.0 if hero==0 else -1.0)
@@ -55,7 +56,8 @@ func walk(node: Dictionary, hero: int, own: float, other: float, reach: float, c
 	if p.min()<0 or p.size()!=node.children.size():
 		worst.illegal = 1.0
 	var expand := self_node and external
-	var proposal := U.proposal(p,0.22 if self_node else 0.11)
+	var standard := U.proposal(p,0.22 if self_node else 0.11)
+	var proposal := U.mixture(standard,posterior) if actor==1-hero else standard
 	var indices := range(p.size()) if expand or enumerate else [U.Policy.choose(proposal,rng.randf())]
 	var values := []
 	var baseline := []
@@ -66,8 +68,9 @@ func walk(node: Dictionary, hero: int, own: float, other: float, reach: float, c
 			worst.probability = 1.0
 	for i in indices:
 		var q: float = 1.0 if expand else proposal[i]
+		var next := U.posterior_after(posterior,standard[i],q) if actor==1-hero else posterior
 		var child := walk(node.children[i],hero,own*p[i] if self_node else own,
-			other*p[i] if actor==1-hero else other,reach*q,chance*p[i] if actor<0 else chance)
+			other*p[i] if actor==1-hero else other,reach*q,chance*p[i] if actor<0 else chance,next)
 		if expand:
 			values[i] = child
 		else:
@@ -95,7 +98,7 @@ func reset(exact: Exact) -> void:
 		rows[key] = U.empty(group.actions.size())
 
 func step(tree: Dictionary, seat: int) -> float:
-	var v := walk(tree,seat,1.0,1.0,1.0,1.0)
+	var v := walk(tree,seat,1.0,1.0,1.0,1.0,0.5 if balanced else 1.0)
 	for item in buffer:
 		U.add(rows[item[0]],item[1],item[2])
 	for item in buffer:
@@ -138,8 +141,26 @@ func curve(tree: Dictionary, seed_value: int) -> Array:
 			gaps.append(exact.gap(average)/2.0)
 	return gaps
 
+func path_error() -> float:
+	var posterior := 0.5
+	var policy_mass := 1.0
+	var uniform_mass := 1.0
+	var actual := 1.0
+	var error := 0.0
+	for policy in [[0.9,0.1],[0.15,0.8,0.05],[0.3,0.1,0.2,0.4]]:
+		var standard := U.proposal(policy,0.12)
+		var q := U.mixture(standard,posterior)
+		actual *= q[1]
+		policy_mass *= standard[1]
+		uniform_mass /= policy.size()
+		posterior = U.posterior_after(posterior,standard[1],q[1])
+		error = maxf(error,absf(actual-0.5*(policy_mass+uniform_mass)))
+	return error
+
 func _initialize() -> void:
-	var result := {"errors":worst,"curves":[]}
+	balanced = OS.get_cmdline_user_args().has("--balanced")
+	worst.path_probability = path_error()
+	var result := {"errors":worst,"curves":[],"balanced":balanced}
 	var ok := true
 	for name in ["kuhn","public"]:
 		var tree := Kuhn.tree() if name=="kuhn" else public_tree()

@@ -57,14 +57,14 @@ func initial(g: PokerRound, opts: Dictionary, names: Array) -> Array:
 			p[i] = lerpf(p[i],float(i==index),0.7)
 	return U.proposal(p,0.05)
 
-func branch(g: PokerRound, a: Dictionary, own: float, other: float, q: float) -> float:
+func branch(g: PokerRound, a: Dictionary, own: float, other: float, q: float, posterior: float) -> float:
 	var child := Map.ActionTree.child(g,a)
 	if child==null:
 		failed = true
 		return NAN
-	return walk(child,own,other,q)
+	return walk(child,own,other,q,posterior)
 
-func walk(g: PokerRound, own: float, other: float, q: float) -> float:
+func walk(g: PokerRound, own: float, other: float, q: float, posterior: float) -> float:
 	if g.stage==TableState.STAGE_HAND_OVER:
 		terminals += 1
 		var chips := 0
@@ -91,12 +91,14 @@ func walk(g: PokerRound, own: float, other: float, q: float) -> float:
 	var values := []
 	if s==hero and config.external:
 		for i in p.size():
-			values.append(branch(g,opts.actions[i],own*p[i],other,q))
+			values.append(branch(g,opts.actions[i],own*p[i],other,q,posterior))
 	else:
-		var proposal := U.proposal(p,0.30 if s==hero else 0.12)
+		var standard := U.proposal(p,0.30 if s==hero else 0.12)
+		var proposal := standard if s==hero else U.mixture(standard,posterior)
 		var k := U.Policy.choose(proposal,rng.randf())
+		var next := posterior if s==hero else U.posterior_after(posterior,standard[k],proposal[k])
 		var child := branch(g,opts.actions[k],own*p[k] if s==hero else own,
-			other if s==hero else other*p[k],q*proposal[k])
+			other if s==hero else other*p[k],q*proposal[k],next)
 		# The hero's guaranteed fold value is fixed before the draw.
 		var baseline := []
 		baseline.resize(p.size())
@@ -114,7 +116,7 @@ func walk(g: PokerRound, own: float, other: float, q: float) -> float:
 func step() -> bool:
 	hero = iterations%int(config.n)
 	var tag := "m4/self/%d/%d" % [config.seed,iterations]
-	var v := walk(Bank.start(config.n,config.bb,tag),1.0,1.0,1.0)
+	var v := walk(Bank.start(config.n,config.bb,tag),1.0,1.0,1.0,0.5 if config.get("balanced",false) else 1.0)
 	if failed or not is_finite(v):
 		return false
 	for item in pending:

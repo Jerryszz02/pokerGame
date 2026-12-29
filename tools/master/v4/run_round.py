@@ -45,7 +45,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('number',type=int,choices=[1,2,3])
     parser.add_argument('runtime')
-    parser.add_argument('--method',default='external-prior')
+    parser.add_argument('--method',choices=['external-prior'],default='external-prior')
     parser.add_argument('--wait-for-training',action='store_true')
     args = parser.parse_args()
     run(args.number,args.runtime,args.method,args.wait_for_training)

@@ -141,14 +141,25 @@ def screen(number):
         assert len(hidden)==10000 and {r['id'] for r in hidden}==set(range(10000))
         assert all(r['changed']==3 for r in hidden)
     aux = {}
-    by_stream = {row['stream']:row['scores'] for row in rows}
+    by_stream = {row['stream']:row for row in rows}
+    repeats = 0
     for i,grid in enumerate(plan['controls']):
         more = verified(f'controls-{i}',grid)
         verify_groups(more,grid)
         if {row['stream'] for row in more}!=set(by_stream):
             raise ValueError('Different paired controls')
         for row in more:
-            row['scores']['search'] = by_stream[row['stream']]['search']
+            original = by_stream[row['stream']]
+            for seed in range(3):
+                key = f'external-original-{seed}-16'
+                if key not in row['scores']:
+                    continue
+                arm = f'previous{seed}'
+                if (any(row[k][key]!=original[k][arm] for k in ('scores','trace','fallback'))
+                        or len(row['us'][key])!=len(original['us'][arm])):
+                    raise ValueError('Original proposal replay mismatch')
+                repeats += 1
+            row['scores']['search'] = original['scores']['search']
         for k in grid[0]['arms']:
             aux[k] = paired(more,lambda s:s[k]-s['search'])
     for i in range(3):
@@ -173,6 +184,10 @@ def screen(number):
                             digest=sha(folder/'added-risk.json')),privacy=3*len(hidden),
                   matches=matches,bank=bank,curves=curves,controls=aux,
                   high_relative=high_gain/high_base if high_base>0 else None)
+    if number==3:
+        if repeats!=3*len(rows):
+            raise ValueError('Incomplete original proposal replay')
+        result['original_replays'] = repeats
     atomic(DOC/f'r{number}-screen.json',result)
     print(json.dumps({k:result[k] for k in ['stage2','passed','risk','curves','high_relative']},indent=2))
     print('gain',matches['full_gain'],'seeds',[x['batches'] for x in matches['seeds']])

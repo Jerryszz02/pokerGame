@@ -15,6 +15,19 @@ static func proposal(p: Array, explore: float) -> Array:
 		q.append(lerpf(a,1.0/p.size(),explore))
 	return q
 
+## Marginalize a latent draw between whole opponent histories. Mixing
+## independently at each node would assign a different trajectory law.
+static func mixture(policy_q: Array, posterior: float) -> Array:
+	if posterior==1.0:
+		return policy_q
+	var result := []
+	for prob in policy_q:
+		result.append(posterior*prob+(1.0-posterior)/policy_q.size())
+	return result
+
+static func posterior_after(posterior: float, policy_prob: float, prob: float) -> float:
+	return posterior*policy_prob/prob if posterior!=1.0 else 1.0
+
 static func corrected(baseline: Array, chosen: int, child: float, prob: float) -> Array:
 	var values := baseline.duplicate()
 	values[chosen] += (child - baseline[chosen])/prob
