@@ -39,3 +39,24 @@ The match digest covers ordered actions, amounts, net chips, decision counts and
 | 12 | 3.580 | 5.79 | 4,195 | 7.51 |
 
 Use 12 slots in total. The provisional match selection of 10 missed the cutoff after retesting. At 12 the last match and training rates were 96.7% and 99.4% of their respective first observations. Peak aggregate RSS was 1,333 MiB. No swap, pressure warnings, dropped groups, digest differences or restart differences occurred across 56 trials and 24 restart checks. Training uses a separate recalibration after the M4 trainer is available.
+
+## Frozen controls and exact checks
+
+The [control inventory and replay](replay.json) pin R9, C4, M2, the archive and the original game code. The previous reports record one consumed formal round for M2 and no M3 reveal. No subsequent formal registration was found. The next round is 2 with alpha 0.05 / (2 × 3 × 19) per endpoint. No holdout data are used here.
+
+The three original development manifests, shard hashes and fixed schedules matched the checked-in review. Replaying the first five groups of every cell and batch reproduced public traces, net chips, decision counts and fallbacks in all 400 single-seat, 60 table and 400 equal-time-source groups. These are fixed-work checks on 4,800 + 720 + 3,200 original records. The extra R2 diagnostic does not count. The fixed-only evaluator is restricted to non-clock runs.
+
+The [first bank](r1-bank.json) contains 3,000 independent natural decisions. Of these, 883 met the frozen high-cost definition. Another 117 came from distinct supplemental hands. All 10,000 fixed-seed hidden-card, deck and personality substitutions passed for R9 at ten samples. This check does not establish invariance for a new candidate.
+
+The [small-game results](math.json) compare sampled increments to exact CFR for both seats, including varying chance weights and zero target probabilities. The second game has a public random card between streets and a re-raise. The sampler has full support. For an information set the average increment uses own reach and chance divided by the sampled prefix probability and the sum of chance reaches in that set. The latter prevents counting each hidden history as a separate visit. In the large abstraction, a constant per-key chance normalizer cancels when normalizing the average. The regret increment uses chance and other players' reach. The current action probability is corrected only in the child estimate. No update is published mid-traversal.
+
+Across 2,048 to 32,768 traversals the three-seed median best-response loss fell by 74.5% and 76.4% in Kuhn, and 69.4% and 75.1% in the public-card game, respectively for path and external sampling. Exact holdings, side pots, returns, ties and reopened betting in the shared settlement engine had zero BB error.
+
+```sh
+# OLD points to the private M3 development archive containing more/final-review-*.
+"$PY" tools/master/lab/runtime.py "$M4_DATA/fixed" --editor "$E" --template "$TEMPLATE" --fixed-only
+"$PY" "$V/replay.py"
+"$PY" "$V/points.py" 1
+"$PY" "$V/verify_math.py"
+"$PY" "$V/reference.py" 1
+```

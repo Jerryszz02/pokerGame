@@ -47,7 +47,7 @@ def system():
                 thermal=subprocess.check_output(['pmset', '-g', 'therm'], text=True).strip())
 
 
-def execute(work, width, timeout=600, deadline=DEADLINE, on_done=None):
+def execute(work, width, timeout=600, deadline=DEADLINE, on_done=None, marker="PASS "):
     """Each item is (command, environment overrides, log file). CPU excludes ps."""
     assert 1 <= width <= 12
     before = system()
@@ -91,7 +91,7 @@ def execute(work, width, timeout=600, deadline=DEADLINE, on_done=None):
                     seconds = usage.ru_utime + usage.ru_stime
                     cpu += seconds
                     result = log.read_text()
-                    if p.returncode or 'ERROR:' in result or 'PASS ' not in result:
+                    if p.returncode or 'ERROR:' in result or marker not in result:
                         raise RuntimeError(f'{log}: {result[-1600:]}')
                     if on_done:
                         on_done(log, seconds, time.monotonic()-t)
