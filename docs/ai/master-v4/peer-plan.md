@@ -1,0 +1,7 @@
+# Additional four-seat diagnostics
+
+This cross-check can diagnose a failed four-seat policy before expanding the training domain. It has no promotion weight. It is separate from the targeted response training and ten-profile confirmation required later. Those must stay behind their development gates.
+
+Lock this design before playing any of these hands. For each of the three rounds, take all three independent path-sampling challenger snapshots at the 16× checkpoint from the alternative initialization branch. Use the R9-guided branch for round 1 and transferred averages for rounds 2 and 3. No best-seed selection. These are seen training methods. The companion policies and candidate can have a common ancestor. The study makes no claim about unseen opponents.
+
+Play one new snapshot in seat one, with two fixed peers in seats two and three. Use full-strength C4 with R9 and, separately, B3 with E3. Replace seat zero with each of the three registered primary seeds, R9 and C4 on the same deals. Rotate positions over four hands, reset stacks at 50 BB, use two fresh batches with 30 complete rotations per lineup and challenger. Keep distinct stream labels across rounds and all six combinations. Use no shared policy updates or private cards. Record all four seats' chip gains. Report candidate profit, paired change against each control, and the other seats' profits. Use simultaneous one-sided upper bounds only as risk diagnostics. Do not change the registered stage 2 sample, grant advancement or include these tables in formal estimates.
