@@ -1,0 +1,129 @@
+{
+  "scope": "development",
+  "n": 526,
+  "repetitions": 4,
+  "seconds": 579.64,
+  "manifest": "15e62c110b006c626f0054fa087feb5bddcc73ceae06d68aa6d48369f1324375",
+  "bank": "fe7abbf1dd328b16aa13ea87614f6e074bffe2531e302ed9ed2cfe7da78db9d4",
+  "arms": {
+    "board": {
+      "different": [
+        0.357,
+        0.327,
+        0.387
+      ],
+      "different_type": [
+        0.295,
+        0.268,
+        0.321
+      ],
+      "loss_bb": [
+        1.034,
+        0.842,
+        1.227
+      ],
+      "improvement": {
+        "different": [
+          0.002,
+          -0.017,
+          0.022
+        ],
+        "different_type": [
+          0.0,
+          -0.021,
+          0.022
+        ],
+        "loss_bb": [
+          0.102,
+          -0.004,
+          0.208
+        ]
+      }
+    },
+    "both": {
+      "different": [
+        0.351,
+        0.32,
+        0.382
+      ],
+      "different_type": [
+        0.284,
+        0.257,
+        0.311
+      ],
+      "loss_bb": [
+        1.063,
+        0.862,
+        1.265
+      ],
+      "improvement": {
+        "different": [
+          0.009,
+          -0.014,
+          0.031
+        ],
+        "different_type": [
+          0.011,
+          -0.012,
+          0.034
+        ],
+        "loss_bb": [
+          0.073,
+          -0.035,
+          0.181
+        ]
+      }
+    },
+    "mixed": {
+      "different": [
+        0.36,
+        0.33,
+        0.389
+      ],
+      "different_type": [
+        0.295,
+        0.268,
+        0.322
+      ],
+      "loss_bb": [
+        1.136,
+        0.929,
+        1.344
+      ]
+    },
+    "reply": {
+      "different": [
+        0.348,
+        0.319,
+        0.378
+      ],
+      "different_type": [
+        0.28,
+        0.255,
+        0.306
+      ],
+      "loss_bb": [
+        1.02,
+        0.823,
+        1.217
+      ],
+      "improvement": {
+        "different": [
+          0.011,
+          -0.008,
+          0.031
+        ],
+        "different_type": [
+          0.015,
+          -0.005,
+          0.035
+        ],
+        "loss_bb": [
+          0.116,
+          0.024,
+          0.207
+        ]
+      }
+    }
+  }
+}

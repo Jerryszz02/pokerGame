@@ -1,0 +1,47 @@
+{
+  "1200": {
+    "count": 3000,
+    "fallback": 0,
+    "ms": [
+      0.144,
+      69.058,
+      87.159,
+      143.532
+    ],
+    "stops": {
+      "complete": 2079,
+      "sample_budget": 921
+    },
+    "seconds": 71.571
+  },
+  "900": {
+    "count": 3000,
+    "fallback": 0,
+    "ms": [
+      0.145,
+      69.109,
+      90.029,
+      151.466
+    ],
+    "stops": {
+      "complete": 2061,
+      "sample_budget": 939
+    },
+    "seconds": 72.443
+  },
+  "-1": {
+    "count": 10000,
+    "fallback": 0,
+    "ms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stops": {
+      "complete": 6569,
+      "sample_budget": 3431
+    },
+    "seconds": 494.803
+  }
+}

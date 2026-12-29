@@ -1,0 +1,357 @@
+{
+  "scope": "development",
+  "source": {
+    "seconds": 457.585,
+    "groups": 360,
+    "manifest": "cd2a4723ee5f4619d9daea49417ef210590cbafc5c9e8cae5d789f6e48c727d7",
+    "shards": "34b8f340b576e66863b6a929b8c004c3d62ff5d16a72452ab4d92abb6970d044",
+    "pack": "a51f1d6aa50d78b940d53b47b8e40d430f14b596673e3fe922fb9096cc5ef615"
+  },
+  "single": {
+    "hands": 864,
+    "groups": 216,
+    "strata": 12,
+    "breakdown": {
+      "action/flop/call>fold": {
+        "hands": 13,
+        "mean": 0.833,
+        "ci95": [
+          -14.604,
+          16.271
+        ],
+        "variance_share": 0.255432
+      },
+      "action/flop/fold>call": {
+        "hands": 1,
+        "mean": -4.988,
+        "ci95": [
+          -14.766,
+          4.789
+        ],
+        "variance_share": 0.097769
+      },
+      "action/flop/raise>call": {
+        "hands": 6,
+        "mean": -3.322,
+        "ci95": [
+          -12.818,
+          6.175
+        ],
+        "variance_share": 0.095706
+      },
+      "action/flop/raise>raise": {
+        "hands": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "variance_share": 0.0
+      },
+      "action/flop/shove>call": {
+        "hands": 2,
+        "mean": 3.721,
+        "ci95": [
+          -3.572,
+          11.014
+        ],
+        "variance_share": 0.055913
+      },
+      "action/flop/shove>raise": {
+        "hands": 2,
+        "mean": 4.091,
+        "ci95": [
+          -3.928,
+          12.111
+        ],
+        "variance_share": 0.077292
+      },
+      "action/turn/call>fold": {
+        "hands": 6,
+        "mean": -8.113,
+        "ci95": [
+          -27.89,
+          11.663
+        ],
+        "variance_share": 0.408328
+      },
+      "action/turn/call>raise": {
+        "hands": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "variance_share": 0.0
+      },
+      "action/turn/call>shove": {
+        "hands": 1,
+        "mean": -1.516,
+        "ci95": [
+          -4.488,
+          1.456
+        ],
+        "variance_share": 0.007995
+      },
+      "action/turn/fold>call": {
+        "hands": 1,
+        "mean": -0.764,
+        "ci95": [
+          -2.261,
+          0.733
+        ],
+        "variance_share": 0.001565
+      },
+      "action/turn/shove>raise": {
+        "hands": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "variance_share": 0.0
+      },
+      "all": {
+        "hands": 35,
+        "mean": -10.058,
+        "ci95": [
+          -40.782,
+          20.666
+        ],
+        "variance_share": 1.0
+      },
+      "street/flop": {
+        "hands": 25,
+        "mean": 0.336,
+        "ci95": [
+          -23.216,
+          23.887
+        ],
+        "variance_share": 0.582112
+      },
+      "street/turn": {
+        "hands": 10,
+        "mean": -10.394,
+        "ci95": [
+          -30.385,
+          9.598
+        ],
+        "variance_share": 0.417888
+      },
+      "swing/20_to_buy_in": {
+        "hands": 8,
+        "mean": -1.013,
+        "ci95": [
+          -24.101,
+          22.075
+        ],
+        "variance_share": 0.595445
+      },
+      "swing/below_20": {
+        "hands": 25,
+        "mean": 3.773,
+        "ci95": [
+          -4.264,
+          11.81
+        ],
+        "variance_share": 0.066685
+      },
+      "swing/buy_in": {
+        "hands": 2,
+        "mean": -12.818,
+        "ci95": [
+          -30.054,
+          4.417
+        ],
+        "variance_share": 0.337869
+      }
+    }
+  },
+  "table": {
+    "hands": 576,
+    "groups": 144,
+    "strata": 12,
+    "breakdown": {
+      "action/flop/call>fold": {
+        "hands": 47,
+        "mean": -24.028,
+        "ci95": [
+          -75.653,
+          27.597
+        ],
+        "variance_share": 0.372582
+      },
+      "action/flop/call>raise": {
+        "hands": 9,
+        "mean": 24.193,
+        "ci95": [
+          -14.614,
+          62.999
+        ],
+        "variance_share": 0.203886
+      },
+      "action/flop/fold>call": {
+        "hands": 3,
+        "mean": -4.618,
+        "ci95": [
+          -13.032,
+          3.796
+        ],
+        "variance_share": 0.029023
+      },
+      "action/flop/fold>shove": {
+        "hands": 1,
+        "mean": 10.061,
+        "ci95": [
+          -9.658,
+          29.78
+        ],
+        "variance_share": 0.088381
+      },
+      "action/flop/raise>call": {
+        "hands": 13,
+        "mean": 11.345,
+        "ci95": [
+          -4.105,
+          26.796
+        ],
+        "variance_share": 0.008317
+      },
+      "action/flop/raise>fold": {
+        "hands": 3,
+        "mean": -7.726,
+        "ci95": [
+          -25.796,
+          10.345
+        ],
+        "variance_share": -0.001058
+      },
+      "action/flop/raise>raise": {
+        "hands": 4,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "variance_share": 0.0
+      },
+      "action/flop/raise>shove": {
+        "hands": 3,
+        "mean": -12.76,
+        "ci95": [
+          -30.593,
+          5.072
+        ],
+        "variance_share": 0.044365
+      },
+      "action/flop/shove>call": {
+        "hands": 7,
+        "mean": 16.302,
+        "ci95": [
+          -6.306,
+          38.91
+        ],
+        "variance_share": 0.073693
+      },
+      "action/flop/shove>raise": {
+        "hands": 4,
+        "mean": -2.153,
+        "ci95": [
+          -28.238,
+          23.932
+        ],
+        "variance_share": 0.115379
+      },
+      "action/turn/call>fold": {
+        "hands": 9,
+        "mean": -0.53,
+        "ci95": [
+          -24.652,
+          23.593
+        ],
+        "variance_share": 0.046078
+      },
+      "action/turn/call>raise": {
+        "hands": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "variance_share": 0.0
+      },
+      "action/turn/call>shove": {
+        "hands": 1,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "variance_share": 0.0
+      },
+      "action/turn/shove>raise": {
+        "hands": 2,
+        "mean": 5.877,
+        "ci95": [
+          -5.642,
+          17.395
+        ],
+        "variance_share": 0.019355
+      },
+      "all": {
+        "hands": 107,
+        "mean": 15.964,
+        "ci95": [
+          -71.106,
+          103.033
+        ],
+        "variance_share": 1.0
+      },
+      "street/flop": {
+        "hands": 94,
+        "mean": 10.616,
+        "ci95": [
+          -74.764,
+          95.997
+        ],
+        "variance_share": 0.934568
+      },
+      "street/turn": {
+        "hands": 13,
+        "mean": 5.347,
+        "ci95": [
+          -21.127,
+          31.821
+        ],
+        "variance_share": 0.065432
+      },
+      "swing/20_to_buy_in": {
+        "hands": 19,
+        "mean": 22.569,
+        "ci95": [
+          -32.382,
+          77.52
+        ],
+        "variance_share": 0.437772
+      },
+      "swing/below_20": {
+        "hands": 78,
+        "mean": 27.127,
+        "ci95": [
+          11.664,
+          42.589
+        ],
+        "variance_share": 0.043214
+      },
+      "swing/buy_in": {
+        "hands": 10,
+        "mean": -33.733,
+        "ci95": [
+          -94.707,
+          27.242
+        ],
+        "variance_share": 0.519014
+      }
+    }
+  }
+}

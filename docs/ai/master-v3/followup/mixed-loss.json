@@ -1,0 +1,1349 @@
+{
+  "scope": "development",
+  "trial": {
+    "options": {
+      "post": "mixed"
+    }
+  },
+  "comparisons": "Policy EV minus control EV. Loss intervals use fixed reference actions and independent measurement samples.",
+  "high": {
+    "n": 1060,
+    "mixed": {
+      "-0.09": [
+        1.036,
+        0.845,
+        1.228
+      ],
+      "0.0": [
+        0.471,
+        0.297,
+        0.645
+      ],
+      "0.09": [
+        0.301,
+        0.099,
+        0.502
+      ],
+      "pooled": [
+        0.603,
+        0.462,
+        0.743
+      ],
+      "realized_errors": {
+        "size": [
+          172,
+          235.5
+        ],
+        "missed_raise": [
+          143,
+          266.52
+        ],
+        "fold": [
+          134,
+          206.3
+        ],
+        "call": [
+          11,
+          93.12
+        ],
+        "shove": [
+          15,
+          27.06
+        ]
+      },
+      "worst": [
+        [
+          30.39,
+          "pressure-points/848",
+          "fold",
+          "all_in"
+        ],
+        [
+          26.92,
+          "pressure-points/1887",
+          "call",
+          "fold"
+        ],
+        [
+          18.22,
+          "pressure-points/398",
+          "call",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        0.345,
+        0.155,
+        0.535
+      ],
+      "vs_master_v2": [
+        2.066,
+        1.711,
+        2.42
+      ],
+      "vs_r2": [
+        0.12,
+        0.033,
+        0.207
+      ]
+    },
+    "hard": {
+      "-0.09": [
+        1.501,
+        1.252,
+        1.751
+      ],
+      "0.0": [
+        0.888,
+        0.654,
+        1.123
+      ],
+      "0.09": [
+        0.452,
+        0.24,
+        0.664
+      ],
+      "pooled": [
+        0.947,
+        0.757,
+        1.137
+      ],
+      "realized_errors": {
+        "size": [
+          145,
+          131.35
+        ],
+        "fold": [
+          206,
+          610.79
+        ],
+        "missed_raise": [
+          108,
+          267.04
+        ],
+        "shove": [
+          42,
+          147.12
+        ],
+        "call": [
+          4,
+          53.9
+        ]
+      },
+      "worst": [
+        [
+          30.47,
+          "pressure-points/1464",
+          "call",
+          "fold"
+        ],
+        [
+          30.39,
+          "pressure-points/848",
+          "fold",
+          "all_in"
+        ],
+        [
+          28.45,
+          "pressure-points/1999",
+          "fold",
+          "all_in"
+        ]
+      ],
+      "vs_master_v2": [
+        1.721,
+        1.344,
+        2.099
+      ],
+      "vs_mixed": [
+        -0.345,
+        -0.535,
+        -0.155
+      ],
+      "vs_r2": [
+        -0.224,
+        -0.416,
+        -0.033
+      ]
+    },
+    "master_v2": {
+      "-0.09": [
+        2.496,
+        2.147,
+        2.846
+      ],
+      "0.0": [
+        2.473,
+        2.103,
+        2.843
+      ],
+      "0.09": [
+        3.036,
+        2.63,
+        3.443
+      ],
+      "pooled": [
+        2.668,
+        2.32,
+        3.017
+      ],
+      "realized_errors": {
+        "fold": [
+          49,
+          162.65
+        ],
+        "size": [
+          205,
+          586.39
+        ],
+        "shove": [
+          118,
+          425.26
+        ],
+        "missed_raise": [
+          111,
+          394.64
+        ],
+        "call": [
+          47,
+          934.55
+        ]
+      },
+      "worst": [
+        [
+          50.52,
+          "natural/2596",
+          "all_in",
+          "call"
+        ],
+        [
+          48.21,
+          "pressure-points/1653",
+          "fold",
+          "all_in"
+        ],
+        [
+          47.61,
+          "pressure-points/816",
+          "call",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        -1.721,
+        -2.099,
+        -1.344
+      ],
+      "vs_mixed": [
+        -2.066,
+        -2.42,
+        -1.711
+      ],
+      "vs_r2": [
+        -1.946,
+        -2.298,
+        -1.594
+      ]
+    },
+    "r2": {
+      "-0.09": [
+        1.064,
+        0.877,
+        1.251
+      ],
+      "0.0": [
+        0.589,
+        0.403,
+        0.776
+      ],
+      "0.09": [
+        0.515,
+        0.294,
+        0.737
+      ],
+      "pooled": [
+        0.723,
+        0.572,
+        0.874
+      ],
+      "realized_errors": {
+        "size": [
+          182,
+          252.22
+        ],
+        "missed_raise": [
+          147,
+          356.84
+        ],
+        "fold": [
+          136,
+          216.49
+        ],
+        "call": [
+          13,
+          104.41
+        ],
+        "shove": [
+          8,
+          24.36
+        ]
+      },
+      "worst": [
+        [
+          30.39,
+          "pressure-points/848",
+          "fold",
+          "all_in"
+        ],
+        [
+          26.92,
+          "pressure-points/1887",
+          "call",
+          "fold"
+        ],
+        [
+          18.22,
+          "pressure-points/398",
+          "call",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        0.224,
+        0.033,
+        0.416
+      ],
+      "vs_master_v2": [
+        1.946,
+        1.594,
+        2.298
+      ],
+      "vs_mixed": [
+        -0.12,
+        -0.207,
+        -0.033
+      ]
+    }
+  },
+  "natural": {
+    "n": 3000,
+    "mixed": {
+      "-0.09": [
+        1.294,
+        1.209,
+        1.379
+      ],
+      "0.0": [
+        0.288,
+        0.211,
+        0.366
+      ],
+      "0.09": [
+        -0.096,
+        -0.198,
+        0.006
+      ],
+      "pooled": [
+        0.495,
+        0.435,
+        0.555
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          535,
+          693.39
+        ],
+        "fold": [
+          621,
+          735.72
+        ],
+        "size": [
+          447,
+          449.29
+        ],
+        "call": [
+          38,
+          171.48
+        ],
+        "shove": [
+          25,
+          56.18
+        ]
+      },
+      "worst": [
+        [
+          23.0,
+          "natural/909",
+          "call",
+          "fold"
+        ],
+        [
+          15.53,
+          "natural/649",
+          "call",
+          "fold"
+        ],
+        [
+          14.56,
+          "natural/1919",
+          "raise",
+          "raise"
+        ]
+      ],
+      "vs_hard": [
+        0.084,
+        0.023,
+        0.144
+      ],
+      "vs_master_v2": [
+        0.557,
+        0.467,
+        0.647
+      ],
+      "vs_r2": [
+        0.005,
+        -0.03,
+        0.04
+      ]
+    },
+    "hard": {
+      "-0.09": [
+        1.476,
+        1.378,
+        1.573
+      ],
+      "0.0": [
+        0.402,
+        0.314,
+        0.49
+      ],
+      "0.09": [
+        -0.141,
+        -0.24,
+        -0.043
+      ],
+      "pooled": [
+        0.579,
+        0.513,
+        0.645
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          528,
+          741.54
+        ],
+        "fold": [
+          766,
+          1158.24
+        ],
+        "size": [
+          371,
+          241.95
+        ],
+        "shove": [
+          42,
+          147.12
+        ],
+        "call": [
+          10,
+          37.71
+        ]
+      },
+      "worst": [
+        [
+          22.53,
+          "natural/1953",
+          "fold",
+          "all_in"
+        ],
+        [
+          21.02,
+          "natural/2897",
+          "fold",
+          "all_in"
+        ],
+        [
+          19.98,
+          "natural/926",
+          "check",
+          "all_in"
+        ]
+      ],
+      "vs_master_v2": [
+        0.473,
+        0.379,
+        0.568
+      ],
+      "vs_mixed": [
+        -0.084,
+        -0.144,
+        -0.023
+      ],
+      "vs_r2": [
+        -0.078,
+        -0.141,
+        -0.016
+      ]
+    },
+    "master_v2": {
+      "-0.09": [
+        1.543,
+        1.448,
+        1.638
+      ],
+      "0.0": [
+        0.811,
+        0.704,
+        0.919
+      ],
+      "0.09": [
+        0.803,
+        0.66,
+        0.946
+      ],
+      "pooled": [
+        1.052,
+        0.958,
+        1.147
+      ],
+      "realized_errors": {
+        "fold": [
+          492,
+          587.59
+        ],
+        "call": [
+          66,
+          397.14
+        ],
+        "size": [
+          413,
+          814.41
+        ],
+        "missed_raise": [
+          754,
+          1167.99
+        ],
+        "shove": [
+          114,
+          392.16
+        ]
+      },
+      "worst": [
+        [
+          50.52,
+          "natural/2596",
+          "all_in",
+          "call"
+        ],
+        [
+          34.06,
+          "natural/2604",
+          "call",
+          "fold"
+        ],
+        [
+          30.05,
+          "natural/2078",
+          "raise",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        -0.473,
+        -0.568,
+        -0.379
+      ],
+      "vs_mixed": [
+        -0.557,
+        -0.647,
+        -0.467
+      ],
+      "vs_r2": [
+        -0.552,
+        -0.64,
+        -0.464
+      ]
+    },
+    "r2": {
+      "-0.09": [
+        1.206,
+        1.124,
+        1.287
+      ],
+      "0.0": [
+        0.285,
+        0.205,
+        0.365
+      ],
+      "0.09": [
+        0.011,
+        -0.1,
+        0.122
+      ],
+      "pooled": [
+        0.501,
+        0.437,
+        0.564
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          456,
+          685.99
+        ],
+        "fold": [
+          621,
+          739.47
+        ],
+        "size": [
+          502,
+          484.61
+        ],
+        "call": [
+          35,
+          173.82
+        ],
+        "shove": [
+          14,
+          46.01
+        ]
+      },
+      "worst": [
+        [
+          23.0,
+          "natural/909",
+          "call",
+          "fold"
+        ],
+        [
+          17.51,
+          "natural/2315",
+          "check",
+          "all_in"
+        ],
+        [
+          16.56,
+          "natural/1748",
+          "call",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        0.078,
+        0.016,
+        0.141
+      ],
+      "vs_master_v2": [
+        0.552,
+        0.464,
+        0.64
+      ],
+      "vs_mixed": [
+        -0.005,
+        -0.04,
+        0.03
+      ]
+    }
+  },
+  "stress": {
+    "n": 191,
+    "mixed": {
+      "-0.09": [
+        0.815,
+        0.125,
+        1.504
+      ],
+      "0.0": [
+        0.646,
+        0.003,
+        1.288
+      ],
+      "0.09": [
+        0.756,
+        0.119,
+        1.394
+      ],
+      "pooled": [
+        0.739,
+        0.222,
+        1.256
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          3,
+          12.58
+        ],
+        "shove": [
+          2,
+          5.38
+        ],
+        "fold": [
+          5,
+          58.39
+        ],
+        "call": [
+          6,
+          62.2
+        ],
+        "size": [
+          4,
+          12.97
+        ]
+      },
+      "worst": [
+        [
+          30.39,
+          "pressure-points/848",
+          "fold",
+          "all_in"
+        ],
+        [
+          26.92,
+          "pressure-points/1887",
+          "call",
+          "fold"
+        ],
+        [
+          18.22,
+          "pressure-points/398",
+          "call",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        0.783,
+        0.063,
+        1.503
+      ],
+      "vs_master_v2": [
+        6.64,
+        5.26,
+        8.021
+      ],
+      "vs_r2": [
+        0.148,
+        -0.036,
+        0.331
+      ]
+    },
+    "hard": {
+      "-0.09": [
+        2.011,
+        1.094,
+        2.928
+      ],
+      "0.0": [
+        1.346,
+        0.5,
+        2.192
+      ],
+      "0.09": [
+        1.209,
+        0.527,
+        1.891
+      ],
+      "pooled": [
+        1.522,
+        0.794,
+        2.25
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          15,
+          82.63
+        ],
+        "fold": [
+          17,
+          176.29
+        ],
+        "call": [
+          3,
+          47.35
+        ]
+      },
+      "worst": [
+        [
+          30.47,
+          "pressure-points/1464",
+          "call",
+          "fold"
+        ],
+        [
+          30.39,
+          "pressure-points/848",
+          "fold",
+          "all_in"
+        ],
+        [
+          28.45,
+          "pressure-points/1999",
+          "fold",
+          "all_in"
+        ]
+      ],
+      "vs_master_v2": [
+        5.857,
+        4.338,
+        7.377
+      ],
+      "vs_mixed": [
+        -0.783,
+        -1.503,
+        -0.063
+      ],
+      "vs_r2": [
+        -0.635,
+        -1.34,
+        0.07
+      ]
+    },
+    "master_v2": {
+      "-0.09": [
+        7.549,
+        6.132,
+        8.965
+      ],
+      "0.0": [
+        7.002,
+        5.608,
+        8.395
+      ],
+      "0.09": [
+        7.588,
+        6.166,
+        9.01
+      ],
+      "pooled": [
+        7.379,
+        6.042,
+        8.717
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          20,
+          166.81
+        ],
+        "call": [
+          38,
+          796.46
+        ],
+        "size": [
+          4,
+          18.68
+        ],
+        "fold": [
+          4,
+          107.58
+        ],
+        "shove": [
+          4,
+          33.1
+        ]
+      },
+      "worst": [
+        [
+          48.21,
+          "pressure-points/1653",
+          "fold",
+          "all_in"
+        ],
+        [
+          47.61,
+          "pressure-points/816",
+          "call",
+          "fold"
+        ],
+        [
+          45.08,
+          "pressure-points/428",
+          "call",
+          "all_in"
+        ]
+      ],
+      "vs_hard": [
+        -5.857,
+        -7.377,
+        -4.338
+      ],
+      "vs_mixed": [
+        -6.64,
+        -8.021,
+        -5.26
+      ],
+      "vs_r2": [
+        -6.493,
+        -7.877,
+        -5.108
+      ]
+    },
+    "r2": {
+      "-0.09": [
+        1.164,
+        0.46,
+        1.867
+      ],
+      "0.0": [
+        0.745,
+        0.094,
+        1.396
+      ],
+      "0.09": [
+        0.752,
+        0.14,
+        1.363
+      ],
+      "pooled": [
+        0.887,
+        0.358,
+        1.415
+      ],
+      "realized_errors": {
+        "missed_raise": [
+          7,
+          32.72
+        ],
+        "shove": [
+          2,
+          5.38
+        ],
+        "call": [
+          7,
+          67.56
+        ],
+        "fold": [
+          7,
+          64.84
+        ],
+        "size": [
+          2,
+          7.64
+        ]
+      },
+      "worst": [
+        [
+          30.39,
+          "pressure-points/848",
+          "fold",
+          "all_in"
+        ],
+        [
+          26.92,
+          "pressure-points/1887",
+          "call",
+          "fold"
+        ],
+        [
+          18.22,
+          "pressure-points/398",
+          "call",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        0.635,
+        -0.07,
+        1.34
+      ],
+      "vs_master_v2": [
+        6.493,
+        5.108,
+        7.877
+      ],
+      "vs_mixed": [
+        -0.148,
+        -0.331,
+        0.036
+      ]
+    }
+  },
+  "new": {
+    "n": 83,
+    "audit": {
+      "-0.09": [
+        1.024,
+        0.383,
+        1.665
+      ],
+      "0.0": [
+        0.597,
+        -0.118,
+        1.312
+      ],
+      "0.09": [
+        1.542,
+        0.559,
+        2.524
+      ],
+      "pooled": [
+        1.054,
+        0.486,
+        1.623
+      ],
+      "realized_errors": {
+        "size": [
+          36,
+          69.63
+        ],
+        "shove": [
+          12,
+          34.49
+        ]
+      },
+      "worst": [
+        [
+          10.45,
+          "natural/2759",
+          "raise",
+          "all_in"
+        ],
+        [
+          8.78,
+          "natural/2908",
+          "raise",
+          "all_in"
+        ],
+        [
+          7.73,
+          "natural/2709",
+          "all_in",
+          "fold"
+        ]
+      ],
+      "vs_hard": [
+        0.71,
+        -0.087,
+        1.506
+      ],
+      "vs_master_v2": [
+        0.866,
+        0.308,
+        1.424
+      ],
+      "vs_r2": [
+        0.031,
+        -0.193,
+        0.255
+      ]
+    },
+    "tags": [
+      "natural/12",
+      "natural/32",
+      "natural/39",
+      "natural/68",
+      "natural/202",
+      "natural/278",
+      "natural/311",
+      "natural/327",
+      "natural/488",
+      "natural/496",
+      "natural/547",
+      "natural/569",
+      "natural/584",
+      "natural/624",
+      "natural/653",
+      "natural/742",
+      "natural/788",
+      "natural/825",
+      "natural/838",
+      "natural/863",
+      "natural/924",
+      "natural/926",
+      "natural/969",
+      "natural/1002",
+      "natural/1024",
+      "natural/1109",
+      "natural/1162",
+      "natural/1244",
+      "natural/1258",
+      "natural/1262",
+      "natural/1263",
+      "natural/1268",
+      "natural/1273",
+      "natural/1309",
+      "natural/1312",
+      "natural/1361",
+      "natural/1416",
+      "natural/1458",
+      "natural/1459",
+      "natural/1542",
+      "natural/1547",
+      "natural/1583",
+      "natural/1609",
+      "natural/1641",
+      "natural/1664",
+      "natural/1672",
+      "natural/1673",
+      "natural/1770",
+      "natural/1804",
+      "natural/1869",
+      "natural/1924",
+      "natural/1938",
+      "natural/1942",
+      "natural/1988",
+      "natural/2058",
+      "natural/2062",
+      "natural/2103",
+      "natural/2133",
+      "natural/2137",
+      "natural/2148",
+      "natural/2176",
+      "natural/2199",
+      "natural/2253",
+      "natural/2263",
+      "natural/2404",
+      "natural/2408",
+      "natural/2428",
+      "natural/2463",
+      "natural/2544",
+      "natural/2548",
+      "natural/2574",
+      "natural/2609",
+      "natural/2709",
+      "natural/2711",
+      "natural/2759",
+      "natural/2812",
+      "natural/2843",
+      "natural/2844",
+      "natural/2874",
+      "natural/2899",
+      "natural/2908",
+      "natural/2927",
+      "natural/2994"
+    ]
+  },
+  "examples": [
+    {
+      "tag": "pressure-points/848",
+      "seats": 5,
+      "depth_bb": 100,
+      "street": "flop",
+      "actual": {
+        "action_type": "fold",
+        "amount": 0
+      },
+      "references": [
+        {
+          "bias": -0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": 0.0,
+          "best_bb": 42.357
+        },
+        {
+          "bias": 0.0,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": 0.0,
+          "best_bb": 42.016
+        },
+        {
+          "bias": 0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": 0.0,
+          "best_bb": 6.796
+        }
+      ]
+    },
+    {
+      "tag": "pressure-points/1887",
+      "seats": 4,
+      "depth_bb": 100,
+      "street": "preflop",
+      "actual": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "references": [
+        {
+          "bias": -0.09,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -7.677,
+          "best_bb": 0.0
+        },
+        {
+          "bias": 0.0,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -33.896,
+          "best_bb": 0.0
+        },
+        {
+          "bias": 0.09,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -39.173,
+          "best_bb": 0.0
+        }
+      ]
+    },
+    {
+      "tag": "pressure-points/398",
+      "seats": 5,
+      "depth_bb": 100,
+      "street": "flop",
+      "actual": {
+        "action_type": "call",
+        "amount": 0
+      },
+      "references": [
+        {
+          "bias": -0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": -3.502,
+          "best_bb": 13.154
+        },
+        {
+          "bias": 0.0,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -12.487,
+          "best_bb": 0.0
+        },
+        {
+          "bias": 0.09,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -25.528,
+          "best_bb": 0.0
+        }
+      ]
+    },
+    {
+      "tag": "natural/2759",
+      "seats": 6,
+      "depth_bb": 100,
+      "street": "preflop",
+      "actual": {
+        "action_type": "raise",
+        "amount": 741
+      },
+      "references": [
+        {
+          "bias": -0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": 5.969,
+          "best_bb": 22.488
+        },
+        {
+          "bias": 0.0,
+          "best": {
+            "action_type": "raise",
+            "amount": 842
+          },
+          "actual_bb": 4.603,
+          "best_bb": 8.33
+        },
+        {
+          "bias": 0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": -4.238,
+          "best_bb": 6.878
+        }
+      ]
+    },
+    {
+      "tag": "natural/2908",
+      "seats": 5,
+      "depth_bb": 100,
+      "street": "preflop",
+      "actual": {
+        "action_type": "raise",
+        "amount": 610
+      },
+      "references": [
+        {
+          "bias": -0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": 15.216,
+          "best_bb": 17.172
+        },
+        {
+          "bias": 0.0,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": -2.02,
+          "best_bb": 15.375
+        },
+        {
+          "bias": 0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": -9.153,
+          "best_bb": -2.156
+        }
+      ]
+    },
+    {
+      "tag": "natural/2709",
+      "seats": 6,
+      "depth_bb": 100,
+      "street": "preflop",
+      "actual": {
+        "action_type": "all_in",
+        "amount": 0
+      },
+      "references": [
+        {
+          "bias": -0.09,
+          "best": {
+            "action_type": "all_in",
+            "amount": 0
+          },
+          "actual_bb": 15.128,
+          "best_bb": 15.128
+        },
+        {
+          "bias": 0.0,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -3.333,
+          "best_bb": 0.0
+        },
+        {
+          "bias": 0.09,
+          "best": {
+            "action_type": "fold",
+            "amount": 0
+          },
+          "actual_bb": -19.844,
+          "best_bb": 0.0
+        }
+      ]
+    }
+  ]
+}

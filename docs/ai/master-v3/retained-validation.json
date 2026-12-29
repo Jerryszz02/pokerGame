@@ -1,0 +1,47 @@
+{
+  "-1": {
+    "count": 10000,
+    "fallback": 0,
+    "ms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "seconds": 576.273,
+    "stops": {
+      "complete": 6675,
+      "sample_budget": 3325
+    }
+  },
+  "1200": {
+    "count": 3000,
+    "fallback": 0,
+    "ms": [
+      0.173,
+      83.593,
+      110.103,
+      166.756
+    ],
+    "seconds": 89.31,
+    "stops": {
+      "complete": 2004,
+      "sample_budget": 996
+    }
+  },
+  "900": {
+    "count": 3000,
+    "fallback": 0,
+    "ms": [
+      0.159,
+      82.052,
+      106.399,
+      160.863
+    ],
+    "seconds": 86.714,
+    "stops": {
+      "complete": 2011,
+      "sample_budget": 989
+    }
+  }
+}

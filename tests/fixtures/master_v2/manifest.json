@@ -1,0 +1,206 @@
+{
+  "seed": 8376911,
+  "factor": 1,
+  "library": {
+    "2p-100bb.bin": {
+      "iterations": 3072,
+      "seed": 8379011,
+      "sha256": "645105d6998d152df764b4c602d82390e592d6f31e060a949ec8138f8df1aa8a",
+      "bytes": 41222,
+      "primary": 1014,
+      "pool": 504,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "2p-10bb.bin": {
+      "iterations": 768,
+      "seed": 8378921,
+      "sha256": "adea419d2158d6d8d8750c929785c332905258f3a48d9d5ff2c458df93bea580",
+      "bytes": 9107,
+      "primary": 242,
+      "pool": 106,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "2p-200bb.bin": {
+      "iterations": 768,
+      "seed": 8379111,
+      "sha256": "963cd149772b9b365bff4777edc386d80f89f65ec67a694d68ca2bf7d3f44a7b",
+      "bytes": 10788,
+      "primary": 257,
+      "pool": 144,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "2p-50bb.bin": {
+      "iterations": 1536,
+      "seed": 8378961,
+      "sha256": "aef269db544d9c9e01ae7efdea55d8505104391a8b5c765a5f9299804a867136",
+      "bytes": 18977,
+      "primary": 459,
+      "pool": 250,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "3p-100bb.bin": {
+      "iterations": 1536,
+      "seed": 8380011,
+      "sha256": "04c966c5c61ecced1d959bd70cded58022368be77525512e1bd774eab27ccac8",
+      "bytes": 27055,
+      "primary": 573,
+      "pool": 451,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "3p-10bb.bin": {
+      "iterations": 768,
+      "seed": 8379921,
+      "sha256": "98f1a5c53949dc7b0d90014d117a19300a3d50662bd31cb61019c67773a0c3e8",
+      "bytes": 12214,
+      "primary": 333,
+      "pool": 150,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "3p-200bb.bin": {
+      "iterations": 768,
+      "seed": 8380111,
+      "sha256": "aa38d87afb35b06dc29c110c7056f3af2ca937e839c68ea2d975a95a97d2a6e2",
+      "bytes": 12120,
+      "primary": 250,
+      "pool": 207,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "3p-50bb.bin": {
+      "iterations": 1536,
+      "seed": 8379961,
+      "sha256": "a7682e380986ddc9dfa9bcd52496f4e08c90cbf11c10f2d8b9f9f153151cf367",
+      "bytes": 25431,
+      "primary": 566,
+      "pool": 417,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "4p-100bb.bin": {
+      "iterations": 1536,
+      "seed": 8381011,
+      "sha256": "8b4964ee80035085248c6401f7dd622e8d84027871fca7af6890462737c07ecc",
+      "bytes": 27628,
+      "primary": 590,
+      "pool": 535,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "4p-10bb.bin": {
+      "iterations": 768,
+      "seed": 8380921,
+      "sha256": "1108840e15e8266bbd6ac16ef40b5220b4ff322e93f93e9a44fbc94c711394c1",
+      "bytes": 12884,
+      "primary": 341,
+      "pool": 195,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "4p-200bb.bin": {
+      "iterations": 768,
+      "seed": 8381111,
+      "sha256": "bbe79bb90523133b11a6a3329748bce5ac20ff20c0bb20f1faee766766766f66",
+      "bytes": 13859,
+      "primary": 257,
+      "pool": 299,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "4p-50bb.bin": {
+      "iterations": 3072,
+      "seed": 8380961,
+      "sha256": "b0684c482072c2557417fed39672f68d4f2fdf7a3ed901b31a92a5f22cddbe88",
+      "bytes": 53353,
+      "primary": 1411,
+      "pool": 814,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "5p-100bb.bin": {
+      "iterations": 1536,
+      "seed": 8382011,
+      "sha256": "819c7895bd5dcd12f25937cd020a84a6806c60a58a030ce2129c8eaf7cd87241",
+      "bytes": 27792,
+      "primary": 547,
+      "pool": 607,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "5p-10bb.bin": {
+      "iterations": 768,
+      "seed": 8381921,
+      "sha256": "e9712f03bc98ac1a75eb7642d78b5f7ca5dc2a7271793909a4df70e0eca0f71f",
+      "bytes": 14405,
+      "primary": 382,
+      "pool": 241,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "5p-200bb.bin": {
+      "iterations": 768,
+      "seed": 8382111,
+      "sha256": "f7a1a01f770b4d9c04dfd4045b0bdd57cc9b523c0128fc4b794185d294935878",
+      "bytes": 13573,
+      "primary": 266,
+      "pool": 296,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "5p-50bb.bin": {
+      "iterations": 1536,
+      "seed": 8381961,
+      "sha256": "47b28aff5938ab44db49d26606e19b5e8fc2336070036ea003cce26252d4ba2e",
+      "bytes": 27359,
+      "primary": 562,
+      "pool": 579,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "6p-100bb.bin": {
+      "iterations": 1536,
+      "seed": 8383011,
+      "sha256": "1e6b1ea4a602ed17dbba72ced110de92b1d328acad72f88cdb9b549af09f54f0",
+      "bytes": 28262,
+      "primary": 678,
+      "pool": 566,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "6p-10bb.bin": {
+      "iterations": 768,
+      "seed": 8382921,
+      "sha256": "fefd0c9a3ea5574526d48f7b250a4583381e9d870244b92686895fc99d99ed84",
+      "bytes": 15141,
+      "primary": 386,
+      "pool": 288,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "6p-200bb.bin": {
+      "iterations": 768,
+      "seed": 8383111,
+      "sha256": "3ef321b6a74fc71644a07c3fa3c9983a83dda3447c57423833a7b829758e2297",
+      "bytes": 14968,
+      "primary": 305,
+      "pool": 343,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    },
+    "6p-50bb.bin": {
+      "iterations": 1536,
+      "seed": 8382961,
+      "sha256": "afff6da19bce8bf2bff1b3fc2d0bccad41cc8dd6af9c9bfaee6d83a0e816913c",
+      "bytes": 29855,
+      "primary": 735,
+      "pool": 589,
+      "config": "os-1/deal-1/order-1/slots-7/rm08/quarter-passive35/pcg-1",
+      "format": "os7-ess-v1"
+    }
+  }
+}

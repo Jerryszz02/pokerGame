@@ -1,0 +1,33 @@
+{
+  "selection": {
+    "hard": "legacy_medium/TightAggressive",
+    "master_v2": "legacy_medium/Balanced",
+    "r2": "legacy_hard/TightAggressive",
+    "mixed": "legacy_hard/Balanced",
+    "staged": "legacy_hard/TightAggressive"
+  },
+  "frozen": [
+    "legacy_hard/Balanced",
+    "legacy_hard/TightAggressive",
+    "legacy_medium/Balanced",
+    "legacy_medium/TightAggressive"
+  ],
+  "groups_per_arm": 80,
+  "arms": {
+    "r2": {
+      "policy": "retained"
+    },
+    "mixed": {
+      "policy": "development",
+      "options": {
+        "post": "mixed"
+      }
+    },
+    "staged": {
+      "policy": "development",
+      "options": {
+        "post": "staged"
+      }
+    }
+  }
+}
