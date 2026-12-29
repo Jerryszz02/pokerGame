@@ -40,6 +40,14 @@ def audit_hand(hand, job):
 
 
 def audit(group, config, job):
+    if len(config["arms"]) > 2:
+        # Every control must pair against the *same* focal group and pass
+        # exactly the same deck, budget, style and ledger checks as a duel.
+        require(len(group["arms"]) == len(config["arms"]), "incomplete roster")
+        for i in range(1, len(config["arms"])):
+            audit(dict(group, arms=[group["arms"][0], group["arms"][i]]),
+                  dict(config, arms=[config["arms"][0], config["arms"][i]]), job)
+        return
     require(group["job"] == job and not group["error"] and len(group["arms"]) == 2, "invalid group")
     n = int(job["seats"])
     for hero, arm in zip(config["arms"], group["arms"]):

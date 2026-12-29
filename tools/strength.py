@@ -18,7 +18,7 @@ from strength_report import analyze, audit, markdown, require
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = ("Balanced", "LooseAggressive", "TightAggressive", "CallingStation", "Rock", "random", "default")
 LEGACY = ("legacy_simple", "legacy_medium", "legacy_hard", "legacy_hell")
-CANDIDATES = ("medium", "hard", "hell", "master")
+CANDIDATES = ("medium", "hard", "hell", "master", "master_v2")
 POLICIES = LEGACY + CANDIDATES + ("weak", "caller", "pressure")
 
 
@@ -213,7 +213,7 @@ def run_worker(a, config, jobs, index, limit_ms):
 
 def fingerprint():
     digest = hashlib.sha256()
-    for folder in ("scripts", "tests/strength", "tests/fixtures/master"):
+    for folder in ("scripts", "tests/strength", "tests/fixtures/master", "tests/fixtures/master_v2"):
         for path in sorted((ROOT / folder).rglob("*")):
             if path.is_file() and path.suffix != ".uid":
                 digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0")
