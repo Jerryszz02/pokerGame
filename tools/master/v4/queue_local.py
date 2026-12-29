@@ -35,8 +35,11 @@ def atomic(path, obj):
 @contextlib.contextmanager
 def exclusive():
     DATA.mkdir(exist_ok=True, parents=True)
-    with (DATA.parent / 'm4.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    shared = Path.home()/'.cache/pokergame'
+    shared.mkdir(parents=True,exist_ok=True)
+    with (shared/'m4.queue.lock').open('a') as machine, (DATA.parent/'m4.lock').open('a') as run:
+        for lock in [machine,run]:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 
