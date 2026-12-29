@@ -46,6 +46,20 @@ class Gates(unittest.TestCase):
         hours.pop('audit')
         self.assertFalse(rules.fits(hours,720,0))
 
+    def test_synthetic_rotated_matches(self):
+        key, = rules.cells(7)
+        batches = [{key:[-.25,0,.25]*10},{key:[-.25,0,.25]*10}]
+        result = rules.estimate(7,batches,30,417)
+        self.assertEqual(result['draws'],1140000)
+        self.assertEqual(result['mean'],0)
+        self.assertEqual(result['lower'],min(result['guard'],result['bootstrap']))
+        self.assertLess(result['lower'],result['ci95'][0])
+        self.assertLess(result['ci95'][0],0)
+        self.assertGreater(result['ci95'][1],0)
+        self.assertFalse(rules.check(7,result))
+        with self.assertRaises(ValueError):
+            rules.estimate(7,batches,31,417)
+
 
 if __name__=='__main__':
     unittest.main()

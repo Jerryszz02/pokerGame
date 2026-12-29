@@ -92,11 +92,16 @@ def diagnostic(rows, reference):
                 losses[key][arm].append(price)
                 losses[key][arm+'_realized'].append(prices[idx])
                 if arm.startswith('full'):
+                    disabled = picks['search']['info']
+                    if info['menu']!=disabled['menu'] or info['prior']!=disabled['prior']:
+                        raise ValueError('Different action menu or fixed prior')
                     measurements = dict(coverage=info['weight']>=.25,weight=info['weight'],
                         prior=info['source']=='prior',fine=info['source']=='fine',tv=info['tv'],
+                        probability_changed=info['p']!=disabled['p'],
+                        final_changed=info['final']!=disabled['final'],
                         changed=choice['move']!=picks['search']['move'],responses=info.get('replies',0),
                         learned=info.get('learned',0),ess=info['ess'],
-                        final_tv=sum(abs(x-y) for x,y in zip(info['final'],picks['search']['info']['final'],strict=True))/2)
+                        final_tv=sum(abs(x-y) for x,y in zip(info['final'],disabled['final'],strict=True))/2)
                     for feature,x in measurements.items():
                         rates[key][feature].append(float(x))
         for arm,choice in picks.items():
