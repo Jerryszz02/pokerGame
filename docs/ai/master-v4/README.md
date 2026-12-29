@@ -1,5 +1,7 @@
 # M4 offline research
 
+[Three-round decision, comparisons and untested gates](results.md)
+
 This directory records development evidence. The game has no M4 entry. The frozen control is R9 at `bdede2c`. C4 uses 32 samples at depth 4 and M2 uses 13 at depth 4. Historical development opponents remain development-only.
 
 The approved v1.1 protocol has SHA-256 `ecd5c37457c3dbf7070adce97f3529aaec76c60436b32630c813cf33fc9a492f`. The lab started at 2026-12-29 17:56:47 UTC. The computation cutoff is 2027-01-05 11:56:47 UTC, allowing six more hours for delivery within the 168-hour limit. Restarting the process preserves both deadlines. The separate blind evaluation allowance cannot extend development.
@@ -60,3 +62,45 @@ Across 2,048 to 32,768 traversals the three-seed median best-response loss fell 
 "$PY" "$V/verify_math.py"
 "$PY" "$V/reference.py" 1
 ```
+
+## Replaying the registered work
+
+The exact packs, private action logs and training states live under the original `M4_DATA`. Keep this directory at its original path. The job manifests bind absolute paths, content digests, process caps and the original deadline. This repository contains the code, schedules, digests and summaries. It does not distribute the multi-gigabyte archives or the Godot executable. NumPy is used for statistical checks. The macOS workers use process CPU from `ps`, memory pressure and thermal checks. Use Python without optimization so assertion checks remain enabled.
+
+Run the following from the branch root with the variables above and the original output directory. Use one command at a time. The checkpoint coordinator verifies the registered hash and every completed shard, and runs missing or damaged pieces on the original streams. A changed manifest fails closed. When everything is complete the round commands reproduce the reports without increasing the target CPU time. `status.py` only reads progress.
+
+```sh
+"$PY" "$V/status.py"
+"$PY" "$V/run_round.py" 1 trainer1c-train
+"$PY" "$V/run_round.py" 2 trainer2
+"$PY" "$V/run_round.py" 3 trainer3
+"$PY" "$V/peers.py" peer12b 1 2
+"$PY" "$V/peers.py" trainer3 3
+for n in 1 2 3; do
+  "$PY" "$V/attribution.py" "$n"
+  "$PY" "$V/package_test.py" "$n"
+done
+"$PY" "$V/restore.py"
+"$PY" "$V/latency.py"
+"$PY" "$V/review.py"
+```
+
+Each `rN/frozen/play` has an independently verified runtime, the average tables at 1×, 4× and 16×, and a SHA-256 inventory. Each `rN/frozen/resume` additionally has the solver state, previous complete save, RNG state, initialization lineage, referenced parents and export history. `package_test.py` works in temporary clean copies and replays every arm of the first complete shard from each development source. `restore.py` copies the backup for each of the nine primary snapshots and uses its original executable to recover to the recorded terminal iteration. It checks the full solver state and byte digest of the average table. CPU timestamps and temporary output filenames are excluded from solver equality.
+
+For a separate reproduction in a clean directory, first generate both original runtimes from the clean `bdede2c` tree as described above. Use the M4 branch for all v4 programs. After creating the first point bank, run the following before the registered round commands. A fresh CPU-limited training job is a replication with its own traversal count. Recover the original iteration and exact bytes from the original archive. Run a replication in a separate checkout because a new report writes to its own tracked evidence directory.
+
+```sh
+"$PY" "$V/verify_math.py" --balanced
+"$PY" "$V/learn.py" calibrate 1 trainer1c
+"$PY" "$V/learn.py" train 1 trainer1c
+```
+
+The measured [M4 calibration](calibration.json) alternated 12 path jobs of 512 traversals and 12 external jobs of eight traversals. It selected 12 workers after 21 runs with identical exports. These mixed-job rates only compare process counts. They cannot compare samplers or estimate clocked acceptance time. The [recovery drills](recovery.json) cover loss of the latest training save, a truncated evaluation shard and exit during an uncommitted pointer write. The [additional exact test](math-balanced.json) checks the history mixture and both estimators.
+
+## Research boundaries
+
+The four-seat model is only available to the offline harness. A table requires matching menu, format and stack domain. No live difficulty uses these scripts. Only the acting seat receives its own learned continuation. Opponent response behavior uses the same public model in the matched controls. The pure and search variants share the same prior. The development bank uses all legal prices from three separately sampled response assumptions. Its EV numbers are conditional diagnostics and cannot substitute for actual chip profit.
+
+The [peer diagnostics](peer-plan.md) use three separately trained alternative policies per round. The matching seed in each round can share training deals across methods. The relative order of the other seats is fixed, with the button rotating. These opponents were never selected for a particular victim. The two risk contrasts are net profit and gain over R9. The C4 comparison is descriptive. E3 reports `master_prior` and `master_pool` on primary-table misses, including completed searches. The harness counts those labels separately and rejects other fallback labels. The first attempt stopped on this distinction. All 57 already complete rotations reproduced their traces and scores after separating those labels. The first attempt contributes no extra observations.
+
+The [clock protocol](latency-plan.md) is isolated from the batch queue. `acceptance.py` implements statistical rules for the nineteen formal questions on already paired observations. It has no formal data loader. Tests on synthetic inputs exercise thresholds, directions, sampling requirements and the time reserve. Formal runs are ineligible until all development and engineering gates pass.
