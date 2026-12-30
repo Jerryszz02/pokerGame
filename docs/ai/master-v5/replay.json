@@ -1,0 +1,48 @@
+{
+  "grids": {
+    "equal": {
+      "differences": [],
+      "groups": 400,
+      "records": 3200,
+      "seconds": 124.73812412499683,
+      "source": {
+        "groups": 2400,
+        "manifest": "aee77b1256dc01fbf081d89fed2263c0643652aed9c8a84132c13458e0906d4c",
+        "pack": "77e8514c40efad4ce1aa31909ae87c71ee4a94dcb17b58e9c6bdcc3ecd2ea89e",
+        "seconds": 7378.309,
+        "shards": "e6086de1b906d5b282c4299d662b62cd8caccb9754a542d77ce1fae4dd8db0b9"
+      }
+    },
+    "single": {
+      "differences": [],
+      "groups": 400,
+      "records": 4800,
+      "seconds": 209.63705854202271,
+      "source": {
+        "groups": 2400,
+        "manifest": "832793e7e0f367795b5f12a69aba327e665bad25c6791204032cc402f2936748",
+        "pack": "77e8514c40efad4ce1aa31909ae87c71ee4a94dcb17b58e9c6bdcc3ecd2ea89e",
+        "seconds": 10098.724,
+        "shards": "71e44eb6c1b6ec4250e7d793446cb219946044d5840a2d3d57527a4ee4f08d4d"
+      }
+    },
+    "table": {
+      "differences": [],
+      "groups": 60,
+      "records": 720,
+      "seconds": 49.8191787909891,
+      "source": {
+        "groups": 720,
+        "manifest": "0acbb766739d8dea3a12fe0cf580c35522a028b021656230e3ad418780c2f295",
+        "pack": "77e8514c40efad4ce1aa31909ae87c71ee4a94dcb17b58e9c6bdcc3ecd2ea89e",
+        "seconds": 1917.775,
+        "shards": "a1c464407444becb01261bff220699763696072d3882cc5cb2885100c69f10cf"
+      }
+    }
+  },
+  "runtime": {
+    "binary": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd",
+    "fixed_only": false,
+    "pack": "77e8514c40efad4ce1aa31909ae87c71ee4a94dcb17b58e9c6bdcc3ecd2ea89e"
+  }
+}
