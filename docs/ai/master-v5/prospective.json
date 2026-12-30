@@ -1,0 +1,268 @@
+{
+  "alpha": 0.0004385964912280702,
+  "authorization": false,
+  "blind_inputs": null,
+  "candidate": null,
+  "controls": {
+    "C4": [
+      600,
+      32,
+      4
+    ],
+    "M2": [
+      1200,
+      13,
+      4
+    ],
+    "R9": [
+      1200,
+      73,
+      4
+    ],
+    "equal_ms": 900
+  },
+  "draws": 1140000,
+  "extra": {
+    "C4_positive": [
+      "heads-up",
+      "multi",
+      "4p-50",
+      "50BB",
+      "100BB"
+    ],
+    "leave_one_family_out_positive": [
+      "C4",
+      "R9"
+    ],
+    "positive_table_cells_minimum": 4,
+    "search_effect": "development F-T only",
+    "table_positive_by_fixed_source": true
+  },
+  "families": {
+    "A": "original medium and hard, all five styles",
+    "B": "seen pinned archives",
+    "C": null,
+    "D": null
+  },
+  "prerequisites": [
+    "all development gates and independent confirmation",
+    "verify round ledger and independent C, lock D and weights",
+    "lock all sample prefixes, binaries and action budgets",
+    "measure complete cost including 20% reserve and obtain separate authorization",
+    "validate both sealed batches before any score is released"
+  ],
+  "round_assumption": 2,
+  "round_verified": false,
+  "status": "sealed, design only",
+  "tests": [
+    {
+      "both_positive": true,
+      "cells": 40,
+      "id": 1,
+      "label": "seat-C4",
+      "minimum": 40,
+      "precision": 20,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": true,
+      "cells": 6,
+      "id": 2,
+      "label": "table-C4",
+      "minimum": 20,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 40,
+      "id": 3,
+      "label": "seat-M2",
+      "minimum": 0,
+      "precision": 20,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 20,
+      "id": 4,
+      "label": "CD-C4",
+      "minimum": 0,
+      "precision": 20,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 40,
+      "id": 5,
+      "label": "equal-C4",
+      "minimum": 0,
+      "precision": 20,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 2,
+      "id": 6,
+      "label": "heads-up-C4",
+      "minimum": 0,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": -10
+    },
+    {
+      "both_positive": false,
+      "cells": 1,
+      "id": 7,
+      "label": "free-C4",
+      "minimum": null,
+      "precision": 2,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": -3
+    },
+    {
+      "both_positive": false,
+      "cells": 1,
+      "id": 8,
+      "label": "night-C4",
+      "minimum": null,
+      "precision": 2,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": -3
+    },
+    {
+      "both_positive": true,
+      "cells": 40,
+      "id": 9,
+      "label": "seat-R9",
+      "minimum": 20,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": true,
+      "cells": 6,
+      "id": 10,
+      "label": "table-R9",
+      "minimum": 10,
+      "precision": 5,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 32,
+      "id": 11,
+      "label": "multi-R9",
+      "minimum": 0,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 40,
+      "id": 12,
+      "label": "equal-R9",
+      "minimum": 0,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 20,
+      "id": 13,
+      "label": "CD-R9",
+      "minimum": 0,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": true,
+      "cells": 40,
+      "id": 14,
+      "label": "F-S",
+      "minimum": 10,
+      "precision": 5,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 10,
+      "id": 15,
+      "label": "A-absolute",
+      "minimum": 0,
+      "precision": 40,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 10,
+      "id": 16,
+      "label": "B-absolute",
+      "minimum": 0,
+      "precision": 40,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 10,
+      "id": 17,
+      "label": "C-absolute",
+      "minimum": 0,
+      "precision": 40,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 10,
+      "id": 18,
+      "label": "D-absolute",
+      "minimum": 0,
+      "precision": 40,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": 0
+    },
+    {
+      "both_positive": false,
+      "cells": 2,
+      "id": 19,
+      "label": "heads-up-R9",
+      "minimum": 0,
+      "precision": 10,
+      "prefix": null,
+      "status": "unmeasured",
+      "strict_lower": -10
+    }
+  ]
+}
