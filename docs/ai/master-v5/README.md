@@ -64,3 +64,39 @@ The training-only turn improvement count matched 23,000 labels from
 HandEvaluator. The frozen feature test runs 10,000 private-card, metadata
 and undealt deck substitutions and 525 memoized versus stock settlement
 branches. Search and playable table substitutions are separate checks.
+
+## Coverage and recovery
+
+The 51,200-root independent pilot records each observed fine key and an
+example canonical deal with its public prefix. The frozen frequency sets
+cover at least 90% of observed queries per table and street, plus costly
+prefixes. See pilot.json for counts and checksums. This is a training
+inventory. The separate development scoring bank locks its high-cost
+denominator using both reference players before any candidate acts.
+
+`python3 tools/master/v5/pilot.py --width 16 census supplements` runs the
+pilot and equal-work sampler studies. Each 13,520-root study uses two
+blocks of 169 times the number of seats per partition. The balanced design
+uses one deal per stratum per block. A shuffled deck fills every remaining
+seat. Supplementary routes are sampled only on block two. These small
+samples cannot certify any individual cell.
+
+`python3 tools/master/v5/test_freeze.py` independently restores both
+mirror tips, resumes a corrected proposal and checks playable hashes.
+The two tips refer to separate committed prefixes of the copied journal.
+The export reads rows only to the requested cutoff. It then replays the
+ordered root contributions of repeat children to form compatible parents,
+combining each root before accumulating squared weights. Parents with
+unstable consecutive windows, a single child or contradictory well-supported
+children are withheld. Playable tables carry just normalized probabilities
+and a stricter support flag. Neither raw journals nor audit samples enter
+the play folder. The clock, hidden substitutions and strength checks are
+separate from the numerical and recovery checks.
+
+The 20-minute external sampling trials measured 260.63 and 279.70
+committed roots/s at 12 and 16 processes. Both retained more than 97% of
+their initial throughput. The 2,450 common batches agreed. The 95% rule
+selects 16 while resource pressure permits. A model doubling several
+times can alter both speed and the cost of recovery. Recheck throughput
+on the growing ledger. Keep fixed-work clockless runs separate from
+single-process timed matches.

@@ -33,9 +33,13 @@ class Worker:
     def __init__(self, cmd):
         self.process = subprocess.Popen(cmd, stdin=subprocess.PIPE,stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,cwd=ROOT,bufsize=0)
-        self.buffer = b""
-        if self.read(30) != b"READY":
-            raise RuntimeError("Worker startup")
+        self.buffer = bytearray()
+        try:
+            if self.read(30) != b"READY":
+                raise RuntimeError("Worker startup")
+        except BaseException:
+            self.close()
+            raise
 
     def read(self, timeout):
         p = self.process

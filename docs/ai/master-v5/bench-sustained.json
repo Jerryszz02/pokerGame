@@ -1,0 +1,68 @@
+{
+  "12": {
+    "after": {
+      "load": [
+        11.51416015625,
+        10.43505859375,
+        11.13525390625
+      ],
+      "response": 0.009527666989015415,
+      "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "before": {
+      "load": [
+        10.4736328125,
+        11.20263671875,
+        13.85693359375
+      ],
+      "response": 0.01030358299612999,
+      "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "cpu": 7565.41,
+    "merge": 0.3249067341746035,
+    "model_rows": 21739094,
+    "peak": 1370193920,
+    "rate": 260.63183671769457,
+    "ratio": 0.9756493480151596,
+    "roots": 313600,
+    "seconds": 1203.2298277500086,
+    "storage": 8793384640,
+    "version": "c040d3ef277f3daa17757a975424da45945df73191991ab152170c4c38d48591",
+    "width": 12
+  },
+  "16": {
+    "after": {
+      "load": [
+        11.03759765625,
+        11.32470703125,
+        13.9150390625
+      ],
+      "response": 0.010668500006431714,
+      "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "before": {
+      "load": [
+        4.4052734375,
+        6.35400390625,
+        22.02978515625
+      ],
+      "response": 0.010959583014482632,
+      "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "cpu": 8440.67,
+    "merge": 0.3542335111355312,
+    "model_rows": 23294109,
+    "peak": 1809104896,
+    "rate": 279.70246894286976,
+    "ratio": 0.9783846343779844,
+    "roots": 336640,
+    "seconds": 1203.564635207993,
+    "storage": 9459002772,
+    "version": "7a5828a5f50869d33aa86d39492705fd512008972840857e39205c08512b62a8",
+    "width": 16
+  }
+}
