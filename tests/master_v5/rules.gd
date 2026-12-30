@@ -59,6 +59,7 @@ func river() -> void:
 	g.players[1].status = "all_in"
 	g.current_bet = 800
 	var own := HandEvaluator.evaluate(hero+g.community_cards)
+	var expected := 0.0
 	for a in deck.size():
 		for b in a:
 			var h = g.fork()
@@ -69,6 +70,20 @@ func river() -> void:
 			check(A.menu(h).size() == 2 and h.apply_action("call") and h.stage == "hand_over","river call")
 			close(h.players[0].stack/20.0,20.0*(rank+1))
 			close(h._refunds[0].amount,400)
+			expected += (20.0*(rank+1)-10.0)/990.0
+	var search := preload("res://scripts/ai/master_v5/search.gd").new()
+	search.allow_exact = true
+	var reports := []
+	var callback := func(p,stats):
+		reports.append([p,stats])
+		return true
+	search.solve(g,A.menu(g),[0.5,0.5],8,callback)
+	check(search.error=="" and reports.size()==1,"exact search failed")
+	if reports.size()==1:
+		var stats: Dictionary = reports[0][1]
+		check(stats.exact and stats.worlds==990 and stats.ess==990,"river combinations")
+		close(stats.values[0],0)
+		close(stats.values[1],expected)
 	var s = grid.sampler.deal(3,50,"side",0)
 	s.players[0].stack = 100
 	s.players[1].stack = 190

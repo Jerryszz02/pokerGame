@@ -118,6 +118,21 @@ class Pool:
         for w in self.workers:
             w.close()
 
+    def resize(self, width):
+        # Only at a quiescent barrier. Never exceed the global process budget.
+        if width==self.width:
+            return
+        if not 1<=width<=16:
+            raise ValueError("Invalid width")
+        self.executor.shutdown()
+        while len(self.workers)>width:
+            self.workers.pop().close()
+        while len(self.workers)<width:
+            self.workers.append(Worker(self.cmd))
+        self.width = width
+        self.peak = 0
+        self.executor = ThreadPoolExecutor(width)
+
     def sample_memory(self):
         ids = ",".join(str(w.process.pid) for w in self.workers)
         raw = subprocess.check_output(["ps","-o","rss=","-p",ids])

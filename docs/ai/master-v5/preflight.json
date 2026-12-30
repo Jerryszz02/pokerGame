@@ -32,8 +32,8 @@
     "maximum_error": 3.552713678800501e-15
   },
   "rules": {
-    "checks": 10863,
-    "error": 0.0,
+    "checks": 10867,
+    "error": 1.3855583347321954e-13,
     "inventory": {
       "2/100": [
         338,

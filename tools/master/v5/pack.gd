@@ -35,12 +35,13 @@ static func random_profile() -> Dictionary:
 	text_file(".godot/global_script_class_cache.cfg",FileAccess.get_file_as_string(dir+"/classes"))
 	text_file("project.godot",'config_version=5\n[application]\nconfig/name="M5Offline"\nrun/main_scene="res://runner.tscn"\n')
 	text_file("runner.tscn",'[gd_scene format=3]\n[ext_resource type="Script" path="res://runner.gd" id="1"]\n[node name="M5" type="Node"]\nscript = ExtResource("1")\n')
+	var entry := "play" if args.size()==2 and args[1]=="play" else "worker"
 	text_file("runner.gd",'''extends Node
 func _ready() -> void:
 	var tree := get_tree()
-	tree.set_script(load("res://tools/master/v5/worker.gd"))
+	tree.set_script(load("res://tools/master/v5/%s.gd"))
 	tree.call("_initialize")
-''')
+'''%entry)
 	if pack.flush()!=OK or failed:
 		quit(1)
 		return

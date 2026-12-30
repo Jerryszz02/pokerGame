@@ -21,12 +21,12 @@ def launch(entry, job, log, deadline=END):
         raise RuntimeError(text[-1800:])
 
 
-def freeze(folder, target, output, window=10_000):
+def freeze(folder, target, output, window=10_000, prefix=None):
     lock = runtime()
     spec = json.loads((folder/"config.json").read_text())
     if spec["code"]!=digest(lock["files"]):
         raise ValueError("Changed training code")
-    milestone = json.loads((folder/f"at-{target}.json").read_text())
+    milestone = prefix or json.loads((folder/f"at-{target}.json").read_text())
     version = digest(spec)
     parts = defaultdict(list)
     for b in range(milestone["batches"]):
@@ -37,7 +37,8 @@ def freeze(folder, target, output, window=10_000):
         parts[f'{row["n"]}-{row["bb"]}'].append(
             [str(path.with_suffix(".bin")),row["result"]["sha"],version,row["end"],b])
         version = digest(row)
-    if version!=milestone["version"] or len(parts)!=10 or any(v[-1][3]!=target for v in parts.values()):
+    if version!=milestone["version"] or len(parts)!=10 or any(
+            v[-1][3]!=(prefix["counts"][k] if prefix else target) for k,v in parts.items()):
         raise ValueError("Incomplete checkpoint")
     work = output.parent/("building-"+output.name)
     (work/"audit").mkdir(exist_ok=True,parents=True)

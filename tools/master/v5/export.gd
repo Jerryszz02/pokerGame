@@ -73,10 +73,9 @@ func export_cell(cell: String, refs: Array, window: int) -> Dictionary:
 					L.add_root(root,parent,d.duplicate())
 			for k in root:
 				all[k] = L.commit(all.get(k,PackedFloat64Array()),root[k],int(part[4]))
-		for j in 2:
-			if part[3]<=cutoff-(2-j)*window:
-				for k in all:
-					if all[k][L.LAST]==part[4]:
+				# Snapshot only affected keys. Never scan a growing table per batch.
+				for j in 2:
+					if part[3]<=cutoff-(2-j)*window:
 						marks[j][k] = all[k].duplicate()
 	var playable := {}
 	var audit := {}

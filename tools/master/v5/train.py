@@ -9,6 +9,7 @@ import time
 from bench import CELLS, system
 from controller import Run, Pool, digest
 from durability import backup
+from growth import remeasure
 from lab import DATA, DOC, END, CUTOFF, GIB, atomic, guard, queue, sha
 
 NATURAL = (20_000,50_000,100_000,180_000,190_000,200_000)
@@ -142,6 +143,10 @@ def phase(run,name,targets):
     start,last = time.monotonic(),run.roots
     saved = time.monotonic()
     previous = 0
+    # The sustained comparison covers 1M, 4M and 16M rows. Use separate
+    # random streams at each further fourfold increase on the primary run.
+    marks = [m for m in (64000000,256000000) if name=="A"
+             and not (DOC/f"growth-{m}.json").exists()]
     for target in targets:
         if min([run.cursor.get(c,0) for c in CELLS])>=target and (run.folder/f"at-{target}.json").exists():
             if target>=180000 and not (run.folder/"audit"/str(target)/"summary.json").exists():
@@ -154,6 +159,11 @@ def phase(run,name,targets):
             cell = min(CELLS,key=lambda c:run.cursor.get(c,0))
             remain = target-run.cursor.get(cell,0)
             run.step(*cell,min(remain,run.spec["batch"]),**schedule.get(cell,{}))
+            if marks and run.rows>=marks[0]:
+                backup(run)
+                remeasure(run,marks.pop(0))
+                start,last = time.monotonic(),run.roots
+                saved = start
             if time.monotonic()-saved>=720:
                 backup(run)
                 saved = time.monotonic()
@@ -182,6 +192,7 @@ def train(names,width,batch,maximum):
                 with Pool(width) as pool:
                     run = Run(pool,BASE/name,MODELS[name],batch)
                     phase(run,name,[t for t in TARGETS if t<=maximum])
+                    width = pool.width
                 break
             except (RuntimeError,TimeoutError,MemoryError,BrokenPipeError) as exc:
                 print("paused",name,str(exc),flush=True)
