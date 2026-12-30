@@ -100,3 +100,41 @@ selects 16 while resource pressure permits. A model doubling several
 times can alter both speed and the cost of recovery. Recheck throughput
 on the growing ledger. Keep fixed-work clockless runs separate from
 single-process timed matches.
+
+### Index I/O measurement and resume
+
+The first 1,570 batches of A used ordinary random writes to an 8 GiB
+index. The initial milestone is 20,000 natural roots per cell. The
+direct index was spending more than half the batch time in the merge on
+this larger table. To limit random writes, a second packaging option
+replaces only the 16-byte file accessor. Compare the generated store
+with the original using build.adapted_store. The backend has its own
+manifest. The logical model and all action and learning code stay fixed.
+
+The buffered accessor keeps an append-only tail of slot addresses and
+16-byte contents produced by Godot. The sole writer makes new slots
+visible after the reader barrier. Each worker consumes the same tail.
+After about four million writes, the controller copies the exact opaque
+bytes at the specified offsets in order, then rotates the cache epoch.
+The base index, tail and append-only rows are all disposable. The journal
+is authoritative. Replay from scratch validates each ordered cumulative
+digest before permitting further training.
+
+Build with `python3 tools/master/v5/build.py --buffered` after building the
+ordinary training package. Set `M5_IO=buffered` on the training command.
+Do not rebuild a running package. An older direct snapshot can be used
+to validate the new backend with `test_index.py` and `retune.py` before
+resuming. The check against the 200,000-root snapshot compared the full
+index and all cumulative rows, then repeated the same ten extra batches
+with one direct, one buffered and sixteen buffered workers. See
+index-validation.json and buffered-throughput.json. These extra probes
+are excluded from the training journal. Only the 16-process configuration
+passed the sustained speed gate in the larger-table comparison.
+
+For a normal restart from the trusted journal use the same data directory
+and run `M5_IO=buffered python3 tools/master/v5/train.py --width 16 --batch 128`.
+The original wall-clock cutoff still applies. A damaged primary journal
+requires restoring a separately verified mirror with durability.restore
+to a **new** destination. Preserve the suspect files. The two mirror tips
+are current.json and previous.json. Checksums are verified before a new
+training root can count. A playable export cannot resume learning.

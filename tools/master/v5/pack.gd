@@ -18,8 +18,16 @@ func _initialize() -> void:
 	if pack.pck_start(dir+"/Godot.pck")!=OK:
 		quit(1)
 		return
+	var buffered := args.size()==2 and args[1]=="buffered"
+	if buffered:
+		var adapter := "res://tools/master/v5/buffered_index.gd"
+		if pack.add_file(adapter,adapter)!=OK:
+			failed = true
 	for file in FileAccess.get_file_as_string(dir+"/sources").split("\n",false):
-		if pack.add_file("res://"+file,"res://"+file)!=OK:
+		var src := "res://"+file
+		if buffered and file=="tools/master/v5/store.gd":
+			src = dir+"/store.gd"
+		if pack.add_file("res://"+file,src)!=OK:
 			failed = true
 	# PokerRound's unused setup and completed-record dependencies. A call to
 	# either personality method fails the subprocess, even in release builds.

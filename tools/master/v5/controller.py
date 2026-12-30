@@ -9,6 +9,7 @@ import resource
 import select
 import subprocess
 import time
+import index_io
 from lab import DATA, ROOT, GIB, CUTOFF, atomic, guard, sha
 
 
@@ -17,8 +18,8 @@ def digest(obj):
                                      separators=(",",":")).encode()).hexdigest()
 
 
-def runtime():
-    folder = DATA/"training"
+def runtime(buffered=False):
+    folder = DATA/("buffered" if buffered else "training")
     lock = json.loads((folder/"manifest.json").read_text())
     for f, fingerprint in [(folder/"Godot",lock["binary"]),(folder/"Godot.pck",lock["pack"])]:
         if sha(f)!=fingerprint:
@@ -26,6 +27,12 @@ def runtime():
     for f, fingerprint in lock["files"].items():
         if sha(ROOT/f)!=fingerprint:
             raise ValueError("Training source drift: "+f)
+    if buffered:
+        from build import ADAPTER, adapted_store
+        if (lock["files"]!=runtime()["files"] or (folder/"store.gd").read_text()!=adapted_store()
+            or lock["backend"]!=dict(adapter=sha(ROOT/ADAPTER),store=sha(folder/"store.gd"),
+                                     io=sha(ROOT/"tools/master/v5/index_io.py"))):
+            raise ValueError("Changed index implementation")
     return lock
 
 
@@ -91,11 +98,14 @@ class Worker:
 
 
 class Pool:
-    def __init__(self, width, editor=False):
+    def __init__(self, width, editor=False, buffered=None):
         if not 1<=width<=16:
             raise ValueError("Invalid width")
-        self.lock = runtime()
-        self.cmd = [DATA/"training/Godot","--headless"]
+        if buffered is None:
+            buffered = os.environ.get("M5_IO")=="buffered"
+        buffered = buffered and not editor
+        self.lock = runtime(buffered)
+        self.cmd = [DATA/("buffered/Godot" if buffered else "training/Godot"),"--headless"]
         if editor:
             self.cmd = ["/Applications/Godot_mono.app/Contents/MacOS/Godot","--headless",
                         "--path",ROOT,"-s","tools/master/v5/worker.gd"]
@@ -147,6 +157,7 @@ class Pool:
 class Run:
     def __init__(self, pool, folder, model, batch=128, path=False, bits=29, audit=False):
         self.pool = pool
+        self.buffered = "backend" in pool.lock
         self.folder = Path(folder).resolve()
         self.folder.mkdir(parents=True,exist_ok=True)
         self.spec = dict(model=model,batch=batch,path=path,bits=bits,audit=audit,
@@ -186,6 +197,8 @@ class Run:
         with (self.folder/"index").open("wb") as f:
             f.truncate(16<<self.spec["bits"])
         (self.folder/"rows").write_bytes(b"")
+        if self.buffered:
+            index_io.reset(self.folder)
         for p in sorted(self.folder.glob("*.commit")):
             guard()
             item = json.loads(p.read_text())
@@ -200,6 +213,8 @@ class Run:
             actual = self.pool.one(job)
             if actual!={k:v for k,v in before.items() if k not in ("sha","bytes")}:
                 raise ValueError("Recovery mismatch at "+str(b))
+            if self.buffered:
+                index_io.flush(self.folder)
             self.accept(item)
 
     def base(self, n, bb, count, **proposal):
@@ -236,6 +251,8 @@ class Run:
         with tmp.open("rb") as f:
             os.fsync(f.fileno())
         tmp.replace(output)
+        if self.buffered:
+            index_io.flush(self.folder)
         sealed = dict(item,result=result)
         atomic(output.with_suffix(".commit"),sealed)
         self.accept(sealed)
@@ -254,7 +271,7 @@ class Run:
         metrics = dict(steps=self.batch,n=n,bb=bb,roots=self.roots,total_rows=self.rows,
             length=self.length,seconds=elapsed,merge=end-sampled,workers=self.pool.width,
             rate=(item["end"]-item["begin"])/elapsed,peak=self.pool.peak,
-            version=self.version,wall=time.time(),**{k:v for k,v in result.items()
+            version=self.version,wall=time.time(),io=self.pool.lock["pack"],**{k:v for k,v in result.items()
             if k in ("leaves","visits","ess","new","bytes","nodes")})
         with (self.folder/"cost.jsonl").open("a") as f:
             print(json.dumps(metrics),file=f)

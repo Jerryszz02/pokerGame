@@ -17,7 +17,7 @@ def trial(run, dest, label):
     probe.cursor = dict(run.cursor)
     probe.deals = deepcopy(run.deals)
     probe.spec = dict(run.spec,model="growth-"+label)
-    for name in ("index","rows"):
+    for name in (["index","rows","index.changes"] if run.buffered else ["index","rows"]):
         subprocess.run(["cp","-c",run.folder/name,dest/name],check=True)
     return session(probe)
 

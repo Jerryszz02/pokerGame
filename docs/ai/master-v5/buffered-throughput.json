@@ -1,0 +1,110 @@
+{
+  "choice": 16,
+  "common": 1770,
+  "medians": {
+    "1": {
+      "cpu": 29.439999999999998,
+      "merge": 0.023730990643312792,
+      "peak": 341114880,
+      "rate": 23.61940219375591,
+      "seconds": 54.192734832991846
+    },
+    "8": {
+      "cpu": 44.56999999999999,
+      "merge": 0.11143780781516682,
+      "peak": 2491564032,
+      "rate": 107.75596196106437,
+      "seconds": 11.878693083010148
+    },
+    "10": {
+      "cpu": 45.82000000000002,
+      "merge": 0.13238510723026878,
+      "peak": 3099033600,
+      "rate": 126.26424645223148,
+      "seconds": 10.137469916982809
+    },
+    "12": {
+      "cpu": 48.22,
+      "merge": 0.15124387570571862,
+      "peak": 3699752960,
+      "rate": 143.30559928916685,
+      "seconds": 8.931960832996992
+    },
+    "16": {
+      "cpu": 55.879999999999995,
+      "merge": 0.16835336725009184,
+      "peak": 4909580288,
+      "rate": 158.94325006668288,
+      "seconds": 8.053188791993307
+    }
+  },
+  "stable": {
+    "12": {
+      "after": {
+        "load": [
+          9.67626953125,
+          7.78955078125,
+          7.490234375
+        ],
+        "response": 0.009647166996728629,
+        "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "before": {
+        "load": [
+          5.68115234375,
+          7.33251953125,
+          7.17041015625
+        ],
+        "response": 0.008484416001010686,
+        "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "cpu": 5861.36,
+      "merge": 0.46112314103148927,
+      "model_rows": 30054461,
+      "peak": 3786014720,
+      "rate": 188.18352731556803,
+      "ratio": 0.7818299562664259,
+      "roots": 226560,
+      "seconds": 1203.9310944580066,
+      "storage": 12372487804,
+      "version": "9dded8623cb4f95112e8d1b63551fecf127922d8cd3a25bcc473586645fb5202",
+      "width": 12
+    },
+    "16": {
+      "after": {
+        "load": [
+          6.1689453125,
+          7.48046875,
+          7.22021484375
+        ],
+        "response": 0.00957008299883455,
+        "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "before": {
+        "load": [
+          8.36572265625,
+          5.70556640625,
+          6.1240234375
+        ],
+        "response": 0.0094336670008488,
+        "swap": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      },
+      "cpu": 7073.219999999999,
+      "merge": 0.48239743457644885,
+      "model_rows": 32451347,
+      "peak": 5025054720,
+      "rate": 207.93918543857876,
+      "ratio": 0.9879301736163644,
+      "roots": 262400,
+      "seconds": 1261.9074151250243,
+      "storage": 13420178248,
+      "version": "101ab9ce7879d2a7dd26641412d28fc65967c6150d34f8e2977162d31f9e1314",
+      "width": 16
+    }
+  },
+  "version": "ffdd686c5a1a3a648f3b53ec8a37277fece610e183e56bde267ccd9d52074431"
+}

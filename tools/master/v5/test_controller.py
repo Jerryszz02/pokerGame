@@ -1,5 +1,6 @@
 """Fault injection against disposable offline packages and live Godot processes."""
 import json
+import index_io
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
@@ -60,6 +61,8 @@ class Recovery(unittest.TestCase):
                     for n in range(2,7):
                         for bb in [50,100]:
                             a.step(n,bb)
+                if a.buffered:
+                    index_io.flush(a.folder,force=True)
                 state = dict(version=a.version,rows=sha(a.folder/"rows"),
                              index=sha(a.folder/"index"),roots=a.roots)
                 print(width,editor,state,flush=True)
