@@ -5,6 +5,7 @@ const A := Sampler.A
 const P := Sampler.P
 var sampler := Sampler.new()
 var strategy := {}
+var store: RefCounted
 var path := false
 var failed := ""
 var rows := {}
@@ -49,7 +50,11 @@ func walk(g, own: float, others: float, q: float) -> float:
 	nodes += 1
 	var moves := A.menu(g)
 	var key: String = A.keys(g,moves,g.texture_cache)[0]
-	var p: PackedFloat64Array = strategy[key] if strategy.has(key) else P.uniform(moves.size())
+	var p: PackedFloat64Array
+	if store:
+		p = store.strategy(key,moves.size())
+	else:
+		p = strategy[key] if strategy.has(key) else P.uniform(moves.size())
 	if p.size() != moves.size() or q <= 0:
 		failed = "invalid menu or reach"
 		return 0
