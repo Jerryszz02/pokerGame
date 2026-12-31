@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import time
 from controller import digest, runtime
-from lab import DATA, END, ROOT, queue, guard, sha, atomic
+from lab import DATA, END, ROOT, queue, guard, sha, atomic, GIB
 
 GODOT = os.getenv("GODOT","/Applications/Godot_mono.app/Contents/MacOS/Godot")
 
@@ -14,8 +14,31 @@ GODOT = os.getenv("GODOT","/Applications/Godot_mono.app/Contents/MacOS/Godot")
 def launch(entry, job, log, deadline=END):
     guard(deadline)
     cmd = [GODOT,"--headless","--path",ROOT,"-s",entry,"--",job]
-    with log.open("wb") as f:
-        p = subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=deadline-time.time())
+    start = time.monotonic()
+    peak = 0
+    with log.open("wb") as f, subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT) as p:
+        try:
+            while True:
+                try:
+                    p.wait(timeout=5)
+                    break
+                except subprocess.TimeoutExpired:
+                    guard(deadline)
+                    rss = subprocess.run(["ps","-p",str(p.pid),"-o","rss="],capture_output=True)
+                    if rss.stdout.strip():
+                        peak = max(peak,int(rss.stdout)*1024)
+                    if peak>=48*GIB:
+                        raise MemoryError("Export memory threshold")
+                    if "ERROR:" in log.read_text():
+                        raise RuntimeError(log.read_text()[-1200:])
+        finally:
+            if p.poll() is None:
+                p.terminate()
+                try:
+                    p.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+    atomic(log.with_suffix(".cost"),dict(seconds=time.monotonic()-start,peak=peak))
     text = log.read_text()
     if p.returncode or "ERROR:" in text or "PASS " not in text:
         raise RuntimeError(text[-1800:])

@@ -124,6 +124,13 @@ func export_cell(cell: String, refs: Array, window: int) -> Dictionary:
 	var evidence := FileAccess.open(output+"/audit/"+cell+".bin",FileAccess.WRITE)
 	evidence.store_var(audit)
 	evidence.close()
+	var by_key := FileAccess.open(output+"/audit/"+cell+".jsonl",FileAccess.WRITE)
+	if not by_key:
+		failed = "missing audit details"
+		return {}
+	for k in playable:
+		by_key.store_line(JSON.stringify([k,audit[k][0],audit[k][1]],"",true,true))
+	by_key.close()
 	print("EXPORTED ",cell," ",stats)
 	return {"hash":FileAccess.get_sha256(path),"support":stats}
 
