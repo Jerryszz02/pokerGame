@@ -1,0 +1,869 @@
+{
+  "2-100--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 130,
+        "fine": 0.12307692307692308,
+        "table": 0.34615384615384615,
+        "weights": {
+          "coarse": 26,
+          "fine": 16,
+          "middle": 3,
+          "search": 85
+        }
+      },
+      "flop": {
+        "decisions": 113,
+        "fine": 0.4839537869062901,
+        "table": 0.6534017971758665,
+        "weights": {
+          "coarse": 96.0,
+          "fine": 377.0,
+          "middle": 36.0,
+          "search": 270.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.6169169475942384,
+        "table": 0.7385841250383083,
+        "weights": {
+          "coarse": 352.0,
+          "fine": 2013.0,
+          "middle": 45.0,
+          "search": 853.0
+        }
+      },
+      "postflop": {
+        "decisions": 149,
+        "fine": 0.34397810218978103,
+        "table": 0.5611313868613139,
+        "weights": {
+          "coarse": 193.0,
+          "fine": 377.0,
+          "middle": 45.0,
+          "search": 481.0
+        }
+      },
+      "preflop": {
+        "decisions": 851,
+        "fine": 0.7549607752653438,
+        "table": 0.8283341024457775,
+        "weights": {
+          "coarse": 159.0,
+          "fine": 1636.0,
+          "search": 372.0
+        }
+      },
+      "river": {
+        "decisions": 8,
+        "fine": 0.0,
+        "table": 0.5111111111111111,
+        "weights": {
+          "coarse": 46.0,
+          "search": 44.0
+        }
+      },
+      "turn": {
+        "decisions": 28,
+        "fine": 0.0,
+        "table": 0.2643171806167401,
+        "weights": {
+          "coarse": 51.0,
+          "middle": 9.0,
+          "search": 167.0
+        }
+      }
+    },
+    "extra_high": 223,
+    "forced": 0,
+    "p95": 24.88,
+    "p99": 28.43,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 62,
+      "fine": 782,
+      "middle": 5,
+      "uniform": 151
+    }
+  },
+  "2-50--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 117,
+        "fine": 0.06837606837606838,
+        "table": 0.19658119658119658,
+        "weights": {
+          "coarse": 14,
+          "fine": 8,
+          "middle": 1,
+          "search": 94
+        }
+      },
+      "flop": {
+        "decisions": 115,
+        "fine": 0.4002677376171352,
+        "table": 0.5140562248995983,
+        "weights": {
+          "coarse": 67.0,
+          "fine": 299.0,
+          "middle": 18.0,
+          "search": 363.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.6422470433639947,
+        "table": 0.7253613666228647,
+        "weights": {
+          "coarse": 231.0,
+          "fine": 1955.0,
+          "middle": 22.0,
+          "search": 836.0
+        }
+      },
+      "postflop": {
+        "decisions": 142,
+        "fine": 0.32056451612903225,
+        "table": 0.46169354838709675,
+        "weights": {
+          "coarse": 122.0,
+          "fine": 318.0,
+          "middle": 18.0,
+          "search": 534.0
+        }
+      },
+      "preflop": {
+        "decisions": 858,
+        "fine": 0.7977582846003899,
+        "table": 0.8528265107212476,
+        "weights": {
+          "coarse": 109.0,
+          "fine": 1637.0,
+          "middle": 4.0,
+          "search": 302.0
+        }
+      },
+      "river": {
+        "decisions": 3,
+        "fine": 0.0,
+        "table": 0.6666666666666666,
+        "weights": {
+          "coarse": 24.0,
+          "search": 12.0
+        }
+      },
+      "turn": {
+        "decisions": 24,
+        "fine": 0.09090909090909091,
+        "table": 0.23923444976076555,
+        "weights": {
+          "coarse": 31.0,
+          "fine": 19.0,
+          "search": 159.0
+        }
+      }
+    },
+    "extra_high": 244,
+    "forced": 0,
+    "p95": 24.954,
+    "p99": 26.792,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 37,
+      "fine": 803,
+      "middle": 4,
+      "uniform": 156
+    }
+  },
+  "3-100--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 374,
+        "fine": 0.3422459893048128,
+        "table": 0.39572192513368987,
+        "weights": {
+          "coarse": 20,
+          "fine": 128,
+          "search": 226
+        }
+      },
+      "flop": {
+        "decisions": 94,
+        "fine": 0.2190721649484536,
+        "table": 0.3389175257731959,
+        "weights": {
+          "coarse": 55.0,
+          "fine": 170.0,
+          "middle": 38.0,
+          "search": 513.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.4509580724720167,
+        "table": 0.5609941187630431,
+        "weights": {
+          "coarse": 542.0,
+          "fine": 2377.0,
+          "middle": 38.0,
+          "search": 2314.0
+        }
+      },
+      "postflop": {
+        "decisions": 120,
+        "fine": 0.16205910390848427,
+        "table": 0.3098188751191611,
+        "weights": {
+          "coarse": 117.0,
+          "fine": 170.0,
+          "middle": 38.0,
+          "search": 724.0
+        }
+      },
+      "preflop": {
+        "decisions": 880,
+        "fine": 0.5227380388441497,
+        "table": 0.6234012316437707,
+        "weights": {
+          "coarse": 425.0,
+          "fine": 2207.0,
+          "search": 1590.0
+        }
+      },
+      "river": {
+        "decisions": 5,
+        "fine": 0.0,
+        "table": 0.1896551724137931,
+        "weights": {
+          "coarse": 11.0,
+          "search": 47.0
+        }
+      },
+      "turn": {
+        "decisions": 21,
+        "fine": 0.0,
+        "table": 0.2372093023255814,
+        "weights": {
+          "coarse": 51.0,
+          "search": 164.0
+        }
+      }
+    },
+    "extra_high": 200,
+    "forced": 0,
+    "p95": 32.62,
+    "p99": 34.94,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 84,
+      "fine": 539,
+      "middle": 4,
+      "uniform": 373
+    }
+  },
+  "3-50--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 365,
+        "fine": 0.31232876712328766,
+        "table": 0.36712328767123287,
+        "weights": {
+          "coarse": 18,
+          "fine": 114,
+          "middle": 2,
+          "search": 231
+        }
+      },
+      "flop": {
+        "decisions": 92,
+        "fine": 0.11078717201166181,
+        "table": 0.29008746355685133,
+        "weights": {
+          "coarse": 81.0,
+          "fine": 76.0,
+          "middle": 42.0,
+          "search": 487.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.44017784963621664,
+        "table": 0.5557801131770412,
+        "weights": {
+          "coarse": 530.0,
+          "fine": 2178.0,
+          "middle": 42.0,
+          "search": 2198.0
+        }
+      },
+      "postflop": {
+        "decisions": 113,
+        "fine": 0.08388520971302428,
+        "table": 0.30132450331125826,
+        "weights": {
+          "coarse": 155.0,
+          "fine": 76.0,
+          "middle": 42.0,
+          "search": 633.0
+        }
+      },
+      "preflop": {
+        "decisions": 887,
+        "fine": 0.5200395843641762,
+        "table": 0.6128154379020287,
+        "weights": {
+          "coarse": 375.0,
+          "fine": 2102.0,
+          "search": 1565.0
+        }
+      },
+      "river": {
+        "decisions": 4,
+        "fine": 0.0,
+        "table": 0.6976744186046512,
+        "weights": {
+          "coarse": 30.0,
+          "search": 13.0
+        }
+      },
+      "turn": {
+        "decisions": 17,
+        "fine": 0.0,
+        "table": 0.24858757062146894,
+        "weights": {
+          "coarse": 44.0,
+          "search": 133.0
+        }
+      }
+    },
+    "extra_high": 209,
+    "forced": 0,
+    "p95": 31.827,
+    "p99": 33.363,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 84,
+      "fine": 533,
+      "middle": 6,
+      "uniform": 377
+    }
+  },
+  "4-100--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 523,
+        "fine": 0.22562141491395793,
+        "table": 0.2695984703632887,
+        "weights": {
+          "coarse": 23,
+          "fine": 118,
+          "search": 382
+        }
+      },
+      "flop": {
+        "decisions": 59,
+        "fine": 0.023890784982935155,
+        "table": 0.19112627986348124,
+        "weights": {
+          "coarse": 78.0,
+          "fine": 14.0,
+          "middle": 20.0,
+          "search": 474.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.29557468660323216,
+        "table": 0.43935961335145746,
+        "weights": {
+          "coarse": 932.0,
+          "fine": 1957.0,
+          "middle": 20.0,
+          "search": 3712.0
+        }
+      },
+      "postflop": {
+        "decisions": 68,
+        "fine": 0.020114942528735632,
+        "table": 0.2025862068965517,
+        "weights": {
+          "coarse": 107.0,
+          "fine": 14.0,
+          "middle": 20.0,
+          "search": 555.0
+        }
+      },
+      "preflop": {
+        "decisions": 932,
+        "fine": 0.3279324894514768,
+        "table": 0.46717299578059074,
+        "weights": {
+          "coarse": 825.0,
+          "fine": 1943.0,
+          "search": 3157.0
+        }
+      },
+      "river": {
+        "decisions": 2,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 26.0
+        }
+      },
+      "turn": {
+        "decisions": 7,
+        "fine": 0.0,
+        "table": 0.34523809523809523,
+        "weights": {
+          "coarse": 29.0,
+          "search": 55.0
+        }
+      }
+    },
+    "extra_high": 151,
+    "forced": 0,
+    "p95": 39.031,
+    "p99": 41.624,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 116,
+      "fine": 337,
+      "middle": 2,
+      "uniform": 545
+    }
+  },
+  "4-50--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 530,
+        "fine": 0.18867924528301888,
+        "table": 0.2169811320754717,
+        "weights": {
+          "coarse": 15,
+          "fine": 100,
+          "search": 415
+        }
+      },
+      "flop": {
+        "decisions": 58,
+        "fine": 0.011090573012939002,
+        "table": 0.16635859519408502,
+        "weights": {
+          "coarse": 64.0,
+          "fine": 6.0,
+          "middle": 20.0,
+          "search": 451.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.25171729506945506,
+        "table": 0.3573500228972676,
+        "weights": {
+          "coarse": 672.0,
+          "fine": 1649.0,
+          "middle": 20.0,
+          "search": 4210.0
+        }
+      },
+      "postflop": {
+        "decisions": 66,
+        "fine": 0.009523809523809525,
+        "table": 0.1619047619047619,
+        "weights": {
+          "coarse": 76.0,
+          "fine": 6.0,
+          "middle": 20.0,
+          "search": 528.0
+        }
+      },
+      "preflop": {
+        "decisions": 934,
+        "fine": 0.2774869109947644,
+        "table": 0.3781455835162979,
+        "weights": {
+          "coarse": 596.0,
+          "fine": 1643.0,
+          "search": 3682.0
+        }
+      },
+      "river": {
+        "decisions": 2,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 27.0
+        }
+      },
+      "turn": {
+        "decisions": 6,
+        "fine": 0.0,
+        "table": 0.1935483870967742,
+        "weights": {
+          "coarse": 12.0,
+          "search": 50.0
+        }
+      }
+    },
+    "extra_high": 158,
+    "forced": 0,
+    "p95": 37.84,
+    "p99": 40.422,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 93,
+      "fine": 289,
+      "middle": 2,
+      "uniform": 616
+    }
+  },
+  "5-100--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 616,
+        "fine": 0.15584415584415584,
+        "table": 0.1737012987012987,
+        "weights": {
+          "coarse": 11,
+          "fine": 96,
+          "search": 509
+        }
+      },
+      "flop": {
+        "decisions": 32,
+        "fine": 0.017766497461928935,
+        "table": 0.10406091370558376,
+        "weights": {
+          "coarse": 34.0,
+          "fine": 7.0,
+          "search": 353.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.24033220866856994,
+        "table": 0.30962886062808204,
+        "weights": {
+          "coarse": 534.0,
+          "fine": 1852.0,
+          "search": 5320.0
+        }
+      },
+      "postflop": {
+        "decisions": 40,
+        "fine": 0.013592233009708738,
+        "table": 0.12233009708737864,
+        "weights": {
+          "coarse": 56.0,
+          "fine": 7.0,
+          "search": 452.0
+        }
+      },
+      "preflop": {
+        "decisions": 960,
+        "fine": 0.2565707133917397,
+        "table": 0.3230426922542066,
+        "weights": {
+          "coarse": 478.0,
+          "fine": 1845.0,
+          "search": 4868.0
+        }
+      },
+      "river": {
+        "decisions": 1,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 17.0
+        }
+      },
+      "turn": {
+        "decisions": 7,
+        "fine": 0.0,
+        "table": 0.21153846153846154,
+        "weights": {
+          "coarse": 22.0,
+          "search": 82.0
+        }
+      }
+    },
+    "extra_high": 119,
+    "forced": 0,
+    "p95": 47.167,
+    "p99": 49.701,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 64,
+      "fine": 263,
+      "uniform": 673
+    }
+  },
+  "5-50--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 595,
+        "fine": 0.1411764705882353,
+        "table": 0.16134453781512606,
+        "weights": {
+          "coarse": 12,
+          "fine": 84,
+          "search": 499
+        }
+      },
+      "flop": {
+        "decisions": 37,
+        "fine": 0.0,
+        "table": 0.14523809523809525,
+        "weights": {
+          "coarse": 53.0,
+          "middle": 8.0,
+          "search": 359.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.20973636126337772,
+        "table": 0.3181936831114591,
+        "weights": {
+          "coarse": 823.0,
+          "fine": 1607.0,
+          "middle": 8.0,
+          "search": 5224.0
+        }
+      },
+      "postflop": {
+        "decisions": 43,
+        "fine": 0.0,
+        "table": 0.1189083820662768,
+        "weights": {
+          "coarse": 53.0,
+          "middle": 8.0,
+          "search": 452.0
+        }
+      },
+      "preflop": {
+        "decisions": 957,
+        "fine": 0.22478668345223107,
+        "table": 0.33249405511260316,
+        "weights": {
+          "coarse": 770.0,
+          "fine": 1607.0,
+          "search": 4772.0
+        }
+      },
+      "river": {
+        "decisions": 2,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 30.0
+        }
+      },
+      "turn": {
+        "decisions": 4,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 63.0
+        }
+      }
+    },
+    "extra_high": 150,
+    "forced": 0,
+    "p95": 46.597,
+    "p99": 48.883,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 98,
+      "fine": 227,
+      "middle": 1,
+      "uniform": 674
+    }
+  },
+  "6-100--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 659,
+        "fine": 0.10015174506828528,
+        "table": 0.11077389984825493,
+        "weights": {
+          "coarse": 7,
+          "fine": 66,
+          "search": 586
+        }
+      },
+      "flop": {
+        "decisions": 14,
+        "fine": 0.0,
+        "table": 0.16304347826086957,
+        "weights": {
+          "coarse": 30.0,
+          "search": 154.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.17759058389106855,
+        "table": 0.23655665820447727,
+        "weights": {
+          "coarse": 511.0,
+          "fine": 1539.0,
+          "search": 6616.0
+        }
+      },
+      "postflop": {
+        "decisions": 18,
+        "fine": 0.0,
+        "table": 0.1214574898785425,
+        "weights": {
+          "coarse": 30.0,
+          "search": 217.0
+        }
+      },
+      "preflop": {
+        "decisions": 982,
+        "fine": 0.18280080769687612,
+        "table": 0.239933483786673,
+        "weights": {
+          "coarse": 481.0,
+          "fine": 1539.0,
+          "search": 6399.0
+        }
+      },
+      "river": {
+        "decisions": 1,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 13.0
+        }
+      },
+      "turn": {
+        "decisions": 3,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 50.0
+        }
+      }
+    },
+    "extra_high": 136,
+    "forced": 0,
+    "p95": 52.616,
+    "p99": 55.927,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 55,
+      "fine": 188,
+      "uniform": 757
+    }
+  },
+  "6-50--1/A-F": {
+    "count": 1000,
+    "coverage": {
+      "costly": {
+        "decisions": 657,
+        "fine": 0.1035007610350076,
+        "table": 0.1095890410958904,
+        "weights": {
+          "coarse": 4,
+          "fine": 68,
+          "search": 585
+        }
+      },
+      "flop": {
+        "decisions": 22,
+        "fine": 0.0,
+        "table": 0.03424657534246575,
+        "weights": {
+          "coarse": 10.0,
+          "search": 282.0
+        }
+      },
+      "natural": {
+        "decisions": 1000,
+        "fine": 0.18147757873785272,
+        "table": 0.22749092612106311,
+        "weights": {
+          "coarse": 393.0,
+          "fine": 1550.0,
+          "search": 6598.0
+        }
+      },
+      "postflop": {
+        "decisions": 23,
+        "fine": 0.0,
+        "table": 0.03289473684210526,
+        "weights": {
+          "coarse": 10.0,
+          "search": 294.0
+        }
+      },
+      "preflop": {
+        "decisions": 977,
+        "fine": 0.18817530654364453,
+        "table": 0.23467281777346122,
+        "weights": {
+          "coarse": 383.0,
+          "fine": 1550.0,
+          "search": 6304.0
+        }
+      },
+      "river": {
+        "decisions": 1,
+        "fine": 0.0,
+        "table": 0.0,
+        "weights": {
+          "search": 12.0
+        }
+      },
+      "turn": {
+        "decisions": 0,
+        "fine": null,
+        "table": null,
+        "weights": {}
+      }
+    },
+    "extra_high": 116,
+    "forced": 0,
+    "p95": 52.492,
+    "p99": 56.415,
+    "search": {
+      "searched": 1000
+    },
+    "sources": {
+      "coarse": 44,
+      "fine": 194,
+      "uniform": 762
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "A-no_follow": {
+    "flop": {
+      "changed": 0.07456055630674135,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.07596305493507959
+    },
+    "preflop": {
+      "changed": 0.08366860113219639,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.08389200815989589
+    },
+    "river": {
+      "changed": 0.02274995010975853,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.02183433668743902
+    },
+    "turn": {
+      "changed": 0.04231757959264386,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.041370134197330814
+    }
+  },
+  "A-no_range": {
+    "flop": {
+      "changed": 0.34711222715858603,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.34326275020814356
+    },
+    "preflop": {
+      "changed": 0.27283084701107274,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.2741057596485744
+    },
+    "river": {
+      "changed": 0.23967272001596487,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.2394035507048548
+    },
+    "turn": {
+      "changed": 0.3076923076923077,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.3049407566568158
+    }
+  },
+  "A-no_root": {
+    "flop": {
+      "changed": 0.07359474599188719,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.05564458597675627
+    },
+    "preflop": {
+      "changed": 0.19332787410545804,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.15488676504602547
+    },
+    "river": {
+      "changed": 0.012971462781879864,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.006348810365904394
+    },
+    "turn": {
+      "changed": 0.023927229582756573,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.015864777425728737
+    }
+  },
+  "A-swap_reply": {
+    "flop": {
+      "changed": 0.14100830596870775,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.14273820857032346
+    },
+    "preflop": {
+      "changed": 0.1751700074767686,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.17562080956052914
+    },
+    "river": {
+      "changed": 0.04410297345839154,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.04360934685255454
+    },
+    "turn": {
+      "changed": 0.06940874035989718,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.06994375463216981
+    }
+  },
+  "B-no_follow": {
+    "flop": {
+      "changed": 0.07881012169209967,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.07862071737310145
+    },
+    "preflop": {
+      "changed": 0.08334816819169011,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.08317692164656157
+    },
+    "river": {
+      "changed": 0.02015565755338256,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.01967584498608661
+    },
+    "turn": {
+      "changed": 0.04647023927229583,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.04675941673424499
+    }
+  },
+  "B-no_range": {
+    "flop": {
+      "changed": 0.3432489858991694,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.34138758316327455
+    },
+    "preflop": {
+      "changed": 0.27336490191191654,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.2728794747777914
+    },
+    "river": {
+      "changed": 0.2500498902414688,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.25306181844801756
+    },
+    "turn": {
+      "changed": 0.3072968162942456,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.3100851966117261
+    }
+  },
+  "B-no_root": {
+    "flop": {
+      "changed": 0.07668533899942051,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.05433067043452651
+    },
+    "preflop": {
+      "changed": 0.19727988037170222,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.15791209868353126
+    },
+    "river": {
+      "changed": 0.015765316304130913,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.007074226332714349
+    },
+    "turn": {
+      "changed": 0.02115878979632193,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.014566902560976888
+    }
+  },
+  "B-swap_reply": {
+    "flop": {
+      "changed": 0.14467838516515355,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.14372091043813146
+    },
+    "preflop": {
+      "changed": 0.17182326343148074,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.172792106705585
+    },
+    "river": {
+      "changed": 0.041508680902015566,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.04140467520824068
+    },
+    "turn": {
+      "changed": 0.06960648605892822,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.0705256106442229
+    }
+  },
+  "C-no_follow": {
+    "flop": {
+      "changed": 0.07340158392891637,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.07456250923347878
+    },
+    "preflop": {
+      "changed": 0.08402463773275892,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.08378197904467956
+    },
+    "river": {
+      "changed": 0.019556974655757335,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.019270785191145102
+    },
+    "turn": {
+      "changed": 0.042910816689737,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.04407683176594025
+    }
+  },
+  "C-no_range": {
+    "flop": {
+      "changed": 0.3455669306548194,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.3464676080474385
+    },
+    "preflop": {
+      "changed": 0.2702317798269662,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.26998082357675285
+    },
+    "river": {
+      "changed": 0.24366393933346636,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.2402825941061715
+    },
+    "turn": {
+      "changed": 0.309076527585525,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.30749962982946233
+    }
+  },
+  "C-no_root": {
+    "flop": {
+      "changed": 0.06953834266949971,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.050364752157668856
+    },
+    "preflop": {
+      "changed": 0.19208174600348915,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.154094672247888
+    },
+    "river": {
+      "changed": 0.01277190181600479,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.00791572169458369
+    },
+    "turn": {
+      "changed": 0.023531738184694482,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.015174627071781702
+    }
+  },
+  "C-swap_reply": {
+    "flop": {
+      "changed": 0.13675874058334944,
+      "n": 5177,
+      "searched": 1,
+      "variation": 0.13643939474951214
+    },
+    "preflop": {
+      "changed": 0.17513440381671236,
+      "n": 28087,
+      "searched": 1,
+      "variation": 0.17457545408450612
+    },
+    "river": {
+      "changed": 0.03751746158451407,
+      "n": 5011,
+      "searched": 1,
+      "variation": 0.037028186748921624
+    },
+    "turn": {
+      "changed": 0.061301166699624286,
+      "n": 5057,
+      "searched": 1,
+      "variation": 0.06182693306453113
+    }
+  }
+}

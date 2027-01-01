@@ -1,0 +1,250 @@
+{
+  "additional": {
+    "A-F": 6702,
+    "B-F": 6767,
+    "C-F": 6738
+  },
+  "complete": false,
+  "counts": {
+    "2-100": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4363,
+      "high": 1000,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 1526,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 0
+    },
+    "2-50": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4451,
+      "high": 1000,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 1678,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 0
+    },
+    "3-100": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4152,
+      "high": 1666,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 1240,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 1
+    },
+    "3-50": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4171,
+      "high": 1584,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 1339,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 0
+    },
+    "4-100": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4283,
+      "high": 2215,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 1084,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 1
+    },
+    "4-50": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4286,
+      "high": 2239,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 1111,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 1
+    },
+    "5-100": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 1,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4389,
+      "high": 2680,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 869,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 0
+    },
+    "5-50": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4372,
+      "high": 2663,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 873,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 1
+    },
+    "6-100": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4435,
+      "high": 2977,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 727,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 0
+    },
+    "6-50": {
+      "additional_prefix": 0,
+      "additional_prefix_completed": 0,
+      "completed": 1,
+      "cost_prefix": 0,
+      "cost_prefix_completed": 1,
+      "expected": 4430,
+      "high": 2981,
+      "natural": 3000,
+      "natural_prefix": 0,
+      "natural_prefix_completed": 1,
+      "new_high": 719,
+      "reference_prefix": 0,
+      "reference_prefix_completed": 0
+    }
+  },
+  "depth": {
+    "additional_prefix": 0,
+    "cost_prefix": 0,
+    "natural_prefix": 0,
+    "reference_prefix": 0
+  },
+  "detail": "6c203b983c1d7ba1d720d20ad921662c9869894a7d04158c1d837c704ec93097",
+  "extra_actions_priced": {
+    "A-T": 1,
+    "A-local": 1,
+    "B-F": 1,
+    "B-T": 1,
+    "B-local": 1,
+    "C-F": 1,
+    "C-T": 1,
+    "C-local": 2,
+    "U": 1
+  },
+  "full_population_worker_cost": {},
+  "interpretation": "partial, equal-depth shuffled prefixes only, no qualification",
+  "loss": {},
+  "manifest": "936a3dc78bf5980f7a92fe17d7c9a39a74624ed2491a21d09d9d44dfd5af8056",
+  "order": "d554b662d73f27da5ec30098825ea5d4ab1159aab207828ca43954ed8da59391",
+  "relative": {
+    "A-F vs master_v2": {
+      "cells": {
+        "2-100": null,
+        "2-50": null,
+        "3-100": null,
+        "3-50": null,
+        "4-100": null,
+        "4-50": null,
+        "5-100": null,
+        "5-50": null,
+        "6-100": null,
+        "6-50": null
+      },
+      "median": null
+    },
+    "A-F vs r9": {
+      "cells": {
+        "2-100": null,
+        "2-50": null,
+        "3-100": null,
+        "3-50": null,
+        "4-100": null,
+        "4-50": null,
+        "5-100": null,
+        "5-50": null,
+        "6-100": null,
+        "6-50": null
+      },
+      "median": null
+    },
+    "F vs S": {
+      "cells": {
+        "2-100": null,
+        "2-50": null,
+        "3-100": null,
+        "3-50": null,
+        "4-100": null,
+        "4-50": null,
+        "5-100": null,
+        "5-50": null,
+        "6-100": null,
+        "6-50": null
+      },
+      "median": null
+    },
+    "local vs F": {
+      "cells": {
+        "2-100": null,
+        "2-50": null,
+        "3-100": null,
+        "3-50": null,
+        "4-100": null,
+        "4-50": null,
+        "5-100": null,
+        "5-50": null,
+        "6-100": null,
+        "6-50": null
+      },
+      "median": null
+    }
+  },
+  "worker_seconds": {
+    "hard": 464.62240104196826,
+    "legacy_hard": 3680.906891129038,
+    "peer": 11.96625870896969
+  }
+}

@@ -138,3 +138,66 @@ requires restoring a separately verified mirror with durability.restore
 to a **new** destination. Preserve the suspect files. The two mirror tips
 are current.json and previous.json. Checksums are verified before a new
 training root can count. A playable export cannot resume learning.
+
+## Review and repeat the development screen
+
+Start with the [development decision](development.md). The three seeds
+are aligned on work. No seed cleared the coverage gate. Retain R9 and
+keep the confirmation and formal streams closed.
+
+The standalone player and the training pack use different allowlists.
+Build the player with `python3 tools/master/v5/build.py --play`. On the
+original machine the launcher is `$M5_DATA/Play-M5.command`. To run
+directly from any directory use an **absolute** M5_DATA path and the
+following command. Seat 0 is human. Enter the numbered action, or q to
+quit. Change 4 to any seat count from 2 through 6, and 50 to 100 to
+try the other depth. Replace play with test for the deterministic CPU
+replay. This research interface is a reset-per-hand terminal game.
+
+```sh
+"$M5_DATA/player/Godot" --headless -- "$M5_DATA/play/A-400000" \
+  5c74bb94eefab091755f425eab845cf6dc9129baeceaa22755bfdccb8cd3ac52 4 50 F play
+```
+
+Run from the repository root with Python 3.12 and NumPy available.
+Use the same local data root for each command and a single global queue.
+The timestamps in lab.py are hard limits for this experiment. No command
+below grants authority for a later run.
+
+1. Check the model tips in models/{A,B,C}/at-400000.json and the
+   two independent mirrors under backup. The earlier 20000 points and
+   the final 400000 points are per cell. Use `freeze.py A/20000 A/400000`
+   from tools/master/v5 only for **missing** exports. Never overwrite
+   a frozen book. Verify all six with `test_play.py`.
+2. The evaluation package contains opponent modules. It is separate
+   from both the trainer and the standalone player. For a fresh experiment
+   `development.py pack` reads the pinned M4 tag. Existing job manifests
+   require their exact original package. Preserve it on any interruption.
+   Build new experiments into a new data directory. Do not replace an
+   existing package to work around a changed manifest.
+3. Run `development.py KIND --width 12` for debug, effect, qualify,
+   table, equal, locate and local separately. The scheduler forces one
+   worker for all timed runs. Run `match_report.py dev-KIND-400000-screen`
+   per kind, then `screen.py`. Each match keeps the full rotation chips,
+   first-deal checksums, decisions and per-action timing locally. All
+   statistics require complete checksummed shards.
+4. Run `banks.py KIND --width 12` for bank, coverage, hidden, latency and
+   ablate in order. Run `diagnostics.py forecast --width 12`,
+   `challenge.py --width 12` and `cost.py pilot`. The cost-only pack
+   records E3's primary misses in both arms. An earlier probe stopped
+   on a legitimate E3 fallback. Its shards were excluded in full.
+5. For the original ten-point cost sample use
+   `diagnostics.py risk --width 12 --limit 1`. The full pricing command
+   is `python3 tools/master/v5/pricing.py run --width 12`. It verifies the
+   original jobs and links their results once. Reissuing the same command
+   resumes only missing work within the authorized window. Read
+   `pricing.py progress` at any time. The risk queue stops eight hours
+   before the hard end. Requests and unfinished parts without seals
+   cannot earn credit. Use `pricing.py report` when the queue is free.
+   Then `cost.py report` combines measurements with the 19-test plan.
+
+[Prospective design](prospective.json), [synthetic validation](synthetic.json)
+and [cost estimates](cost-proxy.json) are preparation only. The sample
+prefixes are planning estimates from disclosed opponents. The round number,
+independent family C, unseen lineups D, candidate and authorization are
+unresolved. The code accepts no formal deck file and starts no formal match.
