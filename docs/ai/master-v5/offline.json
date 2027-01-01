@@ -1,0 +1,627 @@
+{
+  "models": {
+    "A-20000": {
+      "counts": {
+        "2-100": {
+          "coarse": 0,
+          "conflict": 11,
+          "fine": 364,
+          "middle": 0,
+          "single_child": 533,
+          "strict": 79,
+          "unstable": 374
+        },
+        "2-50": {
+          "coarse": 0,
+          "conflict": 10,
+          "fine": 367,
+          "middle": 0,
+          "single_child": 515,
+          "strict": 80,
+          "unstable": 404
+        },
+        "3-100": {
+          "coarse": 0,
+          "conflict": 1,
+          "fine": 208,
+          "middle": 0,
+          "single_child": 384,
+          "strict": 24,
+          "unstable": 186
+        },
+        "3-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 221,
+          "middle": 0,
+          "single_child": 415,
+          "strict": 18,
+          "unstable": 144
+        },
+        "4-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 142,
+          "middle": 0,
+          "single_child": 173,
+          "strict": 0,
+          "unstable": 104
+        },
+        "4-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 128,
+          "middle": 0,
+          "single_child": 150,
+          "strict": 1,
+          "unstable": 122
+        },
+        "5-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 100,
+          "middle": 0,
+          "single_child": 112,
+          "strict": 0,
+          "unstable": 68
+        },
+        "5-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 101,
+          "middle": 0,
+          "single_child": 121,
+          "strict": 0,
+          "unstable": 63
+        },
+        "6-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 84,
+          "middle": 0,
+          "single_child": 97,
+          "strict": 0,
+          "unstable": 47
+        },
+        "6-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 88,
+          "middle": 0,
+          "single_child": 110,
+          "strict": 0,
+          "unstable": 43
+        }
+      },
+      "deals": {
+        "4-50": "11379c6ddd10fc3b4638655ab343d362d41a3e4fc19aab1d47ad7404bceeac8b"
+      },
+      "sha": "c6eb59af0ec908a52bfff2131d41f067bc2a3676950e92c51b49136e0fe14fd1",
+      "version": "162f4fe974cad7d52ba484c70ebef5cfdf2254485dbc55258357d1d2ea27dc27"
+    },
+    "A-400000": {
+      "counts": {
+        "2-100": {
+          "coarse": 1289,
+          "conflict": 354,
+          "fine": 4903,
+          "middle": 1155,
+          "single_child": 4030,
+          "strict": 623,
+          "unstable": 505
+        },
+        "2-50": {
+          "coarse": 1327,
+          "conflict": 345,
+          "fine": 4747,
+          "middle": 976,
+          "single_child": 4002,
+          "strict": 613,
+          "unstable": 434
+        },
+        "3-100": {
+          "coarse": 1608,
+          "conflict": 269,
+          "fine": 3701,
+          "middle": 616,
+          "single_child": 3709,
+          "strict": 375,
+          "unstable": 597
+        },
+        "3-50": {
+          "coarse": 1726,
+          "conflict": 265,
+          "fine": 3767,
+          "middle": 574,
+          "single_child": 3686,
+          "strict": 381,
+          "unstable": 568
+        },
+        "4-100": {
+          "coarse": 1658,
+          "conflict": 139,
+          "fine": 2146,
+          "middle": 273,
+          "single_child": 2253,
+          "strict": 324,
+          "unstable": 756
+        },
+        "4-50": {
+          "coarse": 1590,
+          "conflict": 115,
+          "fine": 2027,
+          "middle": 247,
+          "single_child": 2094,
+          "strict": 312,
+          "unstable": 816
+        },
+        "5-100": {
+          "coarse": 1219,
+          "conflict": 55,
+          "fine": 1414,
+          "middle": 88,
+          "single_child": 1623,
+          "strict": 255,
+          "unstable": 820
+        },
+        "5-50": {
+          "coarse": 1247,
+          "conflict": 50,
+          "fine": 1310,
+          "middle": 94,
+          "single_child": 1525,
+          "strict": 239,
+          "unstable": 739
+        },
+        "6-100": {
+          "coarse": 825,
+          "conflict": 32,
+          "fine": 1007,
+          "middle": 26,
+          "single_child": 1104,
+          "strict": 198,
+          "unstable": 670
+        },
+        "6-50": {
+          "coarse": 802,
+          "conflict": 23,
+          "fine": 997,
+          "middle": 19,
+          "single_child": 1108,
+          "strict": 197,
+          "unstable": 788
+        }
+      },
+      "deals": {
+        "2-100": "953304f6457a007d4e96d293a0710658e34ae593dbd8b8c565d530f3e2ebdebf",
+        "2-50": "41d7036c2a0701a60aa2027aae3ebc51f4c79eef15ef9ead22729a014d055eb2",
+        "3-100": "dc510220aa026393f83350c0abd22d15d62110fb0f0f50a15945a264fc5aaa93",
+        "3-50": "646dc16456a2b4c824bdbe9dfcf2e29fba80dc638401c4dc871acfb17855c83a",
+        "4-100": "8f7f000bee6d44f694ba8f41573f8da7df28efcf6b2b6500cca88ff71b9bd3eb",
+        "4-50": "611bcd88db150c89174fcec3977b75de5a686fa85184daa6db3e32b77089c72d",
+        "5-100": "802bd7803cd8730b5cfa9740cf7f4cc59f653305b439d0d7918baa6d168687d3",
+        "5-50": "cd5199252941c121f8bbbe3851776a3101bf145bc49b09cd3279704b372306bd",
+        "6-100": "0994d51381a3b1e465e0072ec2b7e963ddd5954c498d22f400899d5c978a0d23",
+        "6-50": "3ecaabc324e73c909813273abb15b5b009d33d3183e1f019db0cb33c3e871356"
+      },
+      "sha": "5c74bb94eefab091755f425eab845cf6dc9129baeceaa22755bfdccb8cd3ac52",
+      "version": "17354cb4936aa3d513ab706465c591f613b8b9f5ed576c1d9159022a021261a8"
+    },
+    "B-20000": {
+      "counts": {
+        "2-100": {
+          "coarse": 0,
+          "conflict": 12,
+          "fine": 343,
+          "middle": 0,
+          "single_child": 497,
+          "strict": 80,
+          "unstable": 435
+        },
+        "2-50": {
+          "coarse": 0,
+          "conflict": 12,
+          "fine": 353,
+          "middle": 0,
+          "single_child": 495,
+          "strict": 81,
+          "unstable": 380
+        },
+        "3-100": {
+          "coarse": 0,
+          "conflict": 1,
+          "fine": 185,
+          "middle": 0,
+          "single_child": 356,
+          "strict": 25,
+          "unstable": 170
+        },
+        "3-50": {
+          "coarse": 0,
+          "conflict": 1,
+          "fine": 209,
+          "middle": 0,
+          "single_child": 384,
+          "strict": 28,
+          "unstable": 176
+        },
+        "4-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 134,
+          "middle": 0,
+          "single_child": 161,
+          "strict": 2,
+          "unstable": 104
+        },
+        "4-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 137,
+          "middle": 0,
+          "single_child": 175,
+          "strict": 0,
+          "unstable": 103
+        },
+        "5-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 104,
+          "middle": 0,
+          "single_child": 121,
+          "strict": 0,
+          "unstable": 61
+        },
+        "5-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 103,
+          "middle": 0,
+          "single_child": 124,
+          "strict": 0,
+          "unstable": 68
+        },
+        "6-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 89,
+          "middle": 0,
+          "single_child": 108,
+          "strict": 0,
+          "unstable": 52
+        },
+        "6-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 91,
+          "middle": 0,
+          "single_child": 115,
+          "strict": 0,
+          "unstable": 45
+        }
+      },
+      "deals": {
+        "4-50": "c56b0fdac000859ba90f55f8159d639c8f8441d32d691487c0bd8c5a5dc2d29d"
+      },
+      "sha": "05afb1ee1b2cc307f0be05ea777726af0bb67cc2dd260a5845a431d52c7c8b02",
+      "version": "f951585fecd8985845220c489a30ef129dacf9d608a7bca2fb3a9c36127808a0"
+    },
+    "B-400000": {
+      "counts": {
+        "2-100": {
+          "coarse": 1287,
+          "conflict": 388,
+          "fine": 5136,
+          "middle": 1146,
+          "single_child": 4212,
+          "strict": 664,
+          "unstable": 530
+        },
+        "2-50": {
+          "coarse": 1394,
+          "conflict": 349,
+          "fine": 4766,
+          "middle": 1021,
+          "single_child": 3955,
+          "strict": 660,
+          "unstable": 448
+        },
+        "3-100": {
+          "coarse": 1662,
+          "conflict": 262,
+          "fine": 3635,
+          "middle": 581,
+          "single_child": 3648,
+          "strict": 404,
+          "unstable": 525
+        },
+        "3-50": {
+          "coarse": 1700,
+          "conflict": 249,
+          "fine": 3503,
+          "middle": 541,
+          "single_child": 3516,
+          "strict": 349,
+          "unstable": 635
+        },
+        "4-100": {
+          "coarse": 1579,
+          "conflict": 135,
+          "fine": 2072,
+          "middle": 268,
+          "single_child": 2173,
+          "strict": 303,
+          "unstable": 760
+        },
+        "4-50": {
+          "coarse": 1648,
+          "conflict": 133,
+          "fine": 2192,
+          "middle": 287,
+          "single_child": 2268,
+          "strict": 318,
+          "unstable": 776
+        },
+        "5-100": {
+          "coarse": 1329,
+          "conflict": 62,
+          "fine": 1377,
+          "middle": 81,
+          "single_child": 1595,
+          "strict": 245,
+          "unstable": 819
+        },
+        "5-50": {
+          "coarse": 1242,
+          "conflict": 62,
+          "fine": 1342,
+          "middle": 90,
+          "single_child": 1565,
+          "strict": 232,
+          "unstable": 752
+        },
+        "6-100": {
+          "coarse": 801,
+          "conflict": 33,
+          "fine": 1043,
+          "middle": 23,
+          "single_child": 1152,
+          "strict": 205,
+          "unstable": 692
+        },
+        "6-50": {
+          "coarse": 795,
+          "conflict": 23,
+          "fine": 1042,
+          "middle": 19,
+          "single_child": 1169,
+          "strict": 193,
+          "unstable": 725
+        }
+      },
+      "deals": {
+        "2-100": "920fec036d16b51d1a486b3ef8836253f8cab64649edaa69d1461565992e0d9f",
+        "2-50": "41d7036c2a0701a60aa2027aae3ebc51f4c79eef15ef9ead22729a014d055eb2",
+        "3-100": "207a5d56767ee90e0d653ac2be31f665f981a91243d2fd77174019c2670f9c6e",
+        "3-50": "821926eb242e20ec797aa70718c99f706f285cd6d957b27a2395f5d373455a90",
+        "4-100": "f4ee2bc2e205f1ae057b715d246adccc552fd4220f1e53519bbb811bd8ce2aa4",
+        "4-50": "f4ee2bc2e205f1ae057b715d246adccc552fd4220f1e53519bbb811bd8ce2aa4",
+        "5-100": "dc4fe66a729362d56007b880719b2703106b0417e8920f5edc059090442effb8",
+        "5-50": "08ed33bbe130446f342e96c3cff6c25dd2d3d85c4c77130bd011b05b0ce28cf9",
+        "6-100": "b6f9133b0357b12de59431681f770bf668b2f48993fc4357d9a1568ec283792a",
+        "6-50": "8f4607a8e0c0da8fbf0dcae6b35023a594eed250bab1fd4b81afd18b14b13c35"
+      },
+      "sha": "46c00f4bf8b2e117f4b26c2bdf6cae7f92490176ebdae77338d9c0670f79cf6f",
+      "version": "3fd7fa7783427d65c4735e46d14e7e9f4b1a238a85f282d0061d0802b4357860"
+    },
+    "C-20000": {
+      "counts": {
+        "2-100": {
+          "coarse": 0,
+          "conflict": 11,
+          "fine": 383,
+          "middle": 0,
+          "single_child": 549,
+          "strict": 81,
+          "unstable": 396
+        },
+        "2-50": {
+          "coarse": 0,
+          "conflict": 9,
+          "fine": 385,
+          "middle": 0,
+          "single_child": 550,
+          "strict": 81,
+          "unstable": 391
+        },
+        "3-100": {
+          "coarse": 0,
+          "conflict": 1,
+          "fine": 206,
+          "middle": 0,
+          "single_child": 394,
+          "strict": 26,
+          "unstable": 175
+        },
+        "3-50": {
+          "coarse": 0,
+          "conflict": 1,
+          "fine": 225,
+          "middle": 0,
+          "single_child": 413,
+          "strict": 27,
+          "unstable": 156
+        },
+        "4-100": {
+          "coarse": 0,
+          "conflict": 1,
+          "fine": 140,
+          "middle": 0,
+          "single_child": 166,
+          "strict": 0,
+          "unstable": 117
+        },
+        "4-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 130,
+          "middle": 0,
+          "single_child": 155,
+          "strict": 0,
+          "unstable": 106
+        },
+        "5-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 100,
+          "middle": 0,
+          "single_child": 112,
+          "strict": 0,
+          "unstable": 63
+        },
+        "5-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 103,
+          "middle": 0,
+          "single_child": 116,
+          "strict": 0,
+          "unstable": 66
+        },
+        "6-100": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 89,
+          "middle": 0,
+          "single_child": 109,
+          "strict": 0,
+          "unstable": 50
+        },
+        "6-50": {
+          "coarse": 0,
+          "conflict": 0,
+          "fine": 86,
+          "middle": 0,
+          "single_child": 96,
+          "strict": 0,
+          "unstable": 63
+        }
+      },
+      "deals": {
+        "4-50": "0ffc9f19dade89f5f011169fd0e88ea6d3b2c1d03c8cd5bada85adddf0045ba8"
+      },
+      "sha": "3ffe7eb377cdae80de5737e5361e05f2a558f787335299dfb544c4e0b916da51",
+      "version": "7e591f057309f56bc04372ed0d88d46d0546a30cee3bdfc7ee65060572bdd52a"
+    },
+    "C-400000": {
+      "counts": {
+        "2-100": {
+          "coarse": 1316,
+          "conflict": 371,
+          "fine": 5153,
+          "middle": 1132,
+          "single_child": 4224,
+          "strict": 664,
+          "unstable": 561
+        },
+        "2-50": {
+          "coarse": 1383,
+          "conflict": 371,
+          "fine": 5100,
+          "middle": 1072,
+          "single_child": 4263,
+          "strict": 696,
+          "unstable": 503
+        },
+        "3-100": {
+          "coarse": 1675,
+          "conflict": 272,
+          "fine": 3808,
+          "middle": 588,
+          "single_child": 3800,
+          "strict": 428,
+          "unstable": 634
+        },
+        "3-50": {
+          "coarse": 1757,
+          "conflict": 274,
+          "fine": 3657,
+          "middle": 597,
+          "single_child": 3632,
+          "strict": 383,
+          "unstable": 607
+        },
+        "4-100": {
+          "coarse": 1616,
+          "conflict": 130,
+          "fine": 2114,
+          "middle": 317,
+          "single_child": 2178,
+          "strict": 315,
+          "unstable": 770
+        },
+        "4-50": {
+          "coarse": 1595,
+          "conflict": 149,
+          "fine": 2147,
+          "middle": 282,
+          "single_child": 2236,
+          "strict": 308,
+          "unstable": 788
+        },
+        "5-100": {
+          "coarse": 1279,
+          "conflict": 48,
+          "fine": 1303,
+          "middle": 98,
+          "single_child": 1515,
+          "strict": 231,
+          "unstable": 793
+        },
+        "5-50": {
+          "coarse": 1198,
+          "conflict": 55,
+          "fine": 1312,
+          "middle": 92,
+          "single_child": 1515,
+          "strict": 219,
+          "unstable": 740
+        },
+        "6-100": {
+          "coarse": 825,
+          "conflict": 20,
+          "fine": 991,
+          "middle": 25,
+          "single_child": 1091,
+          "strict": 199,
+          "unstable": 728
+        },
+        "6-50": {
+          "coarse": 763,
+          "conflict": 37,
+          "fine": 1000,
+          "middle": 22,
+          "single_child": 1095,
+          "strict": 207,
+          "unstable": 757
+        }
+      },
+      "deals": {
+        "2-100": "ef124b7ff9dd086228e0aafb0441b4cc95359bac267464dfa82598a0af819ee0",
+        "2-50": "03f5703379b2ccb4a6c423b9a9c2371b2717563f27626bdd3c2953eab6906acc",
+        "3-100": "207a5d56767ee90e0d653ac2be31f665f981a91243d2fd77174019c2670f9c6e",
+        "3-50": "731311f2d8ba4791aa1416578d7255bc6032ddfd1d6968f106841ed2ac3637fe",
+        "4-100": "f4ee2bc2e205f1ae057b715d246adccc552fd4220f1e53519bbb811bd8ce2aa4",
+        "4-50": "f39f1cc603a546f1e3a59ae6a7aab7db493c8639ccf84b4f6969d362c197107b",
+        "5-100": "617cd87113753f6ed76ffa8d911add500b02a7275699d8ddbc844714faa807b5",
+        "5-50": "08ed33bbe130446f342e96c3cff6c25dd2d3d85c4c77130bd011b05b0ce28cf9",
+        "6-100": "5d5571d720a3163205ebee2ce02719018575cea9f753d9bfc82e3cf3163289e5",
+        "6-50": "82f9a85121fdad320bc616e80f915f452c8c6457b5736a74418447e8ccb8315b"
+      },
+      "sha": "734e1e25c27fc15fcb430fd56375f361f0fdaea1b7d45ff2951e6ee45d3c1928",
+      "version": "91b5745706235630cfbf57cbd453761b448db41cd4570986ba9ee5670132bf4c"
+    }
+  },
+  "pack": "06fce0bb253a489c887500058dd9bc22e252c024e318fb3be0c95658852081dc",
+  "runtime": "6135ad137facbb26cd73a5f7f7d541d334a84fc81650e870ef075cdd14a129cd"
+}

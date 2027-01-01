@@ -1,0 +1,3394 @@
+{
+  "2-100/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 844.0,
+          "fine": 5905.0,
+          "middle": 45.0,
+          "search": 2900.0
+        },
+        "fine": 0.6091396740251702,
+        "lost_strict_support": 341.0,
+        "n": 3000,
+        "new_risk_weight": 2283.0,
+        "outside_inventory": 0.4269651330720033,
+        "supplement": 1363,
+        "table": 0.7008458840519909,
+        "weight": 9694.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 105,
+          "fine": 60,
+          "search": 835
+        },
+        "fine": 0.06,
+        "lost_strict_support": 134,
+        "n": 1000,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.719,
+        "supplement": 0,
+        "table": 0.165,
+        "weight": 1000
+      },
+      "flop": {
+        "counts": {
+          "coarse": 99.0,
+          "fine": 927.0,
+          "middle": 45.0,
+          "search": 1005.0
+        },
+        "fine": 0.44653179190751446,
+        "lost_strict_support": 183.0,
+        "n": 317,
+        "new_risk_weight": 339.0,
+        "outside_inventory": 0.6767822736030829,
+        "supplement": 268,
+        "table": 0.5158959537572254,
+        "weight": 2076.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 453.0,
+          "fine": 948.0,
+          "middle": 45.0,
+          "search": 1715.0
+        },
+        "fine": 0.2999050933248972,
+        "lost_strict_support": 206.0,
+        "n": 439,
+        "new_risk_weight": 668.0,
+        "outside_inventory": 0.7877254033533692,
+        "supplement": 1183,
+        "table": 0.45745017399557103,
+        "weight": 3161.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 391.0,
+          "fine": 4957.0,
+          "search": 1185.0
+        },
+        "fine": 0.7587632022041941,
+        "lost_strict_support": 135.0,
+        "n": 2561,
+        "new_risk_weight": 1615.0,
+        "outside_inventory": 0.2524108372876167,
+        "supplement": 180,
+        "table": 0.8186131945507424,
+        "weight": 6533.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 121.0,
+          "search": 131.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 23,
+        "new_risk_weight": 75.0,
+        "outside_inventory": 1.0,
+        "supplement": 482,
+        "table": 0.4801587301587302,
+        "weight": 252.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 233.0,
+          "fine": 21.0,
+          "search": 579.0
+        },
+        "fine": 0.025210084033613446,
+        "lost_strict_support": 23.0,
+        "n": 99,
+        "new_risk_weight": 254.0,
+        "outside_inventory": 1.0,
+        "supplement": 433,
+        "table": 0.304921968787515,
+        "weight": 833.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "2-100/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 665.0,
+          "fine": 6127.0,
+          "middle": 20.0,
+          "search": 2882.0
+        },
+        "fine": 0.6320404373839489,
+        "lost_strict_support": 327.0,
+        "n": 3000,
+        "new_risk_weight": 2233.0,
+        "outside_inventory": 0.4269651330720033,
+        "supplement": 1363,
+        "table": 0.7027027027027027,
+        "weight": 9694.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 116,
+          "fine": 61,
+          "search": 823
+        },
+        "fine": 0.061,
+        "lost_strict_support": 127,
+        "n": 1000,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.719,
+        "supplement": 0,
+        "table": 0.177,
+        "weight": 1000
+      },
+      "flop": {
+        "counts": {
+          "coarse": 109.0,
+          "fine": 888.0,
+          "middle": 16.0,
+          "search": 1063.0
+        },
+        "fine": 0.4277456647398844,
+        "lost_strict_support": 164.0,
+        "n": 317,
+        "new_risk_weight": 275.0,
+        "outside_inventory": 0.6767822736030829,
+        "supplement": 268,
+        "table": 0.48795761078998073,
+        "weight": 2076.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 399.0,
+          "fine": 974.0,
+          "middle": 16.0,
+          "search": 1772.0
+        },
+        "fine": 0.30813033850047455,
+        "lost_strict_support": 189.0,
+        "n": 439,
+        "new_risk_weight": 658.0,
+        "outside_inventory": 0.7877254033533692,
+        "supplement": 1183,
+        "table": 0.43941790572603606,
+        "weight": 3161.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 266.0,
+          "fine": 5153.0,
+          "middle": 4.0,
+          "search": 1110.0
+        },
+        "fine": 0.7887647328945354,
+        "lost_strict_support": 138.0,
+        "n": 2561,
+        "new_risk_weight": 1575.0,
+        "outside_inventory": 0.2524108372876167,
+        "supplement": 180,
+        "table": 0.830093372110822,
+        "weight": 6533.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 119.0,
+          "search": 133.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 9.0,
+        "n": 23,
+        "new_risk_weight": 84.0,
+        "outside_inventory": 1.0,
+        "supplement": 482,
+        "table": 0.4722222222222222,
+        "weight": 252.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 171.0,
+          "fine": 86.0,
+          "search": 576.0
+        },
+        "fine": 0.10324129651860744,
+        "lost_strict_support": 16.0,
+        "n": 99,
+        "new_risk_weight": 299.0,
+        "outside_inventory": 1.0,
+        "supplement": 433,
+        "table": 0.3085234093637455,
+        "weight": 833.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "2-100/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 832.0,
+          "fine": 5990.0,
+          "middle": 7.0,
+          "search": 2865.0
+        },
+        "fine": 0.6179079843201981,
+        "lost_strict_support": 296.0,
+        "n": 3000,
+        "new_risk_weight": 2227.0,
+        "outside_inventory": 0.4269651330720033,
+        "supplement": 1363,
+        "table": 0.7044563647617083,
+        "weight": 9694.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 115,
+          "fine": 54,
+          "search": 831
+        },
+        "fine": 0.054,
+        "lost_strict_support": 135,
+        "n": 1000,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.719,
+        "supplement": 0,
+        "table": 0.169,
+        "weight": 1000
+      },
+      "flop": {
+        "counts": {
+          "coarse": 110.0,
+          "fine": 923.0,
+          "middle": 7.0,
+          "search": 1036.0
+        },
+        "fine": 0.44460500963391136,
+        "lost_strict_support": 140.0,
+        "n": 317,
+        "new_risk_weight": 339.0,
+        "outside_inventory": 0.6767822736030829,
+        "supplement": 268,
+        "table": 0.5009633911368016,
+        "weight": 2076.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 463.0,
+          "fine": 963.0,
+          "middle": 7.0,
+          "search": 1728.0
+        },
+        "fine": 0.304650427080038,
+        "lost_strict_support": 140.0,
+        "n": 439,
+        "new_risk_weight": 710.0,
+        "outside_inventory": 0.7877254033533692,
+        "supplement": 1183,
+        "table": 0.45333755140778237,
+        "weight": 3161.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 369.0,
+          "fine": 5027.0,
+          "search": 1137.0
+        },
+        "fine": 0.7694780345936018,
+        "lost_strict_support": 156.0,
+        "n": 2561,
+        "new_risk_weight": 1517.0,
+        "outside_inventory": 0.2524108372876167,
+        "supplement": 180,
+        "table": 0.8259605081891933,
+        "weight": 6533.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 134.0,
+          "search": 118.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 23,
+        "new_risk_weight": 75.0,
+        "outside_inventory": 1.0,
+        "supplement": 482,
+        "table": 0.5317460317460317,
+        "weight": 252.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 219.0,
+          "fine": 40.0,
+          "search": 574.0
+        },
+        "fine": 0.04801920768307323,
+        "lost_strict_support": 0,
+        "n": 99,
+        "new_risk_weight": 296.0,
+        "outside_inventory": 1.0,
+        "supplement": 433,
+        "table": 0.31092436974789917,
+        "weight": 833.0
+      }
+    },
+    "p90": [
+      1,
+      1.0
+    ],
+    "passed": false
+  },
+  "2-50/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 606.0,
+          "fine": 5735.0,
+          "middle": 25.0,
+          "search": 2669.0
+        },
+        "fine": 0.6347537354731599,
+        "lost_strict_support": 186.0,
+        "n": 3000,
+        "new_risk_weight": 2249.0,
+        "outside_inventory": 0.4309905921416713,
+        "supplement": 1451,
+        "table": 0.7045932484781405,
+        "weight": 9035.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 102,
+          "fine": 43,
+          "search": 855
+        },
+        "fine": 0.043,
+        "lost_strict_support": 135,
+        "n": 1000,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.714,
+        "supplement": 0,
+        "table": 0.145,
+        "weight": 1000
+      },
+      "flop": {
+        "counts": {
+          "coarse": 124.0,
+          "fine": 816.0,
+          "middle": 18.0,
+          "search": 979.0
+        },
+        "fine": 0.4212700051626226,
+        "lost_strict_support": 80.0,
+        "n": 297,
+        "new_risk_weight": 389.0,
+        "outside_inventory": 0.7351574599896747,
+        "supplement": 295,
+        "table": 0.4945792462570986,
+        "weight": 1937.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 335.0,
+          "fine": 875.0,
+          "middle": 25.0,
+          "search": 1678.0
+        },
+        "fine": 0.30037761757638176,
+        "lost_strict_support": 90.0,
+        "n": 406,
+        "new_risk_weight": 690.0,
+        "outside_inventory": 0.82389289392379,
+        "supplement": 1217,
+        "table": 0.4239615516649502,
+        "weight": 2913.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 271.0,
+          "fine": 4860.0,
+          "search": 991.0
+        },
+        "fine": 0.7938582162691931,
+        "lost_strict_support": 96.0,
+        "n": 2594,
+        "new_risk_weight": 1559.0,
+        "outside_inventory": 0.24403789611238158,
+        "supplement": 234,
+        "table": 0.83812479581836,
+        "weight": 6122.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 46.0,
+          "search": 117.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 15,
+        "new_risk_weight": 69.0,
+        "outside_inventory": 1.0,
+        "supplement": 491,
+        "table": 0.2822085889570552,
+        "weight": 163.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 165.0,
+          "fine": 59.0,
+          "middle": 7.0,
+          "search": 582.0
+        },
+        "fine": 0.07257072570725707,
+        "lost_strict_support": 10.0,
+        "n": 94,
+        "new_risk_weight": 232.0,
+        "outside_inventory": 1.0,
+        "supplement": 431,
+        "table": 0.28413284132841327,
+        "weight": 813.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "2-50/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 659.0,
+          "fine": 5849.0,
+          "middle": 77.0,
+          "search": 2450.0
+        },
+        "fine": 0.647371333702269,
+        "lost_strict_support": 201.0,
+        "n": 3000,
+        "new_risk_weight": 2368.0,
+        "outside_inventory": 0.4309905921416713,
+        "supplement": 1451,
+        "table": 0.7288323187603764,
+        "weight": 9035.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 98,
+          "fine": 56,
+          "search": 846
+        },
+        "fine": 0.056,
+        "lost_strict_support": 124,
+        "n": 1000,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.714,
+        "supplement": 0,
+        "table": 0.154,
+        "weight": 1000
+      },
+      "flop": {
+        "counts": {
+          "coarse": 127.0,
+          "fine": 767.0,
+          "middle": 62.0,
+          "search": 981.0
+        },
+        "fine": 0.3959731543624161,
+        "lost_strict_support": 80.0,
+        "n": 297,
+        "new_risk_weight": 416.0,
+        "outside_inventory": 0.7351574599896747,
+        "supplement": 295,
+        "table": 0.4935467217346412,
+        "weight": 1937.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 410.0,
+          "fine": 810.0,
+          "middle": 77.0,
+          "search": 1616.0
+        },
+        "fine": 0.2780638516992791,
+        "lost_strict_support": 98.0,
+        "n": 406,
+        "new_risk_weight": 755.0,
+        "outside_inventory": 0.82389289392379,
+        "supplement": 1217,
+        "table": 0.4452454514246481,
+        "weight": 2913.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 249.0,
+          "fine": 5039.0,
+          "search": 834.0
+        },
+        "fine": 0.8230970271153218,
+        "lost_strict_support": 103.0,
+        "n": 2594,
+        "new_risk_weight": 1613.0,
+        "outside_inventory": 0.24403789611238158,
+        "supplement": 234,
+        "table": 0.8637700098007187,
+        "weight": 6122.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 54.0,
+          "search": 109.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 15,
+        "new_risk_weight": 90.0,
+        "outside_inventory": 1.0,
+        "supplement": 491,
+        "table": 0.3312883435582822,
+        "weight": 163.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 229.0,
+          "fine": 43.0,
+          "middle": 15.0,
+          "search": 526.0
+        },
+        "fine": 0.05289052890528905,
+        "lost_strict_support": 18.0,
+        "n": 94,
+        "new_risk_weight": 249.0,
+        "outside_inventory": 1.0,
+        "supplement": 431,
+        "table": 0.35301353013530135,
+        "weight": 813.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "2-50/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 590.0,
+          "fine": 5787.0,
+          "middle": 26.0,
+          "search": 2632.0
+        },
+        "fine": 0.6405091311566131,
+        "lost_strict_support": 198.0,
+        "n": 3000,
+        "new_risk_weight": 2246.0,
+        "outside_inventory": 0.4309905921416713,
+        "supplement": 1451,
+        "table": 0.70868843386829,
+        "weight": 9035.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 92,
+          "fine": 54,
+          "search": 854
+        },
+        "fine": 0.054,
+        "lost_strict_support": 130,
+        "n": 1000,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.714,
+        "supplement": 0,
+        "table": 0.146,
+        "weight": 1000
+      },
+      "flop": {
+        "counts": {
+          "coarse": 141.0,
+          "fine": 824.0,
+          "middle": 20.0,
+          "search": 952.0
+        },
+        "fine": 0.42540010325245226,
+        "lost_strict_support": 78.0,
+        "n": 297,
+        "new_risk_weight": 381.0,
+        "outside_inventory": 0.7351574599896747,
+        "supplement": 295,
+        "table": 0.5085183273102736,
+        "weight": 1937.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 335.0,
+          "fine": 895.0,
+          "middle": 20.0,
+          "search": 1663.0
+        },
+        "fine": 0.3072433916924133,
+        "lost_strict_support": 88.0,
+        "n": 406,
+        "new_risk_weight": 737.0,
+        "outside_inventory": 0.82389289392379,
+        "supplement": 1217,
+        "table": 0.4291108822519739,
+        "weight": 2913.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 255.0,
+          "fine": 4892.0,
+          "middle": 6.0,
+          "search": 969.0
+        },
+        "fine": 0.7990852662528586,
+        "lost_strict_support": 110.0,
+        "n": 2594,
+        "new_risk_weight": 1509.0,
+        "outside_inventory": 0.24403789611238158,
+        "supplement": 234,
+        "table": 0.84171839268213,
+        "weight": 6122.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 45.0,
+          "search": 118.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 15,
+        "new_risk_weight": 101.0,
+        "outside_inventory": 1.0,
+        "supplement": 491,
+        "table": 0.27607361963190186,
+        "weight": 163.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 149.0,
+          "fine": 71.0,
+          "search": 593.0
+        },
+        "fine": 0.08733087330873308,
+        "lost_strict_support": 10.0,
+        "n": 94,
+        "new_risk_weight": 255.0,
+        "outside_inventory": 1.0,
+        "supplement": 431,
+        "table": 0.27060270602706027,
+        "weight": 813.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "3-100/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1514.0,
+          "fine": 6565.0,
+          "middle": 66.0,
+          "search": 7467.0
+        },
+        "fine": 0.42050986420702025,
+        "lost_strict_support": 417.0,
+        "n": 3000,
+        "new_risk_weight": 2946.0,
+        "outside_inventory": 0.6094030233153984,
+        "supplement": 1152,
+        "table": 0.5217140661029976,
+        "weight": 15612.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 36,
+          "fine": 336,
+          "search": 1294
+        },
+        "fine": 0.20168067226890757,
+        "lost_strict_support": 70,
+        "n": 1666,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.6956782713085234,
+        "supplement": 0,
+        "table": 0.22328931572629052,
+        "weight": 1666
+      },
+      "flop": {
+        "counts": {
+          "coarse": 159.0,
+          "fine": 433.0,
+          "middle": 66.0,
+          "search": 1594.0
+        },
+        "fine": 0.1922735346358792,
+        "lost_strict_support": 94.0,
+        "n": 274,
+        "new_risk_weight": 377.0,
+        "outside_inventory": 0.9209591474245116,
+        "supplement": 226,
+        "table": 0.2921847246891652,
+        "weight": 2252.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 304.0,
+          "fine": 433.0,
+          "middle": 66.0,
+          "search": 2231.0
+        },
+        "fine": 0.14271588661832565,
+        "lost_strict_support": 134.0,
+        "n": 348,
+        "new_risk_weight": 546.0,
+        "outside_inventory": 0.9413315754779169,
+        "supplement": 1152,
+        "table": 0.26466710613052075,
+        "weight": 3034.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1210.0,
+          "fine": 6132.0,
+          "search": 5236.0
+        },
+        "fine": 0.48751788837653043,
+        "lost_strict_support": 283.0,
+        "n": 2652,
+        "new_risk_weight": 2400.0,
+        "outside_inventory": 0.5293369375099379,
+        "supplement": 0,
+        "table": 0.583717602162506,
+        "weight": 12578.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 25.0,
+          "search": 124.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 11.0,
+        "n": 12,
+        "new_risk_weight": 24.0,
+        "outside_inventory": 1.0,
+        "supplement": 488,
+        "table": 0.16778523489932887,
+        "weight": 149.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 120.0,
+          "search": 513.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 29.0,
+        "n": 62,
+        "new_risk_weight": 145.0,
+        "outside_inventory": 1.0,
+        "supplement": 438,
+        "table": 0.1895734597156398,
+        "weight": 633.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "3-100/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1536.0,
+          "fine": 6521.0,
+          "middle": 27.0,
+          "search": 7528.0
+        },
+        "fine": 0.41769151934409426,
+        "lost_strict_support": 428.0,
+        "n": 3000,
+        "new_risk_weight": 3083.0,
+        "outside_inventory": 0.6094030233153984,
+        "supplement": 1152,
+        "table": 0.5178068152703049,
+        "weight": 15612.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 42,
+          "fine": 338,
+          "search": 1286
+        },
+        "fine": 0.2028811524609844,
+        "lost_strict_support": 73,
+        "n": 1666,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.6956782713085234,
+        "supplement": 0,
+        "table": 0.22809123649459784,
+        "weight": 1666
+      },
+      "flop": {
+        "counts": {
+          "coarse": 185.0,
+          "fine": 380.0,
+          "middle": 27.0,
+          "search": 1660.0
+        },
+        "fine": 0.16873889875666073,
+        "lost_strict_support": 64.0,
+        "n": 274,
+        "new_risk_weight": 440.0,
+        "outside_inventory": 0.9209591474245116,
+        "supplement": 226,
+        "table": 0.26287744227353466,
+        "weight": 2252.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 300.0,
+          "fine": 380.0,
+          "middle": 27.0,
+          "search": 2327.0
+        },
+        "fine": 0.12524719841793014,
+        "lost_strict_support": 89.0,
+        "n": 348,
+        "new_risk_weight": 616.0,
+        "outside_inventory": 0.9413315754779169,
+        "supplement": 1152,
+        "table": 0.23302570863546473,
+        "weight": 3034.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1236.0,
+          "fine": 6141.0,
+          "search": 5201.0
+        },
+        "fine": 0.48823342343774845,
+        "lost_strict_support": 339.0,
+        "n": 2652,
+        "new_risk_weight": 2467.0,
+        "outside_inventory": 0.5293369375099379,
+        "supplement": 0,
+        "table": 0.5865002385116871,
+        "weight": 12578.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 34.0,
+          "search": 115.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 12,
+        "new_risk_weight": 49.0,
+        "outside_inventory": 1.0,
+        "supplement": 488,
+        "table": 0.22818791946308725,
+        "weight": 149.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 81.0,
+          "search": 552.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 25.0,
+        "n": 62,
+        "new_risk_weight": 127.0,
+        "outside_inventory": 1.0,
+        "supplement": 438,
+        "table": 0.12796208530805686,
+        "weight": 633.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "3-100/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1596.0,
+          "fine": 6683.0,
+          "middle": 50.0,
+          "search": 7283.0
+        },
+        "fine": 0.42806815270304893,
+        "lost_strict_support": 373.0,
+        "n": 3000,
+        "new_risk_weight": 2994.0,
+        "outside_inventory": 0.6094030233153984,
+        "supplement": 1152,
+        "table": 0.5334998718934153,
+        "weight": 15612.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 55,
+          "fine": 335,
+          "search": 1276
+        },
+        "fine": 0.20108043217286914,
+        "lost_strict_support": 66,
+        "n": 1666,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.6956782713085234,
+        "supplement": 0,
+        "table": 0.234093637454982,
+        "weight": 1666
+      },
+      "flop": {
+        "counts": {
+          "coarse": 260.0,
+          "fine": 378.0,
+          "middle": 50.0,
+          "search": 1564.0
+        },
+        "fine": 0.16785079928952043,
+        "lost_strict_support": 48.0,
+        "n": 274,
+        "new_risk_weight": 481.0,
+        "outside_inventory": 0.9209591474245116,
+        "supplement": 226,
+        "table": 0.30550621669627,
+        "weight": 2252.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 340.0,
+          "fine": 378.0,
+          "middle": 50.0,
+          "search": 2266.0
+        },
+        "fine": 0.12458800263678313,
+        "lost_strict_support": 87.0,
+        "n": 348,
+        "new_risk_weight": 638.0,
+        "outside_inventory": 0.9413315754779169,
+        "supplement": 1152,
+        "table": 0.25313117996044826,
+        "weight": 3034.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1256.0,
+          "fine": 6305.0,
+          "search": 5017.0
+        },
+        "fine": 0.5012720623310543,
+        "lost_strict_support": 286.0,
+        "n": 2652,
+        "new_risk_weight": 2356.0,
+        "outside_inventory": 0.5293369375099379,
+        "supplement": 0,
+        "table": 0.6011289553188106,
+        "weight": 12578.0
+      },
+      "river": {
+        "counts": {
+          "search": 149.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 11.0,
+        "n": 12,
+        "new_risk_weight": 26.0,
+        "outside_inventory": 1.0,
+        "supplement": 488,
+        "table": 0.0,
+        "weight": 149.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 80.0,
+          "search": 553.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 28.0,
+        "n": 62,
+        "new_risk_weight": 131.0,
+        "outside_inventory": 1.0,
+        "supplement": 438,
+        "table": 0.1263823064770932,
+        "weight": 633.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "3-50/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1425.0,
+          "fine": 6604.0,
+          "middle": 72.0,
+          "search": 6753.0
+        },
+        "fine": 0.44459404874107983,
+        "lost_strict_support": 266.0,
+        "n": 3000,
+        "new_risk_weight": 3155.0,
+        "outside_inventory": 0.5716305372290292,
+        "supplement": 1171,
+        "table": 0.5453749831695166,
+        "weight": 14854.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 33,
+          "fine": 310,
+          "search": 1241
+        },
+        "fine": 0.19570707070707072,
+        "lost_strict_support": 47,
+        "n": 1584,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.6925505050505051,
+        "supplement": 0,
+        "table": 0.21654040404040403,
+        "weight": 1584
+      },
+      "flop": {
+        "counts": {
+          "coarse": 228.0,
+          "fine": 271.0,
+          "middle": 72.0,
+          "search": 1489.0
+        },
+        "fine": 0.13155339805825242,
+        "lost_strict_support": 78.0,
+        "n": 269,
+        "new_risk_weight": 447.0,
+        "outside_inventory": 0.9218446601941748,
+        "supplement": 231,
+        "table": 0.2771844660194175,
+        "weight": 2060.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 445.0,
+          "fine": 271.0,
+          "middle": 72.0,
+          "search": 1909.0
+        },
+        "fine": 0.10048201705598814,
+        "lost_strict_support": 100.0,
+        "n": 329,
+        "new_risk_weight": 671.0,
+        "outside_inventory": 0.9403040415276233,
+        "supplement": 1171,
+        "table": 0.2921764923989618,
+        "weight": 2697.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 980.0,
+          "fine": 6333.0,
+          "search": 4844.0
+        },
+        "fine": 0.5209344410627622,
+        "lost_strict_support": 166.0,
+        "n": 2671,
+        "new_risk_weight": 2484.0,
+        "outside_inventory": 0.4898412437278934,
+        "supplement": 0,
+        "table": 0.6015464341531628,
+        "weight": 12157.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 30.0,
+          "search": 97.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 11,
+        "new_risk_weight": 31.0,
+        "outside_inventory": 1.0,
+        "supplement": 489,
+        "table": 0.23622047244094488,
+        "weight": 127.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 187.0,
+          "search": 323.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 22.0,
+        "n": 49,
+        "new_risk_weight": 193.0,
+        "outside_inventory": 1.0,
+        "supplement": 451,
+        "table": 0.36666666666666664,
+        "weight": 510.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "3-50/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1270.0,
+          "fine": 6729.0,
+          "middle": 67.0,
+          "search": 6788.0
+        },
+        "fine": 0.45300929042682103,
+        "lost_strict_support": 324.0,
+        "n": 3000,
+        "new_risk_weight": 3114.0,
+        "outside_inventory": 0.5716305372290292,
+        "supplement": 1171,
+        "table": 0.5430187154975091,
+        "weight": 14854.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 25,
+          "fine": 310,
+          "search": 1249
+        },
+        "fine": 0.19570707070707072,
+        "lost_strict_support": 59,
+        "n": 1584,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.6925505050505051,
+        "supplement": 0,
+        "table": 0.21148989898989898,
+        "weight": 1584
+      },
+      "flop": {
+        "counts": {
+          "coarse": 238.0,
+          "fine": 341.0,
+          "middle": 67.0,
+          "search": 1414.0
+        },
+        "fine": 0.16553398058252428,
+        "lost_strict_support": 138.0,
+        "n": 269,
+        "new_risk_weight": 455.0,
+        "outside_inventory": 0.9218446601941748,
+        "supplement": 231,
+        "table": 0.31359223300970873,
+        "weight": 2060.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 348.0,
+          "fine": 352.0,
+          "middle": 67.0,
+          "search": 1930.0
+        },
+        "fine": 0.13051538746755653,
+        "lost_strict_support": 169.0,
+        "n": 329,
+        "new_risk_weight": 669.0,
+        "outside_inventory": 0.9403040415276233,
+        "supplement": 1171,
+        "table": 0.28439006303299963,
+        "weight": 2697.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 922.0,
+          "fine": 6377.0,
+          "search": 4858.0
+        },
+        "fine": 0.5245537550382495,
+        "lost_strict_support": 155.0,
+        "n": 2671,
+        "new_risk_weight": 2445.0,
+        "outside_inventory": 0.4898412437278934,
+        "supplement": 0,
+        "table": 0.6003948342518713,
+        "weight": 12157.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 22.0,
+          "search": 105.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 9.0,
+        "n": 11,
+        "new_risk_weight": 39.0,
+        "outside_inventory": 1.0,
+        "supplement": 489,
+        "table": 0.1732283464566929,
+        "weight": 127.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 88.0,
+          "fine": 11.0,
+          "search": 411.0
+        },
+        "fine": 0.021568627450980392,
+        "lost_strict_support": 22.0,
+        "n": 49,
+        "new_risk_weight": 175.0,
+        "outside_inventory": 1.0,
+        "supplement": 451,
+        "table": 0.19411764705882353,
+        "weight": 510.0
+      }
+    },
+    "p90": [
+      1,
+      1.0
+    ],
+    "passed": false
+  },
+  "3-50/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1408.0,
+          "fine": 6723.0,
+          "middle": 25.0,
+          "search": 6698.0
+        },
+        "fine": 0.45260535882590547,
+        "lost_strict_support": 273.0,
+        "n": 3000,
+        "new_risk_weight": 2890.0,
+        "outside_inventory": 0.5716305372290292,
+        "supplement": 1171,
+        "table": 0.5490776895112428,
+        "weight": 14854.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 31,
+          "fine": 310,
+          "search": 1243
+        },
+        "fine": 0.19570707070707072,
+        "lost_strict_support": 63,
+        "n": 1584,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.6925505050505051,
+        "supplement": 0,
+        "table": 0.2152777777777778,
+        "weight": 1584
+      },
+      "flop": {
+        "counts": {
+          "coarse": 229.0,
+          "fine": 280.0,
+          "middle": 25.0,
+          "search": 1526.0
+        },
+        "fine": 0.13592233009708737,
+        "lost_strict_support": 79.0,
+        "n": 269,
+        "new_risk_weight": 424.0,
+        "outside_inventory": 0.9218446601941748,
+        "supplement": 231,
+        "table": 0.25922330097087376,
+        "weight": 2060.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 402.0,
+          "fine": 291.0,
+          "middle": 25.0,
+          "search": 1979.0
+        },
+        "fine": 0.10789766407119021,
+        "lost_strict_support": 95.0,
+        "n": 329,
+        "new_risk_weight": 635.0,
+        "outside_inventory": 0.9403040415276233,
+        "supplement": 1171,
+        "table": 0.26622172784575454,
+        "weight": 2697.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1006.0,
+          "fine": 6432.0,
+          "search": 4719.0
+        },
+        "fine": 0.5290778975076088,
+        "lost_strict_support": 178.0,
+        "n": 2671,
+        "new_risk_weight": 2255.0,
+        "outside_inventory": 0.4898412437278934,
+        "supplement": 0,
+        "table": 0.6118285761289792,
+        "weight": 12157.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 41.0,
+          "search": 86.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 9.0,
+        "n": 11,
+        "new_risk_weight": 39.0,
+        "outside_inventory": 1.0,
+        "supplement": 489,
+        "table": 0.3228346456692913,
+        "weight": 127.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 132.0,
+          "fine": 11.0,
+          "search": 367.0
+        },
+        "fine": 0.021568627450980392,
+        "lost_strict_support": 7.0,
+        "n": 49,
+        "new_risk_weight": 172.0,
+        "outside_inventory": 1.0,
+        "supplement": 451,
+        "table": 0.2803921568627451,
+        "weight": 510.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "4-100/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 2010.0,
+          "fine": 5427.0,
+          "middle": 31.0,
+          "search": 12155.0
+        },
+        "fine": 0.2765632166335423,
+        "lost_strict_support": 759.0,
+        "n": 3000,
+        "new_risk_weight": 3358.0,
+        "outside_inventory": 0.6913825612801304,
+        "supplement": 1283,
+        "table": 0.38057381643989197,
+        "weight": 19623.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 11,
+          "fine": 288,
+          "search": 1916
+        },
+        "fine": 0.13002257336343115,
+        "lost_strict_support": 113,
+        "n": 2215,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.7778781038374718,
+        "supplement": 0,
+        "table": 0.13498871331828444,
+        "weight": 2215
+      },
+      "flop": {
+        "counts": {
+          "coarse": 132.0,
+          "fine": 41.0,
+          "middle": 20.0,
+          "search": 1518.0
+        },
+        "fine": 0.02396259497369959,
+        "lost_strict_support": 107.0,
+        "n": 176,
+        "new_risk_weight": 297.0,
+        "outside_inventory": 1.0,
+        "supplement": 324,
+        "table": 0.11279953243717125,
+        "weight": 1711.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 242.0,
+          "fine": 41.0,
+          "middle": 20.0,
+          "search": 1904.0
+        },
+        "fine": 0.018577254191209785,
+        "lost_strict_support": 133.0,
+        "n": 217,
+        "new_risk_weight": 446.0,
+        "outside_inventory": 1.0,
+        "supplement": 1283,
+        "table": 0.13729043951064793,
+        "weight": 2207.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1768.0,
+          "fine": 5386.0,
+          "middle": 11.0,
+          "search": 10251.0
+        },
+        "fine": 0.3092558566835094,
+        "lost_strict_support": 626.0,
+        "n": 2783,
+        "new_risk_weight": 2912.0,
+        "outside_inventory": 0.6522737712448323,
+        "supplement": 0,
+        "table": 0.41140330730362884,
+        "weight": 17416.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 37.0,
+          "search": 95.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 10,
+        "new_risk_weight": 58.0,
+        "outside_inventory": 1.0,
+        "supplement": 490,
+        "table": 0.2803030303030303,
+        "weight": 132.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 73.0,
+          "search": 291.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 26.0,
+        "n": 31,
+        "new_risk_weight": 91.0,
+        "outside_inventory": 1.0,
+        "supplement": 469,
+        "table": 0.20054945054945056,
+        "weight": 364.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "4-100/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 2129.0,
+          "fine": 5262.0,
+          "middle": 4.0,
+          "search": 12228.0
+        },
+        "fine": 0.26815471640421956,
+        "lost_strict_support": 648.0,
+        "n": 3000,
+        "new_risk_weight": 3639.0,
+        "outside_inventory": 0.6913825612801304,
+        "supplement": 1283,
+        "table": 0.3768536920960098,
+        "weight": 19623.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 9,
+          "fine": 291,
+          "search": 1915
+        },
+        "fine": 0.13137697516930022,
+        "lost_strict_support": 96,
+        "n": 2215,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.7778781038374718,
+        "supplement": 0,
+        "table": 0.13544018058690746,
+        "weight": 2215
+      },
+      "flop": {
+        "counts": {
+          "coarse": 166.0,
+          "fine": 38.0,
+          "search": 1507.0
+        },
+        "fine": 0.022209234365867914,
+        "lost_strict_support": 66.0,
+        "n": 176,
+        "new_risk_weight": 298.0,
+        "outside_inventory": 1.0,
+        "supplement": 324,
+        "table": 0.11922852133255406,
+        "weight": 1711.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 255.0,
+          "fine": 38.0,
+          "search": 1914.0
+        },
+        "fine": 0.017217942908926143,
+        "lost_strict_support": 89.0,
+        "n": 217,
+        "new_risk_weight": 466.0,
+        "outside_inventory": 1.0,
+        "supplement": 1283,
+        "table": 0.13275940190303578,
+        "weight": 2207.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1874.0,
+          "fine": 5224.0,
+          "middle": 4.0,
+          "search": 10314.0
+        },
+        "fine": 0.2999540652273771,
+        "lost_strict_support": 559.0,
+        "n": 2783,
+        "new_risk_weight": 3173.0,
+        "outside_inventory": 0.6522737712448323,
+        "supplement": 0,
+        "table": 0.4077859439595774,
+        "weight": 17416.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 17.0,
+          "search": 115.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 10,
+        "new_risk_weight": 73.0,
+        "outside_inventory": 1.0,
+        "supplement": 490,
+        "table": 0.12878787878787878,
+        "weight": 132.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 72.0,
+          "search": 292.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 23.0,
+        "n": 31,
+        "new_risk_weight": 95.0,
+        "outside_inventory": 1.0,
+        "supplement": 469,
+        "table": 0.1978021978021978,
+        "weight": 364.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "4-100/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 2187.0,
+          "fine": 5320.0,
+          "middle": 55.0,
+          "search": 12061.0
+        },
+        "fine": 0.27111043163634513,
+        "lost_strict_support": 650.0,
+        "n": 3000,
+        "new_risk_weight": 3545.0,
+        "outside_inventory": 0.6913825612801304,
+        "supplement": 1283,
+        "table": 0.3853641135402334,
+        "weight": 19623.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 15,
+          "fine": 298,
+          "search": 1902
+        },
+        "fine": 0.1345372460496614,
+        "lost_strict_support": 102,
+        "n": 2215,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.7778781038374718,
+        "supplement": 0,
+        "table": 0.14130925507900677,
+        "weight": 2215
+      },
+      "flop": {
+        "counts": {
+          "coarse": 161.0,
+          "fine": 49.0,
+          "middle": 28.0,
+          "search": 1473.0
+        },
+        "fine": 0.02863822326125073,
+        "lost_strict_support": 116.0,
+        "n": 176,
+        "new_risk_weight": 303.0,
+        "outside_inventory": 1.0,
+        "supplement": 324,
+        "table": 0.13909994155464642,
+        "weight": 1711.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 264.0,
+          "fine": 49.0,
+          "middle": 28.0,
+          "search": 1866.0
+        },
+        "fine": 0.022202084277299503,
+        "lost_strict_support": 128.0,
+        "n": 217,
+        "new_risk_weight": 469.0,
+        "outside_inventory": 1.0,
+        "supplement": 1283,
+        "table": 0.15450838241957407,
+        "weight": 2207.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1923.0,
+          "fine": 5271.0,
+          "middle": 27.0,
+          "search": 10195.0
+        },
+        "fine": 0.30265273311897106,
+        "lost_strict_support": 522.0,
+        "n": 2783,
+        "new_risk_weight": 3076.0,
+        "outside_inventory": 0.6522737712448323,
+        "supplement": 0,
+        "table": 0.41461874138723015,
+        "weight": 17416.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 34.0,
+          "search": 98.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 10,
+        "new_risk_weight": 72.0,
+        "outside_inventory": 1.0,
+        "supplement": 490,
+        "table": 0.25757575757575757,
+        "weight": 132.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 69.0,
+          "search": 295.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 12.0,
+        "n": 31,
+        "new_risk_weight": 94.0,
+        "outside_inventory": 1.0,
+        "supplement": 469,
+        "table": 0.18956043956043955,
+        "weight": 364.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "4-50/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1696.0,
+          "fine": 5044.0,
+          "middle": 54.0,
+          "search": 12619.0
+        },
+        "fine": 0.2598258898676145,
+        "lost_strict_support": 671.0,
+        "n": 3000,
+        "new_risk_weight": 3768.0,
+        "outside_inventory": 0.7160150414670582,
+        "supplement": 1286,
+        "table": 0.3499716684695822,
+        "weight": 19413.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 13,
+          "fine": 274,
+          "search": 1952
+        },
+        "fine": 0.1223760607414024,
+        "lost_strict_support": 110,
+        "n": 2239,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.7990174184903975,
+        "supplement": 0,
+        "table": 0.12818222420723538,
+        "weight": 2239
+      },
+      "flop": {
+        "counts": {
+          "coarse": 127.0,
+          "fine": 22.0,
+          "middle": 48.0,
+          "search": 1565.0
+        },
+        "fine": 0.012485811577752554,
+        "lost_strict_support": 164.0,
+        "n": 186,
+        "new_risk_weight": 362.0,
+        "outside_inventory": 0.981838819523269,
+        "supplement": 314,
+        "table": 0.11180476730987514,
+        "weight": 1762.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 169.0,
+          "fine": 22.0,
+          "middle": 48.0,
+          "search": 1866.0
+        },
+        "fine": 0.010451306413301662,
+        "lost_strict_support": 175.0,
+        "n": 214,
+        "new_risk_weight": 456.0,
+        "outside_inventory": 0.9847980997624703,
+        "supplement": 1286,
+        "table": 0.11353919239904989,
+        "weight": 2105.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1527.0,
+          "fine": 5022.0,
+          "middle": 6.0,
+          "search": 10753.0
+        },
+        "fine": 0.29015484169170325,
+        "lost_strict_support": 496.0,
+        "n": 2786,
+        "new_risk_weight": 3312.0,
+        "outside_inventory": 0.683325629766582,
+        "supplement": 0,
+        "table": 0.3787266004159926,
+        "weight": 17308.0
+      },
+      "river": {
+        "counts": {
+          "search": 107.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 8,
+        "new_risk_weight": 45.0,
+        "outside_inventory": 1.0,
+        "supplement": 492,
+        "table": 0.0,
+        "weight": 107.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 42.0,
+          "search": 194.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 11.0,
+        "n": 20,
+        "new_risk_weight": 49.0,
+        "outside_inventory": 1.0,
+        "supplement": 480,
+        "table": 0.17796610169491525,
+        "weight": 236.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "4-50/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1801.0,
+          "fine": 5204.0,
+          "middle": 38.0,
+          "search": 12370.0
+        },
+        "fine": 0.2680677896255087,
+        "lost_strict_support": 652.0,
+        "n": 3000,
+        "new_risk_weight": 3536.0,
+        "outside_inventory": 0.7160150414670582,
+        "supplement": 1286,
+        "table": 0.36279812496780506,
+        "weight": 19413.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 11,
+          "fine": 277,
+          "search": 1951
+        },
+        "fine": 0.1237159446181331,
+        "lost_strict_support": 102,
+        "n": 2239,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.7990174184903975,
+        "supplement": 0,
+        "table": 0.1286288521661456,
+        "weight": 2239
+      },
+      "flop": {
+        "counts": {
+          "coarse": 156.0,
+          "fine": 66.0,
+          "middle": 20.0,
+          "search": 1520.0
+        },
+        "fine": 0.03745743473325766,
+        "lost_strict_support": 177.0,
+        "n": 186,
+        "new_risk_weight": 384.0,
+        "outside_inventory": 0.981838819523269,
+        "supplement": 314,
+        "table": 0.1373439273552781,
+        "weight": 1762.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 192.0,
+          "fine": 66.0,
+          "middle": 20.0,
+          "search": 1827.0
+        },
+        "fine": 0.031353919239904986,
+        "lost_strict_support": 189.0,
+        "n": 214,
+        "new_risk_weight": 484.0,
+        "outside_inventory": 0.9847980997624703,
+        "supplement": 1286,
+        "table": 0.1320665083135392,
+        "weight": 2105.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1609.0,
+          "fine": 5138.0,
+          "middle": 18.0,
+          "search": 10543.0
+        },
+        "fine": 0.2968569447654264,
+        "lost_strict_support": 463.0,
+        "n": 2786,
+        "new_risk_weight": 3052.0,
+        "outside_inventory": 0.683325629766582,
+        "supplement": 0,
+        "table": 0.3908597180494569,
+        "weight": 17308.0
+      },
+      "river": {
+        "counts": {
+          "search": 107.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 8,
+        "new_risk_weight": 45.0,
+        "outside_inventory": 1.0,
+        "supplement": 492,
+        "table": 0.0,
+        "weight": 107.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 36.0,
+          "search": 200.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 12.0,
+        "n": 20,
+        "new_risk_weight": 55.0,
+        "outside_inventory": 1.0,
+        "supplement": 480,
+        "table": 0.15254237288135594,
+        "weight": 236.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "4-50/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1890.0,
+          "fine": 5258.0,
+          "middle": 39.0,
+          "search": 12226.0
+        },
+        "fine": 0.270849430793798,
+        "lost_strict_support": 752.0,
+        "n": 3000,
+        "new_risk_weight": 3657.0,
+        "outside_inventory": 0.7160150414670582,
+        "supplement": 1286,
+        "table": 0.3702158347499099,
+        "weight": 19413.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 14,
+          "fine": 268,
+          "search": 1957
+        },
+        "fine": 0.11969629298794104,
+        "lost_strict_support": 123,
+        "n": 2239,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.7990174184903975,
+        "supplement": 0,
+        "table": 0.12594908441268424,
+        "weight": 2239
+      },
+      "flop": {
+        "counts": {
+          "coarse": 169.0,
+          "fine": 80.0,
+          "middle": 39.0,
+          "search": 1474.0
+        },
+        "fine": 0.04540295119182747,
+        "lost_strict_support": 225.0,
+        "n": 186,
+        "new_risk_weight": 405.0,
+        "outside_inventory": 0.981838819523269,
+        "supplement": 314,
+        "table": 0.16345062429057888,
+        "weight": 1762.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 204.0,
+          "fine": 80.0,
+          "middle": 39.0,
+          "search": 1782.0
+        },
+        "fine": 0.03800475059382423,
+        "lost_strict_support": 225.0,
+        "n": 214,
+        "new_risk_weight": 496.0,
+        "outside_inventory": 0.9847980997624703,
+        "supplement": 1286,
+        "table": 0.1534441805225653,
+        "weight": 2105.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1686.0,
+          "fine": 5178.0,
+          "search": 10444.0
+        },
+        "fine": 0.29916801479084815,
+        "lost_strict_support": 527.0,
+        "n": 2786,
+        "new_risk_weight": 3161.0,
+        "outside_inventory": 0.683325629766582,
+        "supplement": 0,
+        "table": 0.39657961636237576,
+        "weight": 17308.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 15.0,
+          "search": 92.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 8,
+        "new_risk_weight": 45.0,
+        "outside_inventory": 1.0,
+        "supplement": 492,
+        "table": 0.14018691588785046,
+        "weight": 107.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 20.0,
+          "search": 216.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 20,
+        "new_risk_weight": 46.0,
+        "outside_inventory": 1.0,
+        "supplement": 480,
+        "table": 0.0847457627118644,
+        "weight": 236.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "5-100/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1527.0,
+          "fine": 4891.0,
+          "middle": 10.0,
+          "search": 16793.0
+        },
+        "fine": 0.21062831058093967,
+        "lost_strict_support": 723.0,
+        "n": 3000,
+        "new_risk_weight": 3572.0,
+        "outside_inventory": 0.7446707721459024,
+        "supplement": 1389,
+        "table": 0.27681839714051937,
+        "weight": 23221.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 2,
+          "fine": 216,
+          "search": 2462
+        },
+        "fine": 0.08059701492537313,
+        "lost_strict_support": 98,
+        "n": 2680,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8380597014925373,
+        "supplement": 0,
+        "table": 0.08134328358208955,
+        "weight": 2680
+      },
+      "flop": {
+        "counts": {
+          "coarse": 118.0,
+          "fine": 16.0,
+          "middle": 10.0,
+          "search": 1013.0
+        },
+        "fine": 0.013828867761452032,
+        "lost_strict_support": 78.0,
+        "n": 93,
+        "new_risk_weight": 213.0,
+        "outside_inventory": 1.0,
+        "supplement": 407,
+        "table": 0.12445980985306827,
+        "weight": 1157.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 140.0,
+          "fine": 16.0,
+          "middle": 10.0,
+          "search": 1256.0
+        },
+        "fine": 0.011251758087201125,
+        "lost_strict_support": 78.0,
+        "n": 111,
+        "new_risk_weight": 330.0,
+        "outside_inventory": 1.0,
+        "supplement": 1389,
+        "table": 0.11673699015471167,
+        "weight": 1422.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1387.0,
+          "fine": 4875.0,
+          "search": 15537.0
+        },
+        "fine": 0.223634111656498,
+        "lost_strict_support": 645.0,
+        "n": 2889,
+        "new_risk_weight": 3242.0,
+        "outside_inventory": 0.7280150465617689,
+        "supplement": 0,
+        "table": 0.28726088352676726,
+        "weight": 21799.0
+      },
+      "river": {
+        "counts": {
+          "search": 67.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 4,
+        "new_risk_weight": 53.0,
+        "outside_inventory": 1.0,
+        "supplement": 496,
+        "table": 0.0,
+        "weight": 67.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 22.0,
+          "search": 176.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 14,
+        "new_risk_weight": 64.0,
+        "outside_inventory": 1.0,
+        "supplement": 486,
+        "table": 0.1111111111111111,
+        "weight": 198.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "5-100/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1831.0,
+          "fine": 4844.0,
+          "search": 16546.0
+        },
+        "fine": 0.2086042806080703,
+        "lost_strict_support": 683.0,
+        "n": 3000,
+        "new_risk_weight": 3581.0,
+        "outside_inventory": 0.7446707721459024,
+        "supplement": 1389,
+        "table": 0.2874553206149606,
+        "weight": 23221.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 215,
+          "search": 2465
+        },
+        "fine": 0.08022388059701492,
+        "lost_strict_support": 97,
+        "n": 2680,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8380597014925373,
+        "supplement": 0,
+        "table": 0.08022388059701492,
+        "weight": 2680
+      },
+      "flop": {
+        "counts": {
+          "coarse": 106.0,
+          "fine": 7.0,
+          "search": 1044.0
+        },
+        "fine": 0.006050129645635264,
+        "lost_strict_support": 51.0,
+        "n": 93,
+        "new_risk_weight": 230.0,
+        "outside_inventory": 1.0,
+        "supplement": 407,
+        "table": 0.09766637856525497,
+        "weight": 1157.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 106.0,
+          "fine": 7.0,
+          "search": 1309.0
+        },
+        "fine": 0.004922644163150493,
+        "lost_strict_support": 51.0,
+        "n": 111,
+        "new_risk_weight": 319.0,
+        "outside_inventory": 1.0,
+        "supplement": 1389,
+        "table": 0.07946554149085795,
+        "weight": 1422.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1725.0,
+          "fine": 4837.0,
+          "search": 15237.0
+        },
+        "fine": 0.22189091242717557,
+        "lost_strict_support": 632.0,
+        "n": 2889,
+        "new_risk_weight": 3262.0,
+        "outside_inventory": 0.7280150465617689,
+        "supplement": 0,
+        "table": 0.3010229827056287,
+        "weight": 21799.0
+      },
+      "river": {
+        "counts": {
+          "search": 67.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 4,
+        "new_risk_weight": 36.0,
+        "outside_inventory": 1.0,
+        "supplement": 496,
+        "table": 0.0,
+        "weight": 67.0
+      },
+      "turn": {
+        "counts": {
+          "search": 198.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 14,
+        "new_risk_weight": 53.0,
+        "outside_inventory": 1.0,
+        "supplement": 486,
+        "table": 0.0,
+        "weight": 198.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "5-100/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1611.0,
+          "fine": 4643.0,
+          "middle": 10.0,
+          "search": 16957.0
+        },
+        "fine": 0.19994832263899057,
+        "lost_strict_support": 650.0,
+        "n": 3000,
+        "new_risk_weight": 3909.0,
+        "outside_inventory": 0.7446707721459024,
+        "supplement": 1389,
+        "table": 0.26975582446923047,
+        "weight": 23221.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 1,
+          "fine": 203,
+          "search": 2476
+        },
+        "fine": 0.07574626865671642,
+        "lost_strict_support": 92,
+        "n": 2680,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8380597014925373,
+        "supplement": 0,
+        "table": 0.07611940298507462,
+        "weight": 2680
+      },
+      "flop": {
+        "counts": {
+          "coarse": 154.0,
+          "fine": 7.0,
+          "middle": 10.0,
+          "search": 986.0
+        },
+        "fine": 0.006050129645635264,
+        "lost_strict_support": 80.0,
+        "n": 93,
+        "new_risk_weight": 251.0,
+        "outside_inventory": 1.0,
+        "supplement": 407,
+        "table": 0.14779602420051857,
+        "weight": 1157.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 154.0,
+          "fine": 7.0,
+          "middle": 10.0,
+          "search": 1251.0
+        },
+        "fine": 0.004922644163150493,
+        "lost_strict_support": 80.0,
+        "n": 111,
+        "new_risk_weight": 368.0,
+        "outside_inventory": 1.0,
+        "supplement": 1389,
+        "table": 0.12025316455696203,
+        "weight": 1422.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1457.0,
+          "fine": 4636.0,
+          "search": 15706.0
+        },
+        "fine": 0.2126703059773384,
+        "lost_strict_support": 570.0,
+        "n": 2889,
+        "new_risk_weight": 3541.0,
+        "outside_inventory": 0.7280150465617689,
+        "supplement": 0,
+        "table": 0.27950823432267535,
+        "weight": 21799.0
+      },
+      "river": {
+        "counts": {
+          "search": 67.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 4,
+        "new_risk_weight": 53.0,
+        "outside_inventory": 1.0,
+        "supplement": 496,
+        "table": 0.0,
+        "weight": 67.0
+      },
+      "turn": {
+        "counts": {
+          "search": 198.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 14,
+        "new_risk_weight": 64.0,
+        "outside_inventory": 1.0,
+        "supplement": 486,
+        "table": 0.0,
+        "weight": 198.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "5-50/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1990.0,
+          "fine": 4571.0,
+          "middle": 18.0,
+          "search": 16182.0
+        },
+        "fine": 0.20082597425420676,
+        "lost_strict_support": 606.0,
+        "n": 3000,
+        "new_risk_weight": 3671.0,
+        "outside_inventory": 0.7530424849523307,
+        "supplement": 1372,
+        "table": 0.2890470541716093,
+        "weight": 22761.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 4,
+          "fine": 205,
+          "search": 2454
+        },
+        "fine": 0.07698084866691701,
+        "lost_strict_support": 89,
+        "n": 2663,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8430341719864815,
+        "supplement": 0,
+        "table": 0.07848291400675929,
+        "weight": 2663
+      },
+      "flop": {
+        "counts": {
+          "coarse": 131.0,
+          "middle": 18.0,
+          "search": 1121.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 50.0,
+        "n": 112,
+        "new_risk_weight": 216.0,
+        "outside_inventory": 1.0,
+        "supplement": 388,
+        "table": 0.1173228346456693,
+        "weight": 1270.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 165.0,
+          "middle": 18.0,
+          "search": 1335.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 50.0,
+        "n": 128,
+        "new_risk_weight": 331.0,
+        "outside_inventory": 1.0,
+        "supplement": 1372,
+        "table": 0.12055335968379446,
+        "weight": 1518.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1825.0,
+          "fine": 4571.0,
+          "search": 14847.0
+        },
+        "fine": 0.21517676411053052,
+        "lost_strict_support": 556.0,
+        "n": 2872,
+        "new_risk_weight": 3340.0,
+        "outside_inventory": 0.7353951890034365,
+        "supplement": 0,
+        "table": 0.3010874170314927,
+        "weight": 21243.0
+      },
+      "river": {
+        "counts": {
+          "coarse": 18.0,
+          "search": 44.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 4,
+        "new_risk_weight": 32.0,
+        "outside_inventory": 1.0,
+        "supplement": 496,
+        "table": 0.2903225806451613,
+        "weight": 62.0
+      },
+      "turn": {
+        "counts": {
+          "coarse": 16.0,
+          "search": 170.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 12,
+        "new_risk_weight": 83.0,
+        "outside_inventory": 1.0,
+        "supplement": 488,
+        "table": 0.08602150537634409,
+        "weight": 186.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "5-50/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1732.0,
+          "fine": 4700.0,
+          "search": 16329.0
+        },
+        "fine": 0.2064935635516893,
+        "lost_strict_support": 796.0,
+        "n": 3000,
+        "new_risk_weight": 3750.0,
+        "outside_inventory": 0.7530424849523307,
+        "supplement": 1372,
+        "table": 0.28258863846052457,
+        "weight": 22761.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 4,
+          "fine": 196,
+          "search": 2463
+        },
+        "fine": 0.07360120165227188,
+        "lost_strict_support": 115,
+        "n": 2663,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8430341719864815,
+        "supplement": 0,
+        "table": 0.07510326699211416,
+        "weight": 2663
+      },
+      "flop": {
+        "counts": {
+          "coarse": 76.0,
+          "search": 1194.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 39.0,
+        "n": 112,
+        "new_risk_weight": 196.0,
+        "outside_inventory": 1.0,
+        "supplement": 388,
+        "table": 0.05984251968503937,
+        "weight": 1270.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 76.0,
+          "search": 1442.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 39.0,
+        "n": 128,
+        "new_risk_weight": 277.0,
+        "outside_inventory": 1.0,
+        "supplement": 1372,
+        "table": 0.05006587615283267,
+        "weight": 1518.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1656.0,
+          "fine": 4700.0,
+          "search": 14887.0
+        },
+        "fine": 0.22124935272795745,
+        "lost_strict_support": 757.0,
+        "n": 2872,
+        "new_risk_weight": 3473.0,
+        "outside_inventory": 0.7353951890034365,
+        "supplement": 0,
+        "table": 0.2992044438167867,
+        "weight": 21243.0
+      },
+      "river": {
+        "counts": {
+          "search": 62.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 4,
+        "new_risk_weight": 14.0,
+        "outside_inventory": 1.0,
+        "supplement": 496,
+        "table": 0.0,
+        "weight": 62.0
+      },
+      "turn": {
+        "counts": {
+          "search": 186.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 12,
+        "new_risk_weight": 67.0,
+        "outside_inventory": 1.0,
+        "supplement": 488,
+        "table": 0.0,
+        "weight": 186.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "5-50/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1701.0,
+          "fine": 4600.0,
+          "middle": 10.0,
+          "search": 16450.0
+        },
+        "fine": 0.20210008347612143,
+        "lost_strict_support": 706.0,
+        "n": 3000,
+        "new_risk_weight": 3884.0,
+        "outside_inventory": 0.7530424849523307,
+        "supplement": 1372,
+        "table": 0.2772725275690875,
+        "weight": 22761.0
+      },
+      "costly": {
+        "counts": {
+          "coarse": 1,
+          "fine": 208,
+          "search": 2454
+        },
+        "fine": 0.07810739767179872,
+        "lost_strict_support": 98,
+        "n": 2663,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8430341719864815,
+        "supplement": 0,
+        "table": 0.07848291400675929,
+        "weight": 2663
+      },
+      "flop": {
+        "counts": {
+          "coarse": 154.0,
+          "middle": 10.0,
+          "search": 1106.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 79.0,
+        "n": 112,
+        "new_risk_weight": 183.0,
+        "outside_inventory": 1.0,
+        "supplement": 388,
+        "table": 0.12913385826771653,
+        "weight": 1270.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 154.0,
+          "middle": 10.0,
+          "search": 1354.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 79.0,
+        "n": 128,
+        "new_risk_weight": 270.0,
+        "outside_inventory": 1.0,
+        "supplement": 1372,
+        "table": 0.1080368906455863,
+        "weight": 1518.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1547.0,
+          "fine": 4600.0,
+          "search": 15096.0
+        },
+        "fine": 0.21654191969119238,
+        "lost_strict_support": 627.0,
+        "n": 2872,
+        "new_risk_weight": 3614.0,
+        "outside_inventory": 0.7353951890034365,
+        "supplement": 0,
+        "table": 0.2893659087699477,
+        "weight": 21243.0
+      },
+      "river": {
+        "counts": {
+          "search": 62.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 4,
+        "new_risk_weight": 32.0,
+        "outside_inventory": 1.0,
+        "supplement": 496,
+        "table": 0.0,
+        "weight": 62.0
+      },
+      "turn": {
+        "counts": {
+          "search": 186.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 12,
+        "new_risk_weight": 55.0,
+        "outside_inventory": 1.0,
+        "supplement": 488,
+        "table": 0.0,
+        "weight": 186.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "6-100/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1473.0,
+          "fine": 4426.0,
+          "search": 19991.0
+        },
+        "fine": 0.17095403630745462,
+        "lost_strict_support": 533.0,
+        "n": 3000,
+        "new_risk_weight": 3539.0,
+        "outside_inventory": 0.7859018926226342,
+        "supplement": 1435,
+        "table": 0.22784859018926226,
+        "weight": 25890.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 165,
+          "search": 2812
+        },
+        "fine": 0.05542492442055761,
+        "lost_strict_support": 65,
+        "n": 2977,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8767215317433658,
+        "supplement": 0,
+        "table": 0.05542492442055761,
+        "weight": 2977
+      },
+      "flop": {
+        "counts": {
+          "coarse": 40.0,
+          "search": 725.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 59.0,
+        "n": 56,
+        "new_risk_weight": 96.0,
+        "outside_inventory": 1.0,
+        "supplement": 444,
+        "table": 0.05228758169934641,
+        "weight": 765.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 40.0,
+          "search": 868.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 59.0,
+        "n": 65,
+        "new_risk_weight": 146.0,
+        "outside_inventory": 1.0,
+        "supplement": 1435,
+        "table": 0.04405286343612335,
+        "weight": 908.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1433.0,
+          "fine": 4426.0,
+          "search": 19123.0
+        },
+        "fine": 0.17716756064366343,
+        "lost_strict_support": 474.0,
+        "n": 2935,
+        "new_risk_weight": 3393.0,
+        "outside_inventory": 0.7781202465775359,
+        "supplement": 0,
+        "table": 0.23452886077976143,
+        "weight": 24982.0
+      },
+      "river": {
+        "counts": {
+          "search": 32.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 2,
+        "new_risk_weight": 19.0,
+        "outside_inventory": 1.0,
+        "supplement": 498,
+        "table": 0.0,
+        "weight": 32.0
+      },
+      "turn": {
+        "counts": {
+          "search": 111.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 7,
+        "new_risk_weight": 31.0,
+        "outside_inventory": 1.0,
+        "supplement": 493,
+        "table": 0.0,
+        "weight": 111.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "6-100/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1297.0,
+          "fine": 4487.0,
+          "search": 20106.0
+        },
+        "fine": 0.17331015836230204,
+        "lost_strict_support": 603.0,
+        "n": 3000,
+        "new_risk_weight": 3567.0,
+        "outside_inventory": 0.7859018926226342,
+        "supplement": 1435,
+        "table": 0.22340672074159906,
+        "weight": 25890.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 168,
+          "search": 2809
+        },
+        "fine": 0.0564326503191132,
+        "lost_strict_support": 73,
+        "n": 2977,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8767215317433658,
+        "supplement": 0,
+        "table": 0.0564326503191132,
+        "weight": 2977
+      },
+      "flop": {
+        "counts": {
+          "coarse": 41.0,
+          "search": 724.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 12.0,
+        "n": 56,
+        "new_risk_weight": 80.0,
+        "outside_inventory": 1.0,
+        "supplement": 444,
+        "table": 0.05359477124183006,
+        "weight": 765.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 41.0,
+          "search": 867.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 12.0,
+        "n": 65,
+        "new_risk_weight": 130.0,
+        "outside_inventory": 1.0,
+        "supplement": 1435,
+        "table": 0.04515418502202643,
+        "weight": 908.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1256.0,
+          "fine": 4487.0,
+          "search": 19239.0
+        },
+        "fine": 0.1796093187094708,
+        "lost_strict_support": 591.0,
+        "n": 2935,
+        "new_risk_weight": 3437.0,
+        "outside_inventory": 0.7781202465775359,
+        "supplement": 0,
+        "table": 0.2298855175726523,
+        "weight": 24982.0
+      },
+      "river": {
+        "counts": {
+          "search": 32.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 2,
+        "new_risk_weight": 19.0,
+        "outside_inventory": 1.0,
+        "supplement": 498,
+        "table": 0.0,
+        "weight": 32.0
+      },
+      "turn": {
+        "counts": {
+          "search": 111.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 7,
+        "new_risk_weight": 31.0,
+        "outside_inventory": 1.0,
+        "supplement": 493,
+        "table": 0.0,
+        "weight": 111.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "6-100/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1039.0,
+          "fine": 4509.0,
+          "search": 20342.0
+        },
+        "fine": 0.17415990730011588,
+        "lost_strict_support": 604.0,
+        "n": 3000,
+        "new_risk_weight": 3526.0,
+        "outside_inventory": 0.7859018926226342,
+        "supplement": 1435,
+        "table": 0.21429123213595982,
+        "weight": 25890.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 162,
+          "search": 2815
+        },
+        "fine": 0.05441719852200202,
+        "lost_strict_support": 76,
+        "n": 2977,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8767215317433658,
+        "supplement": 0,
+        "table": 0.05441719852200202,
+        "weight": 2977
+      },
+      "flop": {
+        "counts": {
+          "coarse": 13.0,
+          "search": 752.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 30.0,
+        "n": 56,
+        "new_risk_weight": 67.0,
+        "outside_inventory": 1.0,
+        "supplement": 444,
+        "table": 0.01699346405228758,
+        "weight": 765.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 13.0,
+          "search": 895.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 30.0,
+        "n": 65,
+        "new_risk_weight": 102.0,
+        "outside_inventory": 1.0,
+        "supplement": 1435,
+        "table": 0.014317180616740088,
+        "weight": 908.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1026.0,
+          "fine": 4509.0,
+          "search": 19447.0
+        },
+        "fine": 0.1804899527659915,
+        "lost_strict_support": 574.0,
+        "n": 2935,
+        "new_risk_weight": 3424.0,
+        "outside_inventory": 0.7781202465775359,
+        "supplement": 0,
+        "table": 0.22155952285645664,
+        "weight": 24982.0
+      },
+      "river": {
+        "counts": {
+          "search": 32.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 2,
+        "new_risk_weight": 19.0,
+        "outside_inventory": 1.0,
+        "supplement": 498,
+        "table": 0.0,
+        "weight": 32.0
+      },
+      "turn": {
+        "counts": {
+          "search": 111.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 7,
+        "new_risk_weight": 16.0,
+        "outside_inventory": 1.0,
+        "supplement": 493,
+        "table": 0.0,
+        "weight": 111.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "6-50/A-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1344.0,
+          "fine": 4269.0,
+          "search": 19950.0
+        },
+        "fine": 0.16699917850017604,
+        "lost_strict_support": 459.0,
+        "n": 3000,
+        "new_risk_weight": 3417.0,
+        "outside_inventory": 0.8072604936822751,
+        "supplement": 1430,
+        "table": 0.21957516723389273,
+        "weight": 25563.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 177,
+          "search": 2804
+        },
+        "fine": 0.0593760483059376,
+        "lost_strict_support": 61,
+        "n": 2981,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8896343508889635,
+        "supplement": 0,
+        "table": 0.0593760483059376,
+        "weight": 2981
+      },
+      "flop": {
+        "counts": {
+          "coarse": 42.0,
+          "search": 739.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 21.0,
+        "n": 61,
+        "new_risk_weight": 99.0,
+        "outside_inventory": 1.0,
+        "supplement": 439,
+        "table": 0.05377720870678617,
+        "weight": 781.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 42.0,
+          "search": 873.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 21.0,
+        "n": 70,
+        "new_risk_weight": 162.0,
+        "outside_inventory": 1.0,
+        "supplement": 1430,
+        "table": 0.04590163934426229,
+        "weight": 915.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1302.0,
+          "fine": 4269.0,
+          "search": 19077.0
+        },
+        "fine": 0.17319863680623174,
+        "lost_strict_support": 438.0,
+        "n": 2930,
+        "new_risk_weight": 3255.0,
+        "outside_inventory": 0.8001054852320675,
+        "supplement": 0,
+        "table": 0.22602239532619278,
+        "weight": 24648.0
+      },
+      "river": {
+        "counts": {
+          "search": 12.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 1,
+        "new_risk_weight": 12.0,
+        "outside_inventory": 1.0,
+        "supplement": 499,
+        "table": 0.0,
+        "weight": 12.0
+      },
+      "turn": {
+        "counts": {
+          "search": 122.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 8,
+        "new_risk_weight": 51.0,
+        "outside_inventory": 1.0,
+        "supplement": 492,
+        "table": 0.0,
+        "weight": 122.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  },
+  "6-50/B-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1451.0,
+          "fine": 4249.0,
+          "search": 19863.0
+        },
+        "fine": 0.16621679771544812,
+        "lost_strict_support": 624.0,
+        "n": 3000,
+        "new_risk_weight": 3354.0,
+        "outside_inventory": 0.8072604936822751,
+        "supplement": 1430,
+        "table": 0.2229785236474592,
+        "weight": 25563.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 174,
+          "search": 2807
+        },
+        "fine": 0.05836967460583697,
+        "lost_strict_support": 79,
+        "n": 2981,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8896343508889635,
+        "supplement": 0,
+        "table": 0.05836967460583697,
+        "weight": 2981
+      },
+      "flop": {
+        "counts": {
+          "coarse": 41.0,
+          "search": 740.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 28.0,
+        "n": 61,
+        "new_risk_weight": 116.0,
+        "outside_inventory": 1.0,
+        "supplement": 439,
+        "table": 0.052496798975672214,
+        "weight": 781.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 41.0,
+          "search": 874.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 28.0,
+        "n": 70,
+        "new_risk_weight": 167.0,
+        "outside_inventory": 1.0,
+        "supplement": 1430,
+        "table": 0.04480874316939891,
+        "weight": 915.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1410.0,
+          "fine": 4249.0,
+          "search": 18989.0
+        },
+        "fine": 0.17238721194417397,
+        "lost_strict_support": 596.0,
+        "n": 2930,
+        "new_risk_weight": 3187.0,
+        "outside_inventory": 0.8001054852320675,
+        "supplement": 0,
+        "table": 0.229592664719247,
+        "weight": 24648.0
+      },
+      "river": {
+        "counts": {
+          "search": 12.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 1,
+        "new_risk_weight": 0,
+        "outside_inventory": 1.0,
+        "supplement": 499,
+        "table": 0.0,
+        "weight": 12.0
+      },
+      "turn": {
+        "counts": {
+          "search": 122.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 8,
+        "new_risk_weight": 51.0,
+        "outside_inventory": 1.0,
+        "supplement": 492,
+        "table": 0.0,
+        "weight": 122.0
+      }
+    },
+    "p90": [
+      1.0,
+      1.0
+    ],
+    "passed": false
+  },
+  "6-50/C-F": {
+    "groups": {
+      "all": {
+        "counts": {
+          "coarse": 1171.0,
+          "fine": 4326.0,
+          "search": 20066.0
+        },
+        "fine": 0.16922896373665064,
+        "lost_strict_support": 557.0,
+        "n": 3000,
+        "new_risk_weight": 3450.0,
+        "outside_inventory": 0.8072604936822751,
+        "supplement": 1430,
+        "table": 0.21503735868247076,
+        "weight": 25563.0
+      },
+      "costly": {
+        "counts": {
+          "fine": 178,
+          "search": 2803
+        },
+        "fine": 0.05971150620597115,
+        "lost_strict_support": 72,
+        "n": 2981,
+        "new_risk_weight": 0,
+        "outside_inventory": 0.8896343508889635,
+        "supplement": 0,
+        "table": 0.05971150620597115,
+        "weight": 2981
+      },
+      "flop": {
+        "counts": {
+          "coarse": 36.0,
+          "search": 745.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 17.0,
+        "n": 61,
+        "new_risk_weight": 127.0,
+        "outside_inventory": 1.0,
+        "supplement": 439,
+        "table": 0.046094750320102434,
+        "weight": 781.0
+      },
+      "postflop": {
+        "counts": {
+          "coarse": 36.0,
+          "search": 879.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 17.0,
+        "n": 70,
+        "new_risk_weight": 178.0,
+        "outside_inventory": 1.0,
+        "supplement": 1430,
+        "table": 0.03934426229508197,
+        "weight": 915.0
+      },
+      "preflop": {
+        "counts": {
+          "coarse": 1135.0,
+          "fine": 4326.0,
+          "search": 19187.0
+        },
+        "fine": 0.1755111976630964,
+        "lost_strict_support": 540.0,
+        "n": 2930,
+        "new_risk_weight": 3272.0,
+        "outside_inventory": 0.8001054852320675,
+        "supplement": 0,
+        "table": 0.22155955858487503,
+        "weight": 24648.0
+      },
+      "river": {
+        "counts": {
+          "search": 12.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 1,
+        "new_risk_weight": 0,
+        "outside_inventory": 1.0,
+        "supplement": 499,
+        "table": 0.0,
+        "weight": 12.0
+      },
+      "turn": {
+        "counts": {
+          "search": 122.0
+        },
+        "fine": 0.0,
+        "lost_strict_support": 0,
+        "n": 8,
+        "new_risk_weight": 51.0,
+        "outside_inventory": 1.0,
+        "supplement": 492,
+        "table": 0.0,
+        "weight": 122.0
+      }
+    },
+    "p90": [
+      1,
+      1
+    ],
+    "passed": false
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "cells": {
+    "2-100-0": {
+      "costly": 785,
+      "frequency": 6676,
+      "frequent": 2060,
+      "queries": 7417,
+      "unique": 2801
+    },
+    "2-100-1": {
+      "costly": 402,
+      "frequency": 1774,
+      "frequent": 1322,
+      "queries": 1971,
+      "unique": 1519
+    },
+    "2-100-2": {
+      "costly": 146,
+      "frequency": 469,
+      "frequent": 469,
+      "queries": 521,
+      "unique": 521
+    },
+    "2-100-3": {
+      "costly": 37,
+      "frequency": 104,
+      "frequent": 104,
+      "queries": 115,
+      "unique": 115
+    },
+    "2-50-0": {
+      "costly": 724,
+      "frequency": 6575,
+      "frequent": 1978,
+      "queries": 7305,
+      "unique": 2708
+    },
+    "2-50-1": {
+      "costly": 299,
+      "frequency": 1542,
+      "frequent": 1215,
+      "queries": 1713,
+      "unique": 1386
+    },
+    "2-50-2": {
+      "costly": 90,
+      "frequency": 397,
+      "frequent": 391,
+      "queries": 441,
+      "unique": 435
+    },
+    "2-50-3": {
+      "costly": 31,
+      "frequency": 94,
+      "frequent": 94,
+      "queries": 104,
+      "unique": 104
+    },
+    "3-100-0": {
+      "costly": 2149,
+      "frequency": 7380,
+      "frequent": 4448,
+      "queries": 8200,
+      "unique": 5268
+    },
+    "3-100-1": {
+      "costly": 335,
+      "frequency": 1033,
+      "frequent": 992,
+      "queries": 1147,
+      "unique": 1106
+    },
+    "3-100-2": {
+      "costly": 77,
+      "frequency": 234,
+      "frequent": 234,
+      "queries": 260,
+      "unique": 260
+    },
+    "3-100-3": {
+      "costly": 24,
+      "frequency": 62,
+      "frequent": 62,
+      "queries": 68,
+      "unique": 68
+    },
+    "3-50-0": {
+      "costly": 1848,
+      "frequency": 7044,
+      "frequent": 4087,
+      "queries": 7826,
+      "unique": 4869
+    },
+    "3-50-1": {
+      "costly": 292,
+      "frequency": 1016,
+      "frequent": 978,
+      "queries": 1128,
+      "unique": 1090
+    },
+    "3-50-2": {
+      "costly": 57,
+      "frequency": 220,
+      "frequent": 220,
+      "queries": 244,
+      "unique": 244
+    },
+    "3-50-3": {
+      "costly": 24,
+      "frequency": 56,
+      "frequent": 56,
+      "queries": 62,
+      "unique": 62
+    },
+    "4-100-0": {
+      "costly": 3066,
+      "frequency": 7321,
+      "frequent": 5311,
+      "queries": 8134,
+      "unique": 6124
+    },
+    "4-100-1": {
+      "costly": 233,
+      "frequency": 577,
+      "frequent": 575,
+      "queries": 641,
+      "unique": 639
+    },
+    "4-100-2": {
+      "costly": 32,
+      "frequency": 108,
+      "frequent": 108,
+      "queries": 120,
+      "unique": 120
+    },
+    "4-100-3": {
+      "costly": 7,
+      "frequency": 18,
+      "frequent": 18,
+      "queries": 19,
+      "unique": 19
+    },
+    "4-50-0": {
+      "costly": 2726,
+      "frequency": 7018,
+      "frequent": 4948,
+      "queries": 7797,
+      "unique": 5727
+    },
+    "4-50-1": {
+      "costly": 197,
+      "frequency": 599,
+      "frequent": 594,
+      "queries": 665,
+      "unique": 660
+    },
+    "4-50-2": {
+      "costly": 35,
+      "frequency": 128,
+      "frequent": 128,
+      "queries": 142,
+      "unique": 142
+    },
+    "4-50-3": {
+      "costly": 13,
+      "frequency": 42,
+      "frequent": 42,
+      "queries": 46,
+      "unique": 46
+    },
+    "5-100-0": {
+      "costly": 3636,
+      "frequency": 6977,
+      "frequent": 5475,
+      "queries": 7752,
+      "unique": 6250
+    },
+    "5-100-1": {
+      "costly": 136,
+      "frequency": 289,
+      "frequent": 288,
+      "queries": 321,
+      "unique": 320
+    },
+    "5-100-2": {
+      "costly": 24,
+      "frequency": 64,
+      "frequent": 64,
+      "queries": 71,
+      "unique": 71
+    },
+    "5-100-3": {
+      "costly": 2,
+      "frequency": 11,
+      "frequent": 11,
+      "queries": 12,
+      "unique": 12
+    },
+    "5-50-0": {
+      "costly": 3357,
+      "frequency": 6779,
+      "frequent": 5252,
+      "queries": 7532,
+      "unique": 6005
+    },
+    "5-50-1": {
+      "costly": 139,
+      "frequency": 343,
+      "frequent": 342,
+      "queries": 381,
+      "unique": 380
+    },
+    "5-50-2": {
+      "costly": 18,
+      "frequency": 54,
+      "frequent": 54,
+      "queries": 59,
+      "unique": 59
+    },
+    "5-50-3": {
+      "costly": 2,
+      "frequency": 9,
+      "frequent": 9,
+      "queries": 9,
+      "unique": 9
+    },
+    "6-100-0": {
+      "costly": 4102,
+      "frequency": 6760,
+      "frequent": 5619,
+      "queries": 7511,
+      "unique": 6370
+    },
+    "6-100-1": {
+      "costly": 98,
+      "frequency": 198,
+      "frequent": 198,
+      "queries": 219,
+      "unique": 219
+    },
+    "6-100-2": {
+      "costly": 11,
+      "frequency": 30,
+      "frequent": 30,
+      "queries": 33,
+      "unique": 33
+    },
+    "6-100-3": {
+      "costly": 3,
+      "frequency": 8,
+      "frequent": 8,
+      "queries": 8,
+      "unique": 8
+    },
+    "6-50-0": {
+      "costly": 3817,
+      "frequency": 6661,
+      "frequent": 5515,
+      "queries": 7401,
+      "unique": 6255
+    },
+    "6-50-1": {
+      "costly": 91,
+      "frequency": 204,
+      "frequent": 204,
+      "queries": 226,
+      "unique": 226
+    },
+    "6-50-2": {
+      "costly": 11,
+      "frequency": 24,
+      "frequent": 24,
+      "queries": 26,
+      "unique": 26
+    },
+    "6-50-3": {
+      "costly": 1,
+      "frequency": 7,
+      "frequent": 7,
+      "queries": 7,
+      "unique": 7
+    }
+  },
+  "digest": "687c5e7d4e93fa65428ebb9c6ae0662b3e0c0367d3999b729dafe3c0aef00bff",
+  "examples": "39b2bc8946b2db5c64e1ba198e9fc53949025ed585d09adfe2f675bfff91c5cf",
+  "roots": 51200,
+  "seed": "frequency-144037"
+}

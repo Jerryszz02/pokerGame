@@ -1,0 +1,48 @@
+{
+  "adapter": {
+    "adapter": "bfeb2b54be3cf669fa47439ea94eac5da6831076133ddf9d1127c507b13ac8c8",
+    "io": "584146f4777d273ce57448d807c536e5f13dd9d2be59882669ecfc7ca5820bab",
+    "store": "c34358d240ac486efc9292346a7da18513088a7e208f2265357ba2f0dc666f99"
+  },
+  "batches": 1570,
+  "bytes": {
+    "index": "5ca3b33be358334f798772efcd9a02b5b8c985627f69bd703d308b807e08d54b",
+    "rows": "9ae6cec16ce4e50030047a0911b278ceddcbf63d2f50d7e9cfd23c97d35e9571"
+  },
+  "comparison": [
+    {
+      "buffered": false,
+      "rate": 22.368165489527694,
+      "state": {
+        "index": "b790a269bc96acf252f2badc40c58c043d7cb48043c3bee7bd8f2835697057f6",
+        "rows": "31c491d84b50a1cd4f7349d160ff7012d423be0922f4aaeabc7f8424a947bbdf",
+        "version": "26c5abc417f207dfa60e8cb7a54f4000dca5912834259d0dad6b1c04ccf9337d"
+      },
+      "width": 1
+    },
+    {
+      "buffered": true,
+      "rate": 26.35460060552719,
+      "state": {
+        "index": "b790a269bc96acf252f2badc40c58c043d7cb48043c3bee7bd8f2835697057f6",
+        "rows": "31c491d84b50a1cd4f7349d160ff7012d423be0922f4aaeabc7f8424a947bbdf",
+        "version": "26c5abc417f207dfa60e8cb7a54f4000dca5912834259d0dad6b1c04ccf9337d"
+      },
+      "width": 1
+    },
+    {
+      "buffered": true,
+      "rate": 169.98672355810763,
+      "state": {
+        "index": "b790a269bc96acf252f2badc40c58c043d7cb48043c3bee7bd8f2835697057f6",
+        "rows": "31c491d84b50a1cd4f7349d160ff7012d423be0922f4aaeabc7f8424a947bbdf",
+        "version": "26c5abc417f207dfa60e8cb7a54f4000dca5912834259d0dad6b1c04ccf9337d"
+      },
+      "width": 16
+    }
+  ],
+  "pack": "fb9cd9b1f7bc2dad6153c8c589df41f632fe8742ef41d097ec6d6b4c3953bab5",
+  "prefix": "162f4fe974cad7d52ba484c70ebef5cfdf2254485dbc55258357d1d2ea27dc27",
+  "roots": 200000,
+  "seconds": 402.4218882089772
+}

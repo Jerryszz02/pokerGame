@@ -1,0 +1,32 @@
+{
+  "1": {
+    "iterations": 3,
+    "rate": 7.1076793195860635,
+    "unit": "hands",
+    "version": "19dbfc7be6ed2b859b67d19273f780c20206f2eacf17733487a06d41e2c81f35"
+  },
+  "8": {
+    "iterations": 5,
+    "rate": 37.18201412114098,
+    "unit": "hands",
+    "version": "19dbfc7be6ed2b859b67d19273f780c20206f2eacf17733487a06d41e2c81f35"
+  },
+  "10": {
+    "iterations": 5,
+    "rate": 42.77065787574354,
+    "unit": "hands",
+    "version": "19dbfc7be6ed2b859b67d19273f780c20206f2eacf17733487a06d41e2c81f35"
+  },
+  "12": {
+    "iterations": 5,
+    "rate": 48.12834288039452,
+    "unit": "hands",
+    "version": "19dbfc7be6ed2b859b67d19273f780c20206f2eacf17733487a06d41e2c81f35"
+  },
+  "16": {
+    "iterations": 5,
+    "rate": 49.668993025196926,
+    "unit": "hands",
+    "version": "19dbfc7be6ed2b859b67d19273f780c20206f2eacf17733487a06d41e2c81f35"
+  }
+}

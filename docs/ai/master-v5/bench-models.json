@@ -1,0 +1,32 @@
+{
+  "1": {
+    "iterations": 3,
+    "rate": 44.244913583197416,
+    "unit": "roots",
+    "version": "4ade7950d2013d6797c470d993a83ef4cbf184c03a350d4c162fd1e7d696ac2d"
+  },
+  "8": {
+    "iterations": 5,
+    "rate": 167.01109170571797,
+    "unit": "roots",
+    "version": "4ade7950d2013d6797c470d993a83ef4cbf184c03a350d4c162fd1e7d696ac2d"
+  },
+  "10": {
+    "iterations": 5,
+    "rate": 147.0656060011787,
+    "unit": "roots",
+    "version": "4ade7950d2013d6797c470d993a83ef4cbf184c03a350d4c162fd1e7d696ac2d"
+  },
+  "12": {
+    "iterations": 5,
+    "rate": 165.84324308778645,
+    "unit": "roots",
+    "version": "4ade7950d2013d6797c470d993a83ef4cbf184c03a350d4c162fd1e7d696ac2d"
+  },
+  "16": {
+    "iterations": 5,
+    "rate": 231.69126523431018,
+    "unit": "roots",
+    "version": "4ade7950d2013d6797c470d993a83ef4cbf184c03a350d4c162fd1e7d696ac2d"
+  }
+}
