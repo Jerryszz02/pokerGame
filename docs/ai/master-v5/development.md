@@ -136,3 +136,32 @@ Bonferroni family contains 38 comparisons. Both the normal approximation
 and a conservative Student sensitivity are reported. For Rock on original hard,
 the upper bound versus R9 moves from −1.05 to +7.76. This particular
 risk remains unresolved under the sensitivity check.
+
+## Independent decision pricing
+
+A point has three frozen responses, the B snapshot, original hard and
+C4. Each response uses 96 independent worlds for selection and a separate
+96 for pricing. All legal root alternatives see the same worlds within
+each half. Scores retain negative realized losses. Overall rates require
+the complete frozen denominator and a positive, distinguishable reference
+loss. Outside that denominator the F arms added 6,702, 6,767 and 6,738
+risky actions respectively, a union of 11,166 points.
+
+The first attempt stopped at six players and 50 BB, extra turn point 296.
+On the 64th pricing world C4 returned its stock check/fold before any
+complete checkpoint. An isolated replay found one such return in 7,147
+continuation decisions. The corrected harness records this exact legal
+no-result case and checks it through the normal rules. It neither redraws
+the world nor changes C4. Invalid decisions still stop the run. The
+replacement result for the failed point matched the isolated replay
+byte for byte. All 335 originally successful shards were recomputed with
+identical observations after removing only the new logging fields.
+
+The order interleaves independent fixed hash permutations of the costly
+list, the additional F list, natural decisions and all decisions. A point
+is counted once even if multiple permutations reach it. Faster points
+would overrepresent simpler decisions. Partial aggregate estimates
+therefore use complete shuffled prefixes at equal depth across all ten
+cells separately for each list. The all-decision permutation estimates
+cost. The raw results retain every completed reference, including prices
+outside these prefixes. A partially priced bank never qualifies.

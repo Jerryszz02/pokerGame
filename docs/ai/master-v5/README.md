@@ -188,9 +188,12 @@ below grants authority for a later run.
    on a legitimate E3 fallback. Its shards were excluded in full.
 5. For the original ten-point cost sample use
    `diagnostics.py risk --width 12 --limit 1`. The full pricing command
-   is `python3 tools/master/v5/pricing.py run --width 12`. It verifies the
-   original jobs and links their results once. Reissuing the same command
-   resumes only missing work within the authorized window. Read
+   is `python3 tools/master/v5/pricing.py run --width 12`. The corrected
+   logging harness uses its own package and pricing-v2-400000 directory.
+   It recomputed all 335 previously completed shards with identical
+   decisions, prices and losses. The old attempt contributes no scores.
+   Reissuing the same command resumes only missing work within the
+   authorized window. Read
    `pricing.py progress` at any time. The risk queue stops eight hours
    before the hard end. Requests and unfinished parts without seals
    cannot earn credit. Use `pricing.py report` when the queue is free.

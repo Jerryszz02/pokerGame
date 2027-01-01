@@ -10,6 +10,23 @@ const P := Arena.M5.P
 var arena := Arena.new()
 var generator := World.new()
 var error := ""
+var calls := 0
+var fallbacks := {}
+
+func observe(a: Dictionary, role: String, tag: String) -> bool:
+	if a.is_empty():
+		error = "missing action "+role+" "+tag
+		return false
+	var d: Dictionary = a.diagnostics
+	if d.fallback_strategy=="":
+		return true
+	# The frozen C4 budget emits a legal check/fold if its joint sample
+	# fails before the first complete checkpoint. Do not redraw a world.
+	if role=="reply/hard" and d.stop_reason=="no_result" and d.fallback_strategy=="check_fold" and d.samples==0:
+		fallbacks[tag] = fallbacks.get(tag,0)+1
+		return true
+	error = "unexpected fallback "+role+" "+tag+" "+d.stop_reason+" "+d.fallback_strategy
+	return false
 
 func continuation(h, seat: int, move: Array, assumption: String, tag: String) -> float:
 	var g = h.fork()
@@ -23,6 +40,7 @@ func continuation(h, seat: int, move: Array, assumption: String, tag: String) ->
 		var key := str(i)+"/"+str(g.stage)
 		var sub := tag+"/"+key+"/"+str(counts.get(key,0))
 		counts[key] = counts.get(key,0)+1
+		calls += 1
 		var next: Array
 		if assumption=="peer":
 			var moves := A.menu(g)
@@ -33,8 +51,7 @@ func continuation(h, seat: int, move: Array, assumption: String, tag: String) ->
 			next = moves[P.pick(mix.p,Arena.M5.Search.stream(sub))]
 		else:
 			var a := arena.choose(g,assumption,sub)
-			if a.is_empty() or a.diagnostics.fallback_strategy!="":
-				error = "invalid referee"
+			if not observe(a,"reply/"+assumption,sub):
 				return NAN
 			next = [a.action_type,a.amount]
 		if not g.apply_action(next[0],next[1]):
@@ -62,6 +79,8 @@ func values(g: PokerRound, moves: Array, assumption: String, tag: String, n: int
 	return total
 
 func evaluate(row: Dictionary, n: int, ref: String) -> Dictionary:
+	calls = 0
+	fallbacks = {}
 	var g := Bank.restore(row)
 	if g==null:
 		return {}
@@ -72,7 +91,7 @@ func evaluate(row: Dictionary, n: int, ref: String) -> Dictionary:
 	var ext := []
 	for id in arena.arms:
 		var a := arena.choose(g,id,"risk/"+row.tag)
-		if a.is_empty() or a.diagnostics.fallback_strategy!="":
+		if not observe(a,"root/"+id,row.tag):
 			return {}
 		if not row.high and Arena.M5.Book.costly(g,Points.paid(g,a)):
 			ext.append(id)
@@ -100,7 +119,7 @@ func evaluate(row: Dictionary, n: int, ref: String) -> Dictionary:
 	return {"tag":row.tag,"street":row.street,"natural":row.natural,"high":row.high,
 		"extra_high":not ext.is_empty(),"extra_arms":ext,"opportunities":row.opportunities,
 		"moves":moves,"actions":actions,"choice":choose,"best":best,"price":price,
-		"losses":losses,"assumption":ref,"worlds_per_half":n}
+		"losses":losses,"calls":calls,"fallbacks":fallbacks,"assumption":ref,"worlds_per_half":n}
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()

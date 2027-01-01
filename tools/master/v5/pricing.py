@@ -13,8 +13,8 @@ from math import sqrt
 
 from banks import BASE
 from diagnostics import REFS, plan, score_trios
-from development import dispatch, verify, LAB
-from lab import DOC, END, atomic, queue, sha
+from development import dispatch, verify, LAB, pack
+from lab import DATA, ROOT, DOC, END, atomic, queue, sha
 from match_report import read
 from train import pinned, CELLS
 
@@ -59,7 +59,7 @@ def schedules(target):
 
 
 def launch(target,width,deadline,limit):
-    folder = BASE/f"pricing-{target}"
+    folder = BASE/f"pricing-v2-{target}"
     tasks = plan(target,"risk",0)
     jobs = [dict(t,ref=ref) for t in tasks for ref in REFS]
     orders,record = schedules(target)
@@ -67,28 +67,48 @@ def launch(target,width,deadline,limit):
     def rank(task):
         i,j = task
         return (orders[j["n"],j["bb"]][j["begin"]],i)
-    # Reuse the exact same pilot requests only after comparing all fields
-    # except the upper bound of the job list. Each request spans one point.
-    pilot = BASE/f"risk-{target}-1"
-    engine = verify(LAB)
-    for i,j in enumerate(jobs):
-        original = pilot/j["ref"]
-        spec = json.loads((original/"manifest.json").read_text())
-        if spec["pack"]!=engine["pack"] or spec["binary"]!=engine["binary"] or spec["jobs"][i//3]!=dict(j,count=1):
-            raise ValueError("Incompatible pricing pilot")
-        f = original/f"{i//3:04}-0000000.jsonl"
-        done = f.with_suffix(".done")
-        if sha(f)!=json.loads(done.read_text())["sha"]:
-            raise ValueError("Corrupt pilot")
-        for src in [f,done]:
-            dest = folder/f"{i:04}-0000000{src.suffix}"
-            if not dest.exists():
-                dest.hardlink_to(src)
-    dispatch(folder,jobs,width,"risk",1,deadline=deadline,order=rank,limit=limit)
+    # Do not mix results from the earlier fail-fast logging harness.
+    # The new run repeats the old prefix in exactly the same order.
+    lab = DATA/"price-opponents"
+    if not (lab/"lab.json").exists():
+        pack(lab)
+    current = verify(lab)
+    original = verify(LAB)
+    diff = {k for k in set(current["files"])|set(original["files"])
+            if current["files"].get(k)!=original["files"].get(k)}
+    if diff-{"tools/master/v5/events.gd","tools/master/v5/risk.gd"} or (
+            sha(ROOT/"tools/master/v5/risk.gd")!=current["files"]["tools/master/v5/risk.gd"]):
+        raise ValueError("Changed decisions or stale instrumentation")
+    previous = BASE/f"pricing-{target}"
+    if previous.exists():
+        pinned(previous/"order.json",record)
+        if json.loads((previous/"manifest.json").read_text())["jobs"]!=jobs:
+            raise ValueError("Changed pricing jobs")
+    dispatch(folder,jobs,width,"risk",1,lab=lab,deadline=deadline,order=rank,limit=limit)
+
+
+def compare_attempts(target):
+    old = BASE/f"pricing-{target}"
+    new = BASE/f"pricing-v2-{target}"
+    count = 0
+    for marker in old.glob("*.done"):
+        replacement = new/marker.name
+        if not replacement.exists():
+            continue
+        a,b = marker.with_suffix(".jsonl"),replacement.with_suffix(".jsonl")
+        for f in [a,b]:
+            if sha(f)!=json.loads(f.with_suffix(".done").read_text())["sha"]:
+                raise ValueError("Invalid audit result")
+        row = json.loads(b.read_text())
+        if row.pop("fallbacks") or row.pop("calls")<0 or row!=json.loads(a.read_text()):
+            raise ValueError("Changed answer on a previously successful point")
+        count += 1
+    return dict(checked=count,available=len(list(old.glob("*.done"))))
+
 
 
 def progress(target):
-    folder = BASE/f"pricing-{target}"
+    folder = BASE/f"pricing-v2-{target}"
     meta = json.loads((folder/"manifest.json").read_text())
     order = json.loads((folder/"order.json").read_text())
     counts = {k:dict(completed=0,expected=len(v["ordered_ids"]),high=v["high"],
@@ -116,7 +136,7 @@ def progress(target):
 
 
 def report(target):
-    folder = BASE/f"pricing-{target}"
+    folder = BASE/f"pricing-v2-{target}"
     meta = json.loads((folder/"manifest.json").read_text())
     order = json.loads((folder/"order.json").read_text())
     counts,complete,costs = progress(target)
@@ -130,6 +150,8 @@ def report(target):
     locked = {k:set() for k in counts}
     samples = defaultdict(list)
     by_arm = Counter()
+    calls = Counter()
+    fallbacks = Counter()
     def pair_iter():
         for i,cell in enumerate(CELLS):
             key = "%d-%d"%cell
@@ -148,6 +170,8 @@ def report(target):
                         raise ValueError("Untrusted price")
                     seconds += seal["seconds"]
                     r = json.loads(f.read_text())
+                    calls[r["assumption"]] += r["calls"]
+                    fallbacks[r["assumption"]] += sum(r["fallbacks"].values())
                     original = points[index]
                     if any(original[k]!=r[k] for k in ("tag","natural","street","high","opportunities")):
                         raise ValueError("Different root")
@@ -178,6 +202,8 @@ def report(target):
     atomic(DOC/"pricing.json",dict(complete=full,counts=counts,worker_seconds=costs,
            order=sha(folder/"order.json"),manifest=sha(folder/"manifest.json"),
            additional=order["additional"],extra_actions_priced=by_arm,
+           continuation_calls=calls,continuation_fallbacks=fallbacks,
+           repeated=compare_attempts(target),
            full_population_worker_cost=runtime,detail=sha(raw),depth=depth,
            loss=sampled,relative=result["relative"],interpretation="complete" if full else
            "partial, equal-depth shuffled prefixes only, no qualification"))
