@@ -5,7 +5,9 @@ from pathlib import Path
 from statistics import mean, variance
 from math import sqrt, isfinite
 import sys
-from lab import DATA, DOC, sha, atomic, queue
+from lab import DATA, sha, atomic, queue
+
+REPORTS = DATA/"reports"
 
 
 def read(folder):
@@ -64,8 +66,15 @@ def contrast(groups,left,right,names):
                     excluding={p:sections({k:v for k,v in data.items() if k[3]!=p})
                                for p in sources if len(sources)>1})
     cells = sorted({k[1:3] for k in values})
-    return dict(overall=summarize(values),by_table={f"{n}-{bb}":summarize(
+    out = dict(overall=summarize(values),by_table={f"{n}-{bb}":summarize(
         {k:v for k,v in values.items() if k[1:3]==(n,bb)}) for n,bb in cells})
+    if any(n>2 for n,_ in cells):
+        out["multi"] = summarize({k:v for k,v in values.items() if k[1]>2})
+    specific = sorted({k[3:] for k in values if k[4]})
+    if specific:
+        out["fixed"] = {p+"/"+s:sections({k:v for k,v in values.items() if k[3:]==(p,s)})
+                        for p,s in specific}
+    return out
 
 
 def matches(folder):
@@ -94,4 +103,4 @@ def matches(folder):
 if __name__=="__main__":
     with queue():
         for name in sys.argv[1:]:
-            atomic(DOC/(name+".json"),matches(DATA/"dev"/name))
+            atomic(REPORTS/(name+".json"),matches(DATA/"dev"/name))

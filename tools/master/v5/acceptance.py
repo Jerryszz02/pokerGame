@@ -1,6 +1,6 @@
 """Prospective M5 statistics. No blind data loader, generator or match command."""
 from fractions import Fraction
-from math import ceil, sqrt, isfinite
+from math import ceil, sqrt, isfinite, lgamma, pi, log
 from statistics import NormalDist, variance, mean
 import json
 
@@ -37,6 +37,28 @@ def size(test, variances, r=2):
     return max(30,ceil(z*z*mean(variances)/(2*k*e*e)))
 
 
+def critical_t(df, alpha):
+    """Invert the Student tail for the registered n>=30 group designs."""
+    import numpy as np
+    if df<29 or not 1e-12<=alpha<.5:
+        raise ValueError("Unsupported Student tail")
+    # Beyond 32 the residual tail is < 1e-22 even at df=29.
+    # Simpson integration avoids fitting an extreme quantile to random draws.
+    grid = np.linspace(0,1,8193)
+    norm = lgamma((df+1)/2)-lgamma(df/2)-log(df*pi)/2
+    left,right = 0.,32.
+    for _ in range(44):
+        t = (left+right)/2
+        x = t+grid*(32-t)
+        f = np.exp(norm-(df+1)/2*np.log1p(x*x/df))
+        tail = (f[0]+f[-1]+4*f[1:-1:2].sum()+2*f[2:-1:2].sum())*(32-t)/24576
+        if tail>alpha:
+            left = t
+        else:
+            right = t
+    return right
+
+
 def interval(matrices, expected, count, r=2, seed=188353):
     """One observation is one paired rotation or full match group."""
     import numpy as np
@@ -65,7 +87,7 @@ def interval(matrices, expected, count, r=2, seed=188353):
     result /= len(terms)
     lo,l95,h95 = np.quantile(result,[alpha,.025,.975],method="inverted_cdf")
     # The minimum stratum df is conservative relative to Welch pooling.
-    critical = np.quantile(rng.standard_t(count-1,draws),1-alpha,method="higher")
+    critical = critical_t(count-1,alpha)
     t_lower = mean(batches)-float(critical)*sqrt(sum(terms))/len(terms)
     return dict(alpha=alpha,draws=draws,mean=mean(batches),batches=batches,
                 ci95=[float(l95),float(h95)],bootstrap=float(lo),t=t_lower,lower=min(float(lo),t_lower))
@@ -73,7 +95,7 @@ def interval(matrices, expected, count, r=2, seed=188353):
 
 def test_passes(number, record, sections):
     label,k,_,point,lower,both = TESTS[number-1]
-    if record is None or record["lower"]<=lower or not all(
+    if not record or len(record.get("batches",[]))!=2 or record["lower"]<=lower or not all(
             isfinite(x) for x in [record["mean"],record["lower"],*record["batches"]]):
         return False
     if point is not None and (record["mean"]<=0 if point==0 else record["mean"]<point):
@@ -132,6 +154,8 @@ def synthetic():
         except ValueError:
             continue
         raise ValueError("Invalid evidence accepted")
+    if abs(critical_t(29,.025)-2.045229642)>1e-7:
+        raise ValueError("Student critical value")
     return dict(simulated=True,normal_trials=100000,planning=rows,paired_example=example)
 
 

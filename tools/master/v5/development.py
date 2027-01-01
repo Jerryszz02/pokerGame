@@ -4,11 +4,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from itertools import islice
 import shutil
 import statistics as st
 import subprocess
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from lab import DATA, ROOT, DOC, END, guard, queue, sha, atomic
 from controller import digest
@@ -124,7 +125,7 @@ def verify_match(rows, job):
             raise ValueError("Deal mismatch")
 
 
-def dispatch(folder,jobs,width,entry="match",chunk=5,lab=LAB,deadline=END):
+def dispatch(folder,jobs,width,entry="match",chunk=5,lab=LAB,deadline=END,order=None,limit=None):
     lock = verify(lab)
     if any(j.get("ms",-1)>=0 for j in jobs):
         width = 1
@@ -136,21 +137,34 @@ def dispatch(folder,jobs,width,entry="match",chunk=5,lab=LAB,deadline=END):
     tasks = [(i,dict(j,begin=b,end=min(b+chunk,j["count"]))) for i,j in enumerate(jobs)
              for b in range(0,j["count"],chunk)]
 
+    if order is not None:
+        tasks.sort(key=order)
+    if limit:
+        tasks = tasks[:limit]
+
     def one(task):
         i,job = task
-        guard(deadline)
         out = folder/f"{i:04}-{job['begin']:07}.jsonl"
         done = out.with_suffix(".done")
         if done.exists() and out.exists() and json.loads(done.read_text())["sha"]==sha(out):
             return
+        if time.time()>=deadline and entry=="risk":
+            return False
+        guard(deadline)
         req = out.with_suffix(".request")
         atomic(req,job)
         part = out.with_suffix(".part")
         cmd = [lab/"Godot","--headless","--",req,part]
         start = time.monotonic()
         with out.with_suffix(".log").open("wb") as f:
-            proc = subprocess.run(cmd,env=dict(os.environ,M5_ENTRY=entry),stdout=f,
-                                  stderr=subprocess.STDOUT,timeout=min(3600,deadline-time.time()))
+            try:
+                proc = subprocess.run(cmd,env=dict(os.environ,M5_ENTRY=entry),stdout=f,
+                    stderr=subprocess.STDOUT,timeout=min(14400 if entry=="risk" else 3600,deadline-time.time()))
+            except subprocess.TimeoutExpired:
+                if entry=="risk" and time.time()>=deadline:
+                    # An unfinished point retains its request but has no seal.
+                    return False
+                raise
         elapsed = time.monotonic()-start
         logs = out.with_suffix(".log").read_text()
         if proc.returncode or "ERROR:" in logs or "PASS " not in logs:
@@ -165,12 +179,23 @@ def dispatch(folder,jobs,width,entry="match",chunk=5,lab=LAB,deadline=END):
         req.unlink()
 
     with ThreadPoolExecutor(width) as pool:
-        pending = [pool.submit(one,t) for t in tasks]
+        # Bound outstanding requests even for the 129,996 pricing shards.
+        it = iter(tasks)
+        pending = {pool.submit(one,t) for t in islice(it,width)}
+        completed = 0
         try:
-            for i,f in enumerate(as_completed(pending)):
-                f.result()
-                if i%50==0:
-                    print(folder.name,i+1,len(tasks),flush=True)
+            while pending:
+                done,pending = wait(pending,return_when=FIRST_COMPLETED)
+                for f in done:
+                    if f.result() is False:
+                        print("Pricing time reserve reached",flush=True)
+                        return
+                    completed += 1
+                    if completed%50==1 or completed==len(tasks):
+                        print(folder.name,completed,len(tasks),flush=True)
+                    task = next(it,None)
+                    if task is not None:
+                        pending.add(pool.submit(one,task))
         finally:
             for f in pending:
                 f.cancel()
@@ -185,7 +210,7 @@ def main(args):
         "effect": (60,["A","B","C"],["U","T","S","F","early"],["r9","m4"],-1,False),
         "locate": (30,["A","B","C"],["F","no_root","no_range","no_follow","swap_reply"],[],-1,False),
         "qualify": (30,["A"],["F","S","T"],["hard","r9"],1200,False),
-        "equal": (30,["A"],["F","S","T"],["hard","r9"],900,False),
+        "equal": (30,["A","B","C"],["F","S","T"],["hard","r9","m4"],900,False),
         "table": (60,["A"],["F"],["hard","r9"],1200,True),
         "local": (30,["A","B","C"],["F","local","local_alt"],[],900,False),
     }

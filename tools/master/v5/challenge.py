@@ -1,5 +1,6 @@
 """Train one independent challenger seat. Select on its own validation chips."""
 from collections import defaultdict
+from acceptance import critical_t
 from math import sqrt
 from statistics import mean, variance, NormalDist
 from development import dispatch, setup, EVAL, STYLES, SOURCES
@@ -94,7 +95,10 @@ def audit(gains):
             batches = list(map(mean,values))
             se = sqrt(sum(variance(v)/len(v) for v in values))/2
             upper = mean(batches)+z*se if se else None
-            checks[ref] = dict(batches=batches,upper=upper,
+            df = min(map(len,values))-1
+            robust = mean(batches)+critical_t(df,alpha)*se if se else None
+            checks[ref] = dict(batches=batches,upper=upper,df=df,t_upper=robust,
+                               t_veto=max(batches)<0 and robust is not None and robust<0,
                                veto=max(batches)<0 and upper is not None and upper<0)
         report[key] = dict(means=means,checks=checks)
     floors = {a:min(v["means"][a] for v in report.values()) for a in TARGETS}

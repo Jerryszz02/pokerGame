@@ -65,13 +65,21 @@ def estimate(values):
 
 def score(folder):
     parts = [read(folder/ref) for ref in REFS]
+    return score_trios(zip(*parts,strict=True))
+
+
+def score_trios(trios,masked=False):
     values = defaultdict(lambda:defaultdict(list))
     tally = Counter()
-    for trio in zip(*parts,strict=True):
+    for entry in trios:
+        trio,mask = entry if masked else (entry,None)
+        if len(trio)!=len(REFS):
+            raise ValueError("Missing response policy")
         j,r = trio[0]
         if len({s["tag"] for _,s in trio})!=1 or any(
                 t["ref"]!=ref or s["worlds_per_half"]!=96 or s["assumption"]!=ref
                 or s["actions"]!=r["actions"] or s["moves"]!=r["moves"]
+                or s["extra_arms"]!=r["extra_arms"] or set(s["losses"])!=set(j["arms"])
                 for ref,(t,s) in zip(REFS,trio)):
             raise ValueError("Misaligned scoring worlds")
         cell = f'{j["n"]}-{j["bb"]}'
@@ -81,12 +89,17 @@ def score(folder):
                                             for arm in r["losses"]}
             losses = dict(losses)
             losses["F"] = mean(losses[k+"-F"] for k in "ABC")
+            losses["T"] = mean(losses[k+"-T"] for k in "ABC")
             losses["local"] = mean(losses[k+"-local"] for k in "ABC")
             for a,b in (("F","S"),("local","F"),("A-F","master_v2"),("A-F","r9")):
                 losses[a+" minus "+b] = losses[a]-losses[b]
             for k in ["natural","high","extra_high"]:
                 if not r[k]:
                     continue
+                if mask is not None:
+                    key = {"natural":"natural_prefix","high":"reference_prefix","extra_high":"additional_prefix"}[k]
+                    if not mask[key]:
+                        continue
                 weight = r["opportunities"] if k=="natural" else 1
                 for arm,x in losses.items():
                     values[cell+"/"+t["ref"]+"/"+k][arm].append((weight,x))

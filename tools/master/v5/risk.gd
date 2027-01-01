@@ -69,12 +69,13 @@ func evaluate(row: Dictionary, n: int, ref: String) -> Dictionary:
 	for m in A.menu(g):
 		moves.append([m[0],m[1]])
 	var actions := {}
-	var ext := false
+	var ext := []
 	for id in arena.arms:
 		var a := arena.choose(g,id,"risk/"+row.tag)
 		if a.is_empty() or a.diagnostics.fallback_strategy!="":
 			return {}
-		ext = ext or Arena.M5.Book.costly(g,Points.paid(g,a))
+		if not row.high and Arena.M5.Book.costly(g,Points.paid(g,a)):
+			ext.append(id)
 		var move := [a.action_type,a.amount if a.action_type=="raise" else 0]
 		if not moves.has(move):
 			moves.append(move)
@@ -97,7 +98,7 @@ func evaluate(row: Dictionary, n: int, ref: String) -> Dictionary:
 				v += price[j]*item[1][j]
 		losses[id] = price[best]-v
 	return {"tag":row.tag,"street":row.street,"natural":row.natural,"high":row.high,
-		"extra_high":ext and not row.high,"opportunities":row.opportunities,
+		"extra_high":not ext.is_empty(),"extra_arms":ext,"opportunities":row.opportunities,
 		"moves":moves,"actions":actions,"choice":choose,"best":best,"price":price,
 		"losses":losses,"assumption":ref,"worlds_per_half":n}
 

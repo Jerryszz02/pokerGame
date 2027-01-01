@@ -78,6 +78,18 @@ func predict(g: PokerRound, id: String, tag: String) -> Dictionary:
 		"forced":before.diagnostics.fallback_strategy!="","source":a.get("source","control"),
 		"status":a.get("status","direct"),"worlds":a.get("worlds",0),"final":a.get("final",[]),
 		"ess":a.get("ess",0),"risk":Book.costly(g,paid(g,before))}
+	# The referee may declare a high-cost point based on another player's
+	# answer. Never pass that label into the decision. Check support afterward.
+	result.strict = false
+	result.lookup = ""
+	if arena.variants.has(id) and result.source in ["fine","middle","coarse"]:
+		var keys := A.keys(g,A.menu(g))
+		var key: String = keys[Book.LEVEL.find(result.source)]
+		var cell := key.get_slice("/",1)+"-"+key.get_slice("/",2)
+		var book = arena.books[arena.variants[id].book]
+		var support: Array = book.tables[cell][key]
+		result.strict = support[1]
+		result.lookup = key
 	if not g.get_legal_actions(index).actions.has(move[0]):
 		return {}
 	return result
@@ -87,6 +99,8 @@ func examine(job: Dictionary, row: Dictionary, i: int) -> Dictionary:
 	if g==null or g.stage!=row.street:
 		return {}
 	var tag: String = "exam/"+job.split+"/"+str(i)+"/"+row.tag
+	if job.split=="coverage":
+		tag = "risk/"+row.tag
 	var s := g.current_player_index
 	var result := {"tag":row.tag,"street":row.street,"high":row.high,"natural":row.natural,
 		"opportunities":row.opportunities,"actions":{},"key":A.keys(g,A.menu(g))[0]}

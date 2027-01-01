@@ -66,7 +66,7 @@ def jobs(common,kind):
         folder = BASE/f"{n}-{bb}"
         lock = json.loads((folder/"lock.json").read_text())
         for ms in ([900,1200] if kind=="latency" else [-1]):
-            count = {"latency":2000,"hidden":1000,"coverage":lock["count"]}[kind]
+            count = {"latency":2000,"hidden":1000,"coverage":lock["count"],"ablate":lock["count"]}[kind]
             rows.append(dict(common,n=n,bb=bb,ms=ms,hidden=kind=="hidden",split=kind,
                              count=count,sha=lock["sha"],bank=str(folder/"bank.jsonl")))
     return rows
@@ -114,7 +114,7 @@ def summarize(folder,kind):
 
 if __name__=="__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind",choices=["bank","coverage","hidden","latency"])
+    ap.add_argument("kind",choices=["bank","coverage","hidden","latency","ablate"])
     ap.add_argument("--target",type=int,default=400000)
     ap.add_argument("--width",type=int,default=8)
     args = ap.parse_args()
@@ -123,7 +123,12 @@ if __name__=="__main__":
             for n,bb in CELLS:
                 lock_cell(n,bb,args.width,"B",args.target)
         else:
-            common = setup(["A"],args.target,["F"],[])
+            modes = ["F","no_root","no_range","no_follow","swap_reply"] if args.kind=="ablate" else ["F"]
+            common = setup(list("ABC") if args.kind in ("coverage","ablate") else ["A"],args.target,modes,[])
             folder = BASE/(args.kind+"-"+str(args.target))
             dispatch(folder,jobs(common,args.kind),args.width,"points",50)
-            summarize(folder,args.kind)
+            if args.kind in ("coverage","ablate"):
+                from coverage_report import report
+                report(args.target,args.kind)
+            else:
+                summarize(folder,args.kind)

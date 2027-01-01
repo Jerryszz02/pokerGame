@@ -17,7 +17,7 @@ func _initialize() -> void:
 	add_text("res://runner.gd",'''extends Node
 func _ready() -> void:
 	var entry := OS.get_environment("M5_ENTRY")
-	if entry not in ["match","points","risk","challenge","forecast"]:
+	if entry not in ["match","points","risk","challenge","forecast","events"]:
 		get_tree().quit(1)
 		return
 	var tree := get_tree()
